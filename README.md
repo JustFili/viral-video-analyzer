@@ -1,3 +1,153 @@
 # viral-video-analyzer
 
-Analizador automático de YouTube Shorts virales. Documentación completa en construcción.
+Analizador automático de **YouTube Shorts virales**. Encuentra los Shorts que están explotando en tu
+nicho, los compara contra tus propios canales de referencia (`zacilingua` y `justfilii`) con un LLM y
+acumula lo aprendido en un **playbook** de reglas que se refuerzan cada vez que aparecen en otro
+video viral. Con ese playbook genera ganchos y guiones para tus próximos videos.
+
+```
+recolectar (yt-dlp) ─► métricas ─► SQLite ─► análisis LLM ─► playbook.json ─► guiones + reporte
+```
+
+## Qué hace
+
+1. **Recolecta** Shorts del nicho (por palabras clave) y los Shorts de tus canales de referencia con
+   `yt-dlp`, sin API key. Opcionalmente usa la YouTube Data API v3.
+2. **Calcula métricas**: vistas, likes, comentarios, duración, fecha, `engagement_rate` =
+   (likes + comentarios) / vistas y `views_per_day`.
+3. **Descarga subtítulos** (manuales o automáticos, prefiriendo la pista original). Si no hay,
+   lo marca como `missing` y el análisis usa título y descripción.
+4. **Compara** cada viral contra tus videos con OpenAI o Gemini (`prompts/analyze_video.md`) y
+   obtiene un JSON estricto con gancho (0-3 s), estructura por bloques y ritmo, puntos clave,
+   brechas y reglas accionables.
+5. **Guarda el historial** en `data/db.sqlite` (videos, snapshots de métricas, análisis y corridas)
+   y **actualiza `data/playbook.json`**: las reglas equivalentes se fusionan y suman frecuencia y
+   prioridad.
+6. **`next-video`** crea ganchos y guiones a partir de las reglas top (`prompts/apply_learnings.md`).
+7. **`run-auto`** ejecuta todo el flujo y escribe un reporte Markdown en `reports/`. Incluye un
+   workflow de GitHub Actions programado.
+
+## Instalación
+
+Requisitos: Python 3.10 o superior y Git.
+
+```powershell
+git clone https://github.com/<tu-usuario>/viral-video-analyzer.git
+cd viral-video-analyzer
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # Linux/macOS: source .venv/bin/activate
+pip install -e ".[dev]"
+copy .env.example .env                # Linux/macOS: cp .env.example .env
+```
+
+Edita `.env`:
+
+| Variable | Descripción |
+|---|---|
+| `LLM_PROVIDER` | `gemini`, `openai` o `none` (solo recolecta y calcula métricas) |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | Clave y modelo de Gemini (por defecto `gemini-2.5-flash`) |
+| `OPENAI_API_KEY` / `OPENAI_MODEL` | Clave y modelo de OpenAI (por defecto `gpt-4.1-mini`) |
+| `OPENAI_BASE_URL` | Opcional, para endpoints compatibles con OpenAI |
+| `VVA_COLLECTOR` | `ytdlp` (por defecto) o `api` |
+| `YOUTUBE_API_KEY` | Solo si `VVA_COLLECTOR=api` |
+| `YTDLP_COOKIES_FILE` | Opcional: `cookies.txt` si YouTube pide verificación anti-bot |
+| `VVA_MAX_ANALYSES` | Máximo de virales analizados por corrida (controla el costo) |
+| `VVA_REFERENCE_SAMPLE` | Cuántos videos de referencia se envían al LLM como contexto |
+
+Y ajusta `config/channels.yaml`: canales de referencia, palabras clave del nicho y umbrales de
+"viral" (`min_views`, `min_views_per_day`, `max_age_days`, `max_duration_seconds`).
+
+## Uso
+
+Todos los comandos se ejecutan desde la raíz del proyecto (o con `--root <ruta>`).
+
+```powershell
+vva collect                      # recolecta nicho + referencias
+vva collect --skip-niche         # solo tus canales
+vva videos --source niche        # tabla de videos guardados
+vva analyze --limit 5            # analiza con el LLM los virales pendientes
+vva playbook --top 15            # reglas con más peso
+vva playbook --category gancho
+vva next-video --channel zacilingua --topic "saludos en maya" --ideas 3
+vva report                       # reporte con los datos actuales
+vva run-auto                     # todo el flujo de una vez
+```
+
+También funciona `python -m viral_video_analyzer <comando>`.
+
+### Ejemplo de salida del playbook
+
+```json
+"mostrar el resultado final en el primer segundo": {
+  "rule": "Mostrar el resultado final en el primer segundo",
+  "category": "gancho",
+  "frequency": 7,
+  "priority_sum": 33,
+  "avg_priority": 4.71,
+  "score": 32.97,
+  "video_ids": ["abc123", "..."],
+  "examples": ["Abrir con la palabra en maya ya traducida en pantalla"]
+}
+```
+
+`score = frequency × avg_priority`. Si una regla vuelve a aparecer en otro viral (aunque esté
+redactada un poco distinto) se fusiona con la existente. El mismo video nunca suma dos veces.
+
+### Salidas
+
+| Ruta | Contenido |
+|---|---|
+| `data/db.sqlite` | Historial completo (no se sube a Git) |
+| `data/playbook.json` | Memoria acumulativa de reglas (sí se sube a Git) |
+| `data/outputs/next_video_*.md/.json` | Ganchos y guiones generados |
+| `reports/report_*.md`, `reports/latest.md` | Reportes de cada corrida |
+
+## Automatización con GitHub Actions
+
+`.github/workflows/auto-analyze.yml` corre `vva run-auto` los lunes y jueves (13:00 UTC). También
+puedes lanzarlo a mano desde la pestaña **Actions** con *Run workflow*. Al terminar, hace commit de
+`data/playbook.json` y de los reportes, y conserva `db.sqlite` entre corridas con la caché de
+Actions.
+
+Configura en **Settings → Secrets and variables → Actions**:
+
+- Secrets: `GEMINI_API_KEY` u `OPENAI_API_KEY` (y `YOUTUBE_API_KEY` si usas la API).
+- Variables (opcionales): `LLM_PROVIDER`, `GEMINI_MODEL`, `OPENAI_MODEL`, `VVA_COLLECTOR`.
+
+> YouTube suele bloquear a `yt-dlp` desde las IPs de GitHub Actions ("Sign in to confirm you're not
+> a bot"). Si pasa, usa `VVA_COLLECTOR=api` con `YOUTUBE_API_KEY` en Actions. Las métricas vendrán
+> de la API; los subtítulos pueden seguir fallando y el análisis usará título y descripción.
+
+## Pruebas
+
+```powershell
+pytest
+```
+
+Cubren el cálculo de métricas, la actualización del playbook (fusión, idempotencia, orden y
+guardado atómico), el parseo de JSON y subtítulos, y la persistencia en SQLite.
+
+## Estructura
+
+```
+├── config/channels.yaml          # canales de referencia, nicho y umbrales
+├── prompts/
+│   ├── analyze_video.md          # análisis comparativo -> JSON estricto
+│   └── apply_learnings.md        # reglas top -> ganchos y guiones
+├── src/viral_video_analyzer/
+│   ├── collectors/               # yt-dlp, YouTube Data API, subtítulos
+│   ├── analyzers/                # métricas, cliente LLM, análisis comparativo
+│   ├── memory/                   # SQLite y playbook.json
+│   ├── generators/               # próximos guiones y reporte Markdown
+│   ├── pipeline.py               # collect / analyze / run_auto
+│   └── main.py                   # CLI (vva)
+├── tests/
+└── .github/workflows/auto-analyze.yml
+```
+
+## Notas
+
+- Respeta los Términos de Servicio de YouTube: la herramienta solo lee metadatos y subtítulos
+  públicos y no descarga los videos.
+- El handle de cada canal debe existir en YouTube (`https://www.youtube.com/@<handle>`). Si un canal
+  solo está en TikTok, cambia su `handle` en `config/channels.yaml` o quítalo.
