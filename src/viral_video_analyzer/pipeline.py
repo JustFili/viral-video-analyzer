@@ -122,3 +122,42 @@ def analyze(settings: Settings, db: Database, llm, limit: int | None = None,
         results.append(analysis)
         console.print(f"  [green]OK[/] gancho: {analysis.hook.technique} | {len(analysis.rules)} reglas")
     return results
+
+
+def run_auto(settings: Settings, llm, limit: int | None = None, generate: bool = True,
+             channel: str = "zacilingua", collect_niche: bool = True,
+             collect_references: bool = True):
+    """Flujo completo: recolectar -> analizar -> actualizar playbook -> (guiones) -> reporte."""
+    from .generators.next_video import generate_next_video
+    from .generators.report import build_report, write_report
+    from .memory.playbook import load_playbook, save_playbook, update_playbook
+
+    playbook = load_playbook(settings.playbook_path)
+
+    def on_analysis(a: VideoAnalysis) -> None:
+        update_playbook(playbook, a)
+        save_playbook(settings.playbook_path, playbook)
+
+    with Database(settings.db_path) as db:
+        run_id = db.start_run("run-auto")
+        stats = collect(settings, db, niche=collect_niche, references=collect_references)
+        console.print(f"[green]Recolectados:[/] {stats.niche_collected} nicho "
+                      f"({stats.niche_viral} virales), {stats.reference_collected} referencia")
+
+        analyses: list[VideoAnalysis] = []
+        next_path = None
+        if llm is None:
+            console.print("[yellow]LLM_PROVIDER=none: se omite el análisis y la generación.[/]")
+        else:
+            analyses = analyze(settings, db, llm, limit, on_analysis=on_analysis)
+            if generate and playbook.get("rules"):
+                try:
+                    next_path, _ = generate_next_video(llm, settings, playbook, channel=channel)
+                except LLMError as exc:
+                    console.print(f"[red]No se pudieron generar guiones:[/] {exc}")
+
+        report = build_report(settings, db, playbook, analyses, stats.as_dict(), next_path)
+        report_path = write_report(settings, report)
+        db.finish_run(run_id, {**stats.as_dict(), "analyses": len(analyses),
+                               "report": report_path.name})
+    return report_path

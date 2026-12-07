@@ -119,6 +119,30 @@ def cmd_next_video(args) -> None:
     console.print(f"[green]Guiones guardados en[/] {path}")
 
 
+def cmd_report(args) -> None:
+    from .generators.report import build_report, write_report
+
+    s = _settings(args)
+    with Database(s.db_path) as db:
+        content = build_report(s, db, load_playbook(s.playbook_path))
+    console.print(f"[green]Reporte guardado en[/] {write_report(s, content)}")
+
+
+def cmd_run_auto(args) -> None:
+    from .pipeline import run_auto
+
+    s = _settings(args)
+    try:
+        llm = build_llm(s)
+    except LLMError as exc:
+        console.print(f"[red]{exc}[/]")
+        sys.exit(2)
+    path = run_auto(s, llm, limit=args.limit, generate=not args.no_generate,
+                    channel=args.channel, collect_niche=not args.skip_niche,
+                    collect_references=not args.skip_references)
+    console.print(f"[bold green]Flujo completo.[/] Reporte: {path}")
+
+
 # ---------------------------------------------------------------- parser
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="vva", description="Analizador de YouTube Shorts virales")
@@ -152,6 +176,17 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--ideas", type=int, default=3)
     c.add_argument("--rules", type=int, default=12, help="Cuántas reglas top usar")
     c.set_defaults(func=cmd_next_video)
+
+    c = sub.add_parser("report", help="Generar reporte Markdown con los datos actuales")
+    c.set_defaults(func=cmd_report)
+
+    c = sub.add_parser("run-auto", help="Flujo completo: recolectar, analizar, playbook, reporte")
+    c.add_argument("--limit", type=int, help="Máximo de videos a analizar")
+    c.add_argument("--channel", default="zacilingua", help="Canal para los guiones generados")
+    c.add_argument("--no-generate", action="store_true", help="No generar guiones al final")
+    c.add_argument("--skip-niche", action="store_true")
+    c.add_argument("--skip-references", action="store_true")
+    c.set_defaults(func=cmd_run_auto)
 
     return p
 
