@@ -91,10 +91,12 @@ class YouTubeApiCollector:
             "%Y-%m-%dT%H:%M:%SZ")
         videos: list[VideoMeta] = []
         seen: set[str] = set()
-        for kw in niche.keywords:
+        queries = [(kw, niche.results_per_keyword) for kw in niche.keywords]
+        queries += [(f"#{t.lstrip('#')}", niche.results_per_hashtag) for t in niche.hashtags]
+        for kw, limit in queries:
             data = self._get("search", part="id", q=kw, type="video", videoDuration="short",
                              order="viewCount", publishedAfter=after,
-                             maxResults=min(50, niche.results_per_keyword))
+                             maxResults=min(50, limit))
             ids = [it["id"]["videoId"] for it in data.get("items", [])
                    if it["id"].get("videoId") not in seen | skip_ids]
             seen.update(ids)

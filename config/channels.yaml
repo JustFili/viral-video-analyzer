@@ -15,16 +15,22 @@ reference_channels:
     platform: tiktok
     max_videos: 15
 
-# Nicho: búsquedas para encontrar Shorts virales con los que comparar.
+# Nicho: dónde buscar Shorts virales con los que comparar.
 niche:
+  # Feeds de hashtag de YouTube Shorts (ordenados por popularidad): la fuente principal.
+  hashtags:
+    - idiomas
+    - aprenderidiomas
+    - yucatan
+    - mayayucateco
+    - sabiasque
+    - videojuegos
+  results_per_hashtag: 12
+  # Búsquedas por texto (ordenadas por relevancia: traen menos virales, pero más del tema exacto)
   keywords:
-    - aprender maya yucateco
     - palabras en maya
-    - aprender idiomas rápido
-    - curiosidades de idiomas
-    - gaming shorts español
     - animación con IA shorts
-  results_per_keyword: 15
+  results_per_keyword: 8
   # Filtros para considerar un Short como "viral"
   min_views: 100000
   min_views_per_day: 5000

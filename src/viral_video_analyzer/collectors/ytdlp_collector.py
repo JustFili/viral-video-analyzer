@@ -94,6 +94,9 @@ class YtDlpCollector:
     def search_ids(self, keyword: str, limit: int) -> list[str]:
         return self._flat_ids(f"ytsearch{limit}:{keyword} #shorts", limit)
 
+    def hashtag_ids(self, tag: str, limit: int) -> list[str]:
+        return self._flat_ids(f"https://www.youtube.com/hashtag/{tag.lstrip('#').lower()}/shorts", limit)
+
     def channel_short_ids(self, ref: ChannelRef) -> list[str]:
         return self._flat_ids(ref.shorts_url, ref.max_videos)
 
@@ -133,12 +136,21 @@ class YtDlpCollector:
         skip_ids = skip_ids or set()
         seen: set[str] = set()
         videos: list[VideoMeta] = []
-        for kw in niche.keywords:
-            for vid in self.search_ids(kw, niche.results_per_keyword):
+        sources = [(kw, lambda kw=kw: self.search_ids(kw, niche.results_per_keyword))
+                   for kw in niche.keywords]
+        sources += [(f"#{tag.lstrip('#')}", lambda tag=tag: self.hashtag_ids(tag, niche.results_per_hashtag))
+                    for tag in niche.hashtags]
+        for query, list_ids in sources:
+            try:
+                ids = list_ids()
+            except Exception as exc:  # noqa: BLE001
+                log.warning("No se pudo buscar %s: %s", query, exc)
+                continue
+            for vid in ids:
                 if vid in seen or vid in skip_ids:
                     continue
                 seen.add(vid)
-                v = self.fetch_video(vid, "niche", query=kw)
+                v = self.fetch_video(vid, "niche", query=query)
                 if v and (v.duration is None or v.duration <= niche.max_duration_seconds):
                     videos.append(v)
         return videos

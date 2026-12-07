@@ -40,6 +40,9 @@ class ChannelRef(BaseModel):
 class NicheConfig(BaseModel):
     keywords: list[str] = Field(default_factory=list)
     results_per_keyword: int = 15
+    # Feeds youtube.com/hashtag/<tag>/shorts: vienen ordenados por popularidad
+    hashtags: list[str] = Field(default_factory=list)
+    results_per_hashtag: int = 15
     min_views: int = 100_000
     min_views_per_day: float = 5_000
     max_age_days: int = 120
