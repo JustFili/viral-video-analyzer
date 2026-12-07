@@ -149,5 +149,8 @@ guardado atómico), el parseo de JSON y subtítulos, y la persistencia en SQLite
 
 - Respeta los Términos de Servicio de YouTube: la herramienta solo lee metadatos y subtítulos
   públicos y no descarga los videos.
-- El handle de cada canal debe existir en YouTube (`https://www.youtube.com/@<handle>`). Si un canal
-  solo está en TikTok, cambia su `handle` en `config/channels.yaml` o quítalo.
+- Los canales de referencia pueden ser de YouTube o de TikTok (`platform: tiktok` en
+  `config/channels.yaml`). Los videos de TikTok rara vez traen subtítulos; en ese caso el análisis
+  usa la descripción. Si yt-dlp no puede leer un perfil de TikTok por su handle ("Unable to extract
+  secondary user ID"), pon en `url` la entrada `tiktokuser:<channel_id>`, que se obtiene de la
+  info de cualquier video del perfil (`yt-dlp -j <link_del_video>`, campo `channel_id`).
