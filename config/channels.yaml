@@ -1,0 +1,31 @@
+# Canales de referencia: tus propios canales contra los que se compara cada video viral.
+reference_channels:
+  - handle: zacilingua
+    name: Zacilingua
+    max_videos: 15
+  - handle: justfilii
+    name: JustFilii
+    max_videos: 15
+
+# Nicho: búsquedas para encontrar Shorts virales con los que comparar.
+niche:
+  keywords:
+    - aprender maya yucateco
+    - palabras en maya
+    - aprender idiomas rápido
+    - curiosidades de idiomas
+    - gaming shorts español
+    - animación con IA shorts
+  results_per_keyword: 15
+  # Filtros para considerar un Short como "viral"
+  min_views: 100000
+  min_views_per_day: 5000
+  max_age_days: 120
+  max_duration_seconds: 180
+
+# Idiomas de subtítulos por orden de preferencia (manuales primero, luego automáticos)
+subtitle_languages:
+  - es
+  - es-419
+  - es-MX
+  - en
