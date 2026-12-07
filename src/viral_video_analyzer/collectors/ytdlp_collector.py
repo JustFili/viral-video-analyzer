@@ -92,7 +92,11 @@ class YtDlpCollector:
         return self._flat_ids(ref.shorts_url, ref.max_videos)
 
     def subtitles_for(self, info: dict[str, Any]):
-        return fetch_subtitles(info, self.settings.channels.subtitle_languages)
+        with self._ydl() as ydl:
+            def fetch(url: str) -> str:
+                return ydl.urlopen(url).read().decode("utf-8", errors="replace")
+
+            return fetch_subtitles(info, self.settings.channels.subtitle_languages, fetch=fetch)
 
     def fetch_video(
         self,

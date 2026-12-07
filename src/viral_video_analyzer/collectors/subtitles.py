@@ -5,7 +5,9 @@ from __future__ import annotations
 import html
 import json
 import re
+import time
 from dataclasses import dataclass
+from typing import Callable
 
 import httpx
 
@@ -45,7 +47,10 @@ def pick_track(
         return None
 
     for source, is_auto in ((manual, False), (auto, True)):
-        candidates = list(languages)
+        # En automáticos, "<lang>-orig" es la pista original (no traducida): va primero.
+        candidates = []
+        for lang in languages:
+            candidates += [f"{lang}-orig", lang]
         # Coincidencia por prefijo (p. ej. "es" -> "es-419")
         for lang in languages:
             candidates += [k for k in source if k.split("-")[0] == lang.split("-")[0]]
@@ -133,27 +138,42 @@ def parse_track(raw: str, ext: str) -> list[Segment]:
     return parse_srv1(raw)
 
 
+def _httpx_fetch(url: str) -> str:
+    with httpx.Client(timeout=30, follow_redirects=True) as client:
+        resp = client.get(url)
+        resp.raise_for_status()
+        return resp.text
+
+
 def fetch_subtitles(
-    info: dict, languages: list[str], client: httpx.Client | None = None
+    info: dict,
+    languages: list[str],
+    fetch: Callable[[str], str] | None = None,
+    retries: int = 3,
 ) -> SubtitleResult:
-    """Descarga y limpia el mejor subtítulo. Nunca lanza excepción: devuelve un estado."""
+    """Descarga y limpia el mejor subtítulo. Nunca lanza excepción: devuelve un estado.
+
+    `fetch(url) -> texto` permite usar la sesión de yt-dlp (cabeceras/cookies), que YouTube
+    acepta mejor que una petición directa.
+    """
     track = pick_track(info, languages)
     if not track:
         return SubtitleResult(status="missing", detail="El video no tiene subtítulos ni automáticos.")
     lang, fmt, is_auto = track
-    own_client = client is None
-    client = client or httpx.Client(timeout=30, follow_redirects=True)
-    try:
-        resp = client.get(fmt["url"])
-        resp.raise_for_status()
-        segments = parse_track(resp.text, fmt.get("ext", "vtt"))
-        if not segments:
-            return SubtitleResult(status="missing", lang=lang, automatic=is_auto, detail="Subtítulo vacío.")
-        return SubtitleResult(
-            status="ok", text=format_segments(segments), lang=lang, automatic=is_auto
-        )
-    except Exception as exc:  # noqa: BLE001 - fallback limpio
-        return SubtitleResult(status="error", lang=lang, automatic=is_auto, detail=str(exc)[:200])
-    finally:
-        if own_client:
-            client.close()
+    fetch = fetch or _httpx_fetch
+    last_error = ""
+    for attempt in range(retries):
+        try:
+            raw = fetch(fmt["url"])
+            segments = parse_track(raw, fmt.get("ext", "vtt"))
+            if not segments:
+                return SubtitleResult(status="missing", lang=lang, automatic=is_auto,
+                                      detail="Subtítulo vacío.")
+            return SubtitleResult(status="ok", text=format_segments(segments), lang=lang,
+                                  automatic=is_auto)
+        except Exception as exc:  # noqa: BLE001 - fallback limpio
+            last_error = str(exc)[:200]
+            if "429" not in last_error:
+                break
+            time.sleep(3 * (attempt + 1))
+    return SubtitleResult(status="error", lang=lang, automatic=is_auto, detail=last_error)
