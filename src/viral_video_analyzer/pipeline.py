@@ -7,11 +7,13 @@ from dataclasses import dataclass, field
 
 from rich.console import Console
 
+from .analyzers.comparative import analyze_video
+from .analyzers.llm import LLMError
 from .analyzers.metrics import enrich, is_viral, virality_score
 from .collectors.factory import build_collector
 from .config import Settings
 from .memory.db import Database
-from .models import VideoMeta
+from .models import VideoAnalysis, VideoMeta
 
 log = logging.getLogger(__name__)
 console = Console()
@@ -89,3 +91,34 @@ def reference_sample(settings: Settings, db: Database) -> list[VideoMeta]:
         bottom = [v for v in reversed(with_tx) if v not in top][: per_channel // 2]
         sample += top + bottom
     return sample[:n]
+
+
+def analyze(settings: Settings, db: Database, llm, limit: int | None = None,
+            on_analysis=None) -> list[VideoAnalysis]:
+    """Analiza con el LLM los videos virales pendientes y guarda cada resultado en SQLite.
+
+    `on_analysis(analysis)` se llama tras cada análisis guardado (p. ej. para el playbook).
+    """
+    targets = pending_viral(settings, db, limit)
+    if not targets:
+        console.print("[yellow]No hay videos virales pendientes de analizar.[/]")
+        return []
+    references = reference_sample(settings, db)
+    ref_ids = [r.video_id for r in references]
+    channels = [c.clean_handle for c in settings.channels.reference_channels]
+    template = settings.prompts_dir / "analyze_video.md"
+
+    results: list[VideoAnalysis] = []
+    for i, video in enumerate(targets, 1):
+        console.print(f"[cyan]({i}/{len(targets)})[/] Analizando [bold]{video.title[:70]}[/] ...")
+        try:
+            analysis = analyze_video(llm, template, video, references, channels)
+        except LLMError as exc:
+            console.print(f"  [red]Error de análisis:[/] {exc}")
+            continue
+        db.save_analysis(analysis, llm.provider, llm.model, ref_ids)
+        if on_analysis:
+            on_analysis(analysis)
+        results.append(analysis)
+        console.print(f"  [green]OK[/] gancho: {analysis.hook.technique} | {len(analysis.rules)} reglas")
+    return results
