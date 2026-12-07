@@ -11,8 +11,8 @@ recolectar (yt-dlp) ─► métricas ─► SQLite ─► análisis LLM ─► p
 
 ## Qué hace
 
-1. **Recolecta** Shorts del nicho (por palabras clave) y los Shorts de tus canales de referencia con
-   `yt-dlp`, sin API key. Opcionalmente usa la YouTube Data API v3.
+1. **Recolecta** Shorts del nicho (por hashtags y palabras clave) y los videos de tus canales de
+   referencia de YouTube y TikTok con `yt-dlp`, sin API key. Opcionalmente usa la YouTube Data API v3.
 2. **Calcula métricas**: vistas, likes, comentarios, duración, fecha, `engagement_rate` =
    (likes + comentarios) / vistas y `views_per_day`.
 3. **Descarga subtítulos** (manuales o automáticos, prefiriendo la pista original). Si no hay,
@@ -54,8 +54,13 @@ Edita `.env`:
 | `VVA_MAX_ANALYSES` | Máximo de virales analizados por corrida (controla el costo) |
 | `VVA_REFERENCE_SAMPLE` | Cuántos videos de referencia se envían al LLM como contexto |
 
-Y ajusta `config/channels.yaml`: canales de referencia, palabras clave del nicho y umbrales de
-"viral" (`min_views`, `min_views_per_day`, `max_age_days`, `max_duration_seconds`).
+Y ajusta `config/channels.yaml`: canales de referencia (YouTube o TikTok), `hashtags` y `keywords`
+del nicho, y umbrales de "viral" (`min_views`, `min_views_per_day`, `max_age_days`,
+`max_duration_seconds`).
+
+> Los **hashtags** son la mejor fuente de virales: el feed `youtube.com/hashtag/<tag>/shorts` viene
+> ordenado por popularidad. La búsqueda por `keywords` ordena por relevancia y suele traer videos
+> viejos y con pocas vistas; úsala para temas muy específicos.
 
 ## Uso
 
