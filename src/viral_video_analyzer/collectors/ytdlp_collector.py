@@ -27,12 +27,18 @@ def info_to_video(
     source: str,
     query: str | None = None,
     channel_handle: str | None = None,
+    url: str | None = None,
 ) -> VideoMeta:
     handle = channel_handle or (info.get("uploader_id") or "").lstrip("@") or None
+    title = info.get("title") or ""
+    if not title or title.startswith("Video by"):  # TikTok: el texto va en la descripción
+        title = (info.get("description") or title)[:120]
     return VideoMeta(
         video_id=info["id"],
-        url=f"https://www.youtube.com/shorts/{info['id']}",
-        title=info.get("title") or "",
+        url=url or info.get("webpage_url") or f"https://www.youtube.com/shorts/{info['id']}",
+        platform="tiktok" if (info.get("extractor_key") or "").lower().startswith("tiktok")
+        else "youtube",
+        title=title,
         channel=info.get("channel") or info.get("uploader") or "",
         channel_handle=handle,
         source=source,  # type: ignore[arg-type]
@@ -79,8 +85,8 @@ class YtDlpCollector:
                 ids.append(entry["id"])
         return ids[:limit]
 
-    def extract_full(self, video_id: str) -> dict[str, Any] | None:
-        url = f"https://www.youtube.com/shorts/{video_id}"
+    def extract_full(self, video_id: str, url: str | None = None) -> dict[str, Any] | None:
+        url = url or f"https://www.youtube.com/shorts/{video_id}"
         with self._ydl() as ydl:
             return ydl.extract_info(url, download=False)
 
@@ -105,15 +111,16 @@ class YtDlpCollector:
         query: str | None = None,
         channel_handle: str | None = None,
         with_subtitles: bool = True,
+        url: str | None = None,
     ) -> VideoMeta | None:
         try:
-            info = self.extract_full(video_id)
+            info = self.extract_full(video_id, url)
         except Exception as exc:  # noqa: BLE001
             log.warning("No se pudo extraer %s: %s", video_id, exc)
             return None
         if not info:
             return None
-        video = info_to_video(info, source, query, channel_handle)
+        video = info_to_video(info, source, query, channel_handle, url)
         if with_subtitles:
             sub = self.subtitles_for(info)
             video.transcript = sub.text
@@ -139,8 +146,17 @@ class YtDlpCollector:
     def collect_references(self) -> list[VideoMeta]:
         videos: list[VideoMeta] = []
         for ref in self.settings.channels.reference_channels:
-            for vid in self.channel_short_ids(ref):
-                v = self.fetch_video(vid, "reference", channel_handle=ref.clean_handle)
+            try:
+                ids = self.channel_short_ids(ref)
+            except Exception as exc:  # noqa: BLE001 - un canal caído no detiene el resto
+                log.warning("No se pudo listar %s (%s): %s", ref.clean_handle, ref.platform, exc)
+                continue
+            if not ids:
+                log.warning("Sin videos para @%s en %s (¿cuenta privada o handle incorrecto?)",
+                            ref.clean_handle, ref.platform)
+            for vid in ids:
+                v = self.fetch_video(vid, "reference", channel_handle=ref.clean_handle,
+                                     url=ref.video_url(vid))
                 if v:
                     videos.append(v)
         return videos

@@ -1,10 +1,18 @@
 # Canales de referencia: tus propios canales contra los que se compara cada video viral.
+# platform: youtube | tiktok. Opcional: url (entrada de yt-dlp que reemplaza a la generada,
+# p. ej. "tiktokuser:<channel_id>" si el perfil de TikTok no se puede leer por handle).
 reference_channels:
   - handle: zacilingua
     name: Zacilingua
+    platform: tiktok
     max_videos: 15
   - handle: justfilii
-    name: JustFilii
+    name: JustFilii (YouTube)
+    platform: youtube
+    max_videos: 15
+  - handle: eminemciak
+    name: JustFilii (TikTok)
+    platform: tiktok
     max_videos: 15
 
 # Nicho: búsquedas para encontrar Shorts virales con los que comparar.

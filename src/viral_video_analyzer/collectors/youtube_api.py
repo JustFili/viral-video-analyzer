@@ -111,7 +111,15 @@ class YouTubeApiCollector:
 
     def collect_references(self) -> list[VideoMeta]:
         videos: list[VideoMeta] = []
+        # TikTok no está en la YouTube API: esos canales se recolectan con yt-dlp
+        if any(r.platform == "tiktok" for r in self.settings.channels.reference_channels):
+            tiktok_settings = self.settings.model_copy(deep=True)
+            tiktok_settings.channels.reference_channels = [
+                r for r in self.settings.channels.reference_channels if r.platform == "tiktok"]
+            videos += YtDlpCollector(tiktok_settings).collect_references()
         for ref in self.settings.channels.reference_channels:
+            if ref.platform != "youtube":
+                continue
             playlist = self._uploads_playlist(ref)
             if not playlist:
                 continue

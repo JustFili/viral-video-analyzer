@@ -11,7 +11,7 @@ from typing import Callable
 
 import httpx
 
-PREFERRED_EXTS = ("json3", "vtt", "srv1")
+PREFERRED_EXTS = ("json3", "vtt", "srt", "srv1")
 _TIMING_RE = re.compile(r"(\d+):(\d{2}):(\d{2})[.,](\d{3})\s+-->")
 _TIMING_SHORT_RE = re.compile(r"(\d{2}):(\d{2})[.,](\d{3})\s+-->")
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -133,7 +133,7 @@ def format_segments(segments: list[Segment]) -> str:
 def parse_track(raw: str, ext: str) -> list[Segment]:
     if ext == "json3":
         return parse_json3(raw)
-    if ext == "vtt":
+    if ext in ("vtt", "srt"):  # SRT usa el mismo formato de tiempos (con coma)
         return parse_vtt(raw)
     return parse_srv1(raw)
 

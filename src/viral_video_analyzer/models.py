@@ -15,6 +15,7 @@ def utcnow() -> datetime:
 class VideoMeta(BaseModel):
     video_id: str
     url: str
+    platform: Literal["youtube", "tiktok"] = "youtube"
     title: str = ""
     channel: str = ""
     channel_handle: str | None = None

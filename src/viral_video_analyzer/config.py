@@ -14,6 +14,9 @@ from pydantic import BaseModel, Field
 class ChannelRef(BaseModel):
     handle: str
     name: str | None = None
+    platform: Literal["youtube", "tiktok"] = "youtube"
+    # Opcional: URL/entrada de yt-dlp que reemplaza a la generada (p. ej. "tiktokuser:<id>")
+    url: str | None = None
     max_videos: int = 15
 
     @property
@@ -22,7 +25,16 @@ class ChannelRef(BaseModel):
 
     @property
     def shorts_url(self) -> str:
+        if self.url:
+            return self.url
+        if self.platform == "tiktok":
+            return f"https://www.tiktok.com/@{self.clean_handle}"
         return f"https://www.youtube.com/@{self.clean_handle}/shorts"
+
+    def video_url(self, video_id: str) -> str:
+        if self.platform == "tiktok":
+            return f"https://www.tiktok.com/@{self.clean_handle}/video/{video_id}"
+        return f"https://www.youtube.com/shorts/{video_id}"
 
 
 class NicheConfig(BaseModel):
@@ -49,7 +61,7 @@ class Settings(BaseModel):
     openai_model: str = "gpt-4.1-mini"
     openai_base_url: str = "https://api.openai.com/v1"
     gemini_api_key: str | None = None
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash"
 
     collector: Literal["ytdlp", "api"] = "ytdlp"
     youtube_api_key: str | None = None
@@ -124,7 +136,7 @@ def load_settings(root: Path | None = None) -> Settings:
         openai_model=_env("OPENAI_MODEL", "gpt-4.1-mini"),  # type: ignore[arg-type]
         openai_base_url=_env("OPENAI_BASE_URL", "https://api.openai.com/v1"),  # type: ignore[arg-type]
         gemini_api_key=_env("GEMINI_API_KEY"),
-        gemini_model=_env("GEMINI_MODEL", "gemini-2.5-flash"),  # type: ignore[arg-type]
+        gemini_model=_env("GEMINI_MODEL", "gemini-3.5-flash"),  # type: ignore[arg-type]
         collector=collector,  # type: ignore[arg-type]
         youtube_api_key=_env("YOUTUBE_API_KEY"),
         ytdlp_cookies_file=_env("YTDLP_COOKIES_FILE"),
