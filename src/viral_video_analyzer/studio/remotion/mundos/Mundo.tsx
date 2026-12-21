@@ -25,7 +25,7 @@ class Mundo {
     const craft = (this.craft = esCraft(spec.style)); this.carrera = esCarrera(spec.style);
     const alta = (k: string, e: Escena) => { this.escenas.set(k, { ...e, fondo: cielo(e.luz) }); this.root.add(e.g); };
     if (this.carrera) alta("carrera", crearCarrera(craft, spec.shots, spec.totalFrames)); else for (const n of new Set(spec.shots.map((s) => s.scene))) alta(n, crearEscena(craft, n));
-    this.heroe = crearHeroe(craft, spec.hero); this.root.add(this.heroe.root);
+    this.heroe = crearHeroe(craft, spec.hero, spec.elenco); this.root.add(this.heroe.root);
     for (const n of new Set(spec.shots.map((s) => s.buddy))) { const c = crearCompa(craft, n); if (c) { this.compas.set(n, c); this.root.add(c.root); } }
     for (const n of new Set(spec.shots.flatMap((s) => s.props))) { const o = crearObjeto(craft, n); this.objetos.set(n, o); this.root.add(o); }
     const s = this.sol; s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0006; s.shadow.normalBias = 0.03; s.shadow.radius = craft ? 2 : 4;
@@ -50,7 +50,7 @@ class Mundo {
       else { cp.set(prom.x - 1.5, prom.y + 2, r.z - 5.4); mira.set(prom.x, prom.y + 1.15, r.z + 0.5); fov = 50; }
     } else {
       const vel = (VEL[s.action] ?? 0) * (esc.interior ? 0.45 : 1), z = vel * dt - (vel ? 1.5 : 0); pos.set(0, 0, z); H.position.copy(pos); H.rotation.y = Math.sin(t * 0.8) * 0.12;
-      this.heroe.posar({ t, fase: clamp(dt / 0.7), accion: s.action, expr: s.expr, habla: true });
+      this.heroe.posar({ t, fase: clamp(dt / 0.7), accion: s.action, expr: s.expr, habla: s.habla ?? true });
       const lado = i % 2 ? -1 : 1, centro = s.buddy !== "ninguno" ? 0.35 : 0; mira.set(centro, 1.3, z);
       if (s.camera === "orbita") { const a = lado * lerp(-0.75, 0.35, suave(p)); cp.set(centro + Math.sin(a) * 6, 2.1, z + Math.cos(a) * 6); }
       else if (s.camera === "baja") { cp.set(centro + lado * 1.1, 0.35, z + lerp(5.4, 4.7, p)); mira.y = 1.55; fov = 48; }
@@ -67,9 +67,11 @@ class Mundo {
       if (this.carrera) { const r = recorrido(t + (i % 3 === 0 ? 0.7 : -0.75)); c.root.position.set(r.x, r.y, r.z); c.root.rotation.y = r.giro; c.posar({ t, fase: p, accion: "correr", expr: malo ? "enojo" : "risa", habla: false, semilla: 3 }); }
       else { const x = i % 2 ? -1.05 : 1.05; c.root.position.set(x * (s.camera === "primer_plano" ? 0.85 : 1), 0, pos.z - 0.9); c.root.rotation.y = -Math.sign(x) * 0.45; const mueve = s.action === "correr" || s.action === "caminar"; c.posar({ t, fase: 1, accion: mueve ? s.action : malo ? "asustado" : k === "gelatina" ? "saltar" : "hablar", expr: malo ? "enojo" : "feliz", habla: !malo && !mueve, semilla: 3 }); }
     }
+    // acercamiento breve a mitad de las tomas largas: evita que la imagen se sienta quieta
+    const dur = (s.b - s.a) / FPS; if (dur > 2.6 && !this.spec.limpio) { const m = (dt - dur * 0.5) / 0.22; fov -= suave(m) * (1 - suave((dt - dur * 0.5 - 0.9) / 0.5)) * 5; }
     // golpe de cámara en cada corte
-    const g = f - s.a; if (i > 0 && g < 7) { const k = (1 - g / 7) * 0.09; cp.x += (azar(f, 1) - 0.5) * k * 2; cp.y += (azar(f, 2) - 0.5) * k * 2; fov += (1 - g / 7) * 4; }
-    cam.position.copy(cp); cam.fov = fov; cam.near = 0.1; cam.far = 400; cam.lookAt(mira); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    const g = f - s.a; if (i > 0 && g < 7 && !this.spec.limpio) { const k = (1 - g / 7) * 0.09; cp.x += (azar(f, 1) - 0.5) * k * 2; cp.y += (azar(f, 2) - 0.5) * k * 2; fov += (1 - g / 7) * 4; }
+    cam.position.copy(cp); cam.fov = fov; cam.near = 0.1; cam.far = 400; cam.lookAt(mira); if (s.dy) cam.setViewOffset(1080, 1920, 0, s.dy * 1920, 1080, 1920); else cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     // objetos anclados al encuadre (a la profundidad del héroe): nunca quedan cortados ni tapan la cara
     const usados = new Set(s.props), libre = i % 2 ? 1 : -1, frente = new THREE.Vector3(), der = new THREE.Vector3(), arr = new THREE.Vector3(); cam.matrixWorld.extractBasis(der, arr, frente); frente.negate();
     const prof = Math.max(2, new THREE.Vector3().subVectors(pos, cp).dot(frente) - 0.35), mh = prof * Math.tan((fov * Math.PI) / 360), mw = (mh * 9) / 16;
@@ -100,6 +102,12 @@ const Interior: React.FC<{ spec: Spec }> = ({ spec }) => {
   return <primitive object={mundo.root} dispose={null} />;
 };
 
+const Rapidez: React.FC<{ f: number }> = ({ f }) => ( // líneas de velocidad en las orillas (parkour y obby)
+  <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+    {Array.from({ length: 16 }, (_, i) => { const k = Math.floor(f / 3), a = azar(i, k) * 6.283, x = Math.cos(a), y = Math.sin(a) * 1.6, r = 640 + azar(i, k + 7) * 130; return <line key={i} x1={540 + x * r} y1={960 + y * r} x2={540 + x * (r + 260)} y2={960 + y * (r + 260)} stroke="#fff" strokeWidth={3 + azar(i, k + 3) * 5} opacity={0.34} strokeLinecap="round" />; })}
+  </svg>
+);
+
 const Marca: React.FC<{ s: Shot; f: number; craft: boolean }> = ({ s, f, craft }) => {
   const g = f - s.a - 4; if (!s.marca_text || g < 0) return null;
   const e = pop(g / 8), sale = clamp((s.b - f) / 4), tam = Math.min(craft ? 124 : 132, 1240 / Math.max(6, s.marca_text.length));
@@ -112,13 +120,15 @@ const Marca: React.FC<{ s: Shot; f: number; craft: boolean }> = ({ s, f, craft }
   );
 };
 
-export const MundoShort: React.FC<Spec> = (props) => {
-  const f = useCurrentFrame(), spec = useMemo(() => props, [props]), s = spec.shots.find((q) => f < q.b) ?? spec.shots[spec.shots.length - 1];
+export const MundoShort: React.FC<Spec & { children?: React.ReactNode }> = ({ children, ...props }) => {
+  const f = useCurrentFrame(), clave = JSON.stringify(props), spec = useMemo<Spec>(() => JSON.parse(clave), [clave]), s = spec.shots.find((q) => f < q.b) ?? spec.shots[spec.shots.length - 1];
   return (
     <AbsoluteFill style={{ background: "#101218" }}>
       <ThreeCanvas width={1080} height={1920} shadows={{ type: THREE.PCFSoftShadowMap }} gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 42, near: 0.1, far: 400 }}><Interior spec={spec} /></ThreeCanvas>
+      {esCarrera(spec.style) && <Rapidez f={f} />}
       <Marca s={s} f={f} craft={esCraft(spec.style)} />
-      {f === s.a && f > 0 && <AbsoluteFill style={{ background: "#fff", opacity: 0.35 }} />}
+      {f === s.a && f > 0 && !spec.limpio && <AbsoluteFill style={{ background: "#fff", opacity: 0.35 }} />}
+      {children}
     </AbsoluteFill>
   );
 };

@@ -124,13 +124,28 @@ Abre `http://127.0.0.1:8765` con tres secciones:
 | Estilo | Qué es |
 |---|---|
 | Caricatura 3D | Personaje de tinta en un mundo 3D |
-| Mundo de cubos | Historia en un mundo de bloques pixelado (tipo Minecraft): 9 escenarios |
-| Bloques de juguete | Muñecos de plástico en sets de colores (tipo Roblox): 7 escenarios |
+| Mundo de cubos | Historia en un mundo de bloques pixelado (tipo Minecraft): 11 escenarios |
+| Bloques de juguete | Muñecos de plástico en sets de colores (tipo Roblox): 9 escenarios |
 | Parkour de cubos | El personaje salta sin parar mientras se narra la historia |
 | Obby de colores | Carrera de obstáculos sobre lava mientras se narra |
 
 Los cuatro estilos de bloques son modelos y texturas propios generados por código
 (`studio/remotion/mundos/`); no usan archivos de Minecraft ni de Roblox y no están afiliados a ellos.
+
+### Estilos de Zacilingua
+
+| Estilo | Qué es |
+|---|---|
+| Elenco animado | Los cinco amigos dialogan y muestran la app |
+| Adivina la palabra | Reto con tres opciones y cuenta regresiva |
+| Top de palabras | Conteo de palabras con su significado |
+| Repite conmigo | Frase normal, frase lenta y turno de quien mira |
+| Chat en maya | Conversación con globos, voz y traducción |
+
+Los cuatro formatos nuevos usan al elenco en 3D en dos mundos (cubos o juguete) con plaza, cenote y pirámide.
+**El maya sale solo de `studio/maya_banco.json`**, donde cada entrada indica su fuente (en su mayoría, el manual
+*Kan maaya yéetel mejen tsikbalo'ob* del CEPHCIS-UNAM). La IA elige entradas, no escribe maya; si no responde, el
+guion se arma sin ella. La pronunciación es sintética: conviene que la escuche un hablante antes de publicar.
 
 ### Título y hashtags recomendados
 
@@ -177,7 +192,7 @@ guardado atómico), el parseo de JSON y subtítulos, y la persistencia en SQLite
 │   ├── analyze_video.md          # análisis comparativo -> JSON estricto
 │   ├── apply_learnings.md        # reglas top -> ganchos y guiones
 │   ├── justfilii_*.md            # guiones de JustFilii (caricatura y bloques)
-│   ├── zacilingua_video.md       # guiones de Zacilingua
+│   ├── zacilingua_*.md           # guiones de Zacilingua (elenco y formatos)
 │   └── publish_kit.md            # título, descripción y hashtags
 ├── src/viral_video_analyzer/
 │   ├── collectors/               # yt-dlp, YouTube Data API, subtítulos

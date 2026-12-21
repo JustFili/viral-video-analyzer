@@ -91,7 +91,7 @@ const en = (m: THREE.Object3D, x: number, y: number, z: number) => { m.position.
 
 export type Pose = { t: number; fase: number; accion: string; expr: Expr; habla: boolean; semilla?: number };
 export interface Actor { root: THREE.Group; posar(p: Pose): void }
-type Disfraz = Hero & { ojo?: string; audifonos?: boolean };
+type Disfraz = Hero & { ojo?: string; audifonos?: boolean; gorra?: string; lentes?: boolean; melena?: boolean; numero?: string };
 
 export class Persona implements Actor {
   root = new THREE.Group();
@@ -112,7 +112,12 @@ export class Persona implements Actor {
     const franja = tono(h.shirt, 1.45);
     const bolsa = en(pieza(craft, craft ? 0.3 : 0.38, 0.17, 0.05, franja), 0, 0.2, craft ? 0.13 : 0.17);
     const gorro = en(pieza(craft, craft ? 0.46 : 0.54, 0.12, craft ? 0.3 : 0.4, franja), 0, T - 0.03, -0.02);
-    this.cuerpo = pivote(0, L, 0, torso, bolsa, gorro, this.bI, this.bD, this.cabeza);
+    this.cuerpo = pivote(0, L, 0, torso, ...(h.numero ? [] : [bolsa]), gorro, this.bI, this.bD, this.cabeza);
+    if (h.numero) {
+      const [c, g] = lienzo(128, 128); g.fillStyle = "#fff"; g.font = "900 92px 'Arial Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(h.numero, 64, 68);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      this.cuerpo.add(en(new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })), 0, T * 0.52, craft ? 0.128 : 0.174));
+    }
     this.root.add(this.pI, this.pD, this.cuerpo);
     this.armarCabeza();
   }
@@ -132,6 +137,10 @@ export class Persona implements Actor {
       p(0.62, 0.17, 0.56, 0, 0.53, -0.02); p(0.6, 0.36, 0.14, 0, 0.36, -0.24); p(0.22, 0.16, 0.12, -0.17, 0.49, 0.24, 0.2); p(0.26, 0.17, 0.12, 0.07, 0.5, 0.25, -0.16); p(0.18, 0.13, 0.12, 0.23, 0.47, 0.22, -0.4);
       this.cara = (e, q) => { mat.map = caraTinta(e, q); };
     }
+    const alto = craft ? 0.5 : 0.53, fr = craft ? 0.26 : 0.27;
+    if (h.gorra) { const visera = en(pieza(craft, 0.5, 0.06, 0.3, h.gorra), 0, alto - 0.03, 0.4), copa = en(pieza(craft, 0.62, 0.2, 0.6, h.gorra), 0, alto + 0.04, -0.01); visera.castShadow = copa.castShadow = false; this.cabeza.add(copa, visera); } // sin sombra: oscurecía la cara
+    if (h.lentes) { for (const s of [-1, 1]) for (const [w, a, x, y] of [[0.2, 0.022, 0, 0.09], [0.2, 0.022, 0, -0.09], [0.022, 0.2, -0.1, 0], [0.022, 0.2, 0.1, 0]]) this.cabeza.add(en(pieza(craft, w, a, 0.03, craft ? "#e9e4d8" : "#1c1a22"), s * 0.115 + x, (craft ? 0.235 : 0.29) + y, fr + 0.015)); }
+    if (h.melena) this.cabeza.add(en(pieza(craft, 0.58, 0.62, 0.14, h.hair), 0, 0.14, -0.27), ...[-1, 1].map((s) => en(pieza(craft, 0.1, 0.5, 0.3, h.hair), s * 0.3, 0.18, -0.12)));
     if (h.audifonos) {
       const y = craft ? 0.24 : 0.27, x = craft ? 0.3 : 0.32;
       for (const s of [-1, 1]) this.cabeza.add(en(pieza(craft, 0.1, 0.24, 0.24, "#22242e"), s * x, y, 0), en(pieza(craft, 0.04, 0.14, 0.14, "#27e1f5"), s * (x + 0.06), y, 0), en(pieza(craft, 0.07, 0.36, 0.08, "#22242e"), s * x, y + 0.2, 0));
@@ -193,7 +202,15 @@ class Bicho implements Actor {
   }
 }
 
-export const crearHeroe = (craft: boolean, h: Hero) => new Persona(craft, { ...h, audifonos: true });
+/** los cinco amigos de Zacilingua, con los mismos colores que el elenco dibujado */
+export const ELENCO: Record<string, Disfraz> = {
+  alex: { shirt: "#7d5bc4", pants: "#33343f", hair: "#1f1a1c", skin: "#a8704a", ojo: "#3b2418" },
+  cristo: { shirt: "#5c8f3a", pants: "#4a3a30", hair: "#1c1718", skin: "#94603c", ojo: "#2f1d14", melena: true },
+  gerson: { shirt: "#cf3b30", pants: "#22242c", hair: "#1a1617", skin: "#7d4d30", ojo: "#2a1a12", numero: "10" },
+  fili: { shirt: "#f3f1ea", pants: "#3c3f4c", hair: "#241c1b", skin: "#a8704a", ojo: "#3b2418", gorra: "#1f9d62" },
+  josue: { shirt: "#2f76c9", pants: "#3a2f2a", hair: "#1f1a1c", skin: "#a56f49", ojo: "#2f1d14", lentes: true },
+};
+export const crearHeroe = (craft: boolean, h: Hero, elenco?: string) => new Persona(craft, (elenco && ELENCO[elenco]) || { ...h, audifonos: true });
 export const crearCompa = (craft: boolean, tipo: string): Actor | null => {
   const D: Record<string, Disfraz> = {
     amigo: { shirt: "#f2a516", pants: "#3b4a6b", hair: "#7a3f1d", skin: "#c98a5e", ojo: "#3f8f4a" },
@@ -203,7 +220,7 @@ export const crearCompa = (craft: boolean, tipo: string): Actor | null => {
     robot: { shirt: "#7f8ca3", pants: "#59657a", hair: "#5ad1ff", skin: "#b7c2d3", ojo: "#ff5a2b" },
     villano: { shirt: "#1f1b2b", pants: "#2b2638", hair: "#c01f3a", skin: "#d9c9e8", ojo: "#d3162e" },
   };
-  if (D[tipo]) return new Persona(craft, D[tipo]);
+  const d = D[tipo] ?? ELENCO[tipo]; if (d) return new Persona(craft, d);
   return ["gelatina", "gato", "perro", "dragon"].includes(tipo) ? new Bicho(craft, tipo) : null;
 };
 

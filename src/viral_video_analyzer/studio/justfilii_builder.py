@@ -17,7 +17,7 @@ from .paths import SHORTS_STUDIO_ROOT
 from .styles import (
     ACCIONES, CAMARAS, CARICATURA, COMPAS, ESCENAS, EXPRESIONES, OBJETOS, STYLE_BY_ID, is_mundo, normalize_spec,
 )
-from .zacilingua_builder import slugify
+from .zacilingua_builder import UTF8_ENV, slugify
 
 MUNDOS_SRC = Path(__file__).with_name("remotion") / "mundos"
 
@@ -83,13 +83,19 @@ def shot_starts(captions: list[dict], shots: list[dict], total: int) -> list[int
     return starts
 
 
+def _color_ass(value: object) -> str:
+    v = str(value or "")
+    v = v if re.fullmatch(r"#[0-9a-fA-F]{6}", v) else "#ffd23f"
+    return f"&H{v[5:7]}{v[3:5]}{v[1:3]}&"
+
+
 def _ass_time(ms: float) -> str:
     cs = max(0, round(ms / 10))
     return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
 
 
-def word_captions_ass(captions: list[dict]) -> str:
-    """Subtítulos de hasta 3 palabras con la palabra dicha resaltada en amarillo."""
+def word_captions_ass(captions: list[dict], shots: list[dict] | None = None) -> str:
+    """Subtítulos de hasta 3 palabras con la palabra dicha resaltada; `shots` agrega el texto grande de cada toma."""
     words = [{"t": re.sub(r"[{}\\\\]", "", c["text"]).strip(), "a": c["startMs"], "b": c["endMs"]} for c in captions]
     words = [w for w in words if w["t"]]
     groups: list[list[dict]] = [[]]
@@ -114,6 +120,17 @@ def word_captions_ass(captions: list[dict]) -> str:
             )
             pop = "{\\fscx84\\fscy84\\t(0,80,\\fscx100\\fscy100)}" if i == 0 else ""
             lines.append(f"Dialogue: 0,{_ass_time(w['a'])},{_ass_time(end)},S,,0,0,0,,{pop}{txt}")
+    for s in shots or []:
+        a, b = (s["a"] + 5) * 1000 / 30, (s["b"] - 3) * 1000 / 30
+        big, sub = (re.sub(r"[{}\\\\]", "", str(s.get(k) or "")).strip() for k in ("marca_text", "marca_sub"))
+        if not big or b <= a:
+            continue
+        c = _color_ass(s.get("marca_color"))
+        pop = "\\fscx60\\fscy60\\t(0,110,\\fscx108\\fscy108)\\t(110,190,\\fscx100\\fscy100)\\fad(0,90)"
+        # debajo de la cara del personaje y encima de los subtítulos
+        lines.append(f"Dialogue: 1,{_ass_time(a)},{_ass_time(b)},S,,0,0,0,,{{\\an5\\pos(540,1150)\\fs{min(136, 1330 // max(6, len(big)))}\\1c{c}{pop}}}{big.upper()}")
+        if sub:
+            lines.append(f"Dialogue: 1,{_ass_time(a)},{_ass_time(b)},S,,0,0,0,,{{\\an5\\pos(540,1255)\\fs54\\bord7{pop}}}{sub}")
     return (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
@@ -123,6 +140,14 @@ def word_captions_ass(captions: list[dict]) -> str:
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
         + "\n".join(lines) + "\n"
     )
+
+
+def free_slug(out_dir: Path, slug: str) -> str:
+    """Numera el nombre para no pisar un video ya hecho."""
+    base, n = slug, 2
+    while (out_dir / f"{slug}.mp4").exists():
+        slug, n = f"{base}-{n}", n + 1
+    return slug
 
 
 def sync_mundos() -> None:
@@ -146,10 +171,7 @@ def build_justfilii_video(
         raise RuntimeError(f"No existe {SHORTS_STUDIO_ROOT}. Define VVA_SHORTS_STUDIO_DIR en .env.")
     slug = slugify(spec.get("slug") or spec.get("title") or "short-justfilii", fallback="short-justfilii")
     out_dir = SHORTS_STUDIO_ROOT / "out" / "qp"
-    base_slug, n = slug, 2
-    while (out_dir / f"{slug}.mp4").exists():  # no pisar un video ya hecho con el mismo nombre
-        slug, n = f"{base_slug}-{n}", n + 1
-    spec["slug"] = slug
+    slug = spec["slug"] = free_slug(out_dir, slug)
     proj_name = f"qp_{slug}"
     proj_dir = SHORTS_STUDIO_ROOT / "public" / "proyectos" / proj_name
     proj_dir.mkdir(parents=True, exist_ok=True)
@@ -163,7 +185,7 @@ def build_justfilii_video(
         proc = subprocess.Popen(
             cmd,
             cwd=str(SHORTS_STUDIO_ROOT),
-            stdout=subprocess.PIPE,
+            env=UTF8_ENV, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
             encoding="utf-8",
@@ -192,7 +214,7 @@ def build_justfilii_video(
     starts = shot_starts(captions, raw_shots, total_frames)
     n_shots = len(starts)
 
-    studio_shots = []
+    studio_shots, marcas = [], []
     for i, s in enumerate(raw_shots):
         a = starts[i]
         b = starts[i + 1] if i + 1 < n_shots else total_frames
@@ -207,10 +229,10 @@ def build_justfilii_video(
             "theme": s.get("theme") or spec.get("theme") or "gamer",
             "character_expr": s.get("character_expr") or "grin",
             "props": props if len(props) == 2 else props * 2,
-            "marca_text": s.get("marca_text") or "",
-            "marca_sub": s.get("marca_sub") or "",
-            "marca_color": s.get("marca_color") or "#ffd23f",
+            # la composición los dibuja encima de la cara: van con los subtítulos
+            "marca_text": "", "marca_sub": "", "marca_color": "#ffd23f",
         })
+        marcas.append({**s, "a": a, "b": b})
 
     props_payload = {
         "id": "QP-Studio",
@@ -243,6 +265,7 @@ def build_justfilii_video(
         "render", *(["src/mundos/index.tsx", "Mundos"] if mundo else ["src/index.ts", "QP-Studio"]), str(mudo_mp4),
         "--gl=angle", "--muted", f"--concurrency={4 if mundo else 2}", "--codec", "h264", "--crf", "16",
         f"--props={props_path}",
+        *([f"--public-dir={proj_dir}"] if mundo else []),  # evita copiar todos los proyectos anteriores en cada render
     ], "Renderizando escena 3D con Remotion")
 
     # Mezcla -14 LUFS + subtítulos quemados ASS
@@ -270,11 +293,8 @@ def build_justfilii_video(
         "-shortest", "-movflags", "+faststart", str(clean_mp4),
     ], "Ensamblando MP4 limpio")
 
-    if mundo:
-        log("[JustFilii] Generando subtítulos ASS...")
-        (proj_dir / "subs.ass").write_text(word_captions_ass(captions), encoding="utf-8")
-    else:
-        run_step(["node", "scripts/qp-ass.mjs", proj_name], "Generando subtítulos ASS")
+    log("[JustFilii] Generando subtítulos ASS...")
+    (proj_dir / "subs.ass").write_text(word_captions_ass(captions, None if mundo else marcas), encoding="utf-8")
     ass_escaped = str(proj_dir / "subs.ass").replace("\\", "/").replace(":", "\\:")
     run_step([
         "ffmpeg", "-hide_banner", "-v", "error", "-y",

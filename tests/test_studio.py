@@ -27,7 +27,7 @@ from viral_video_analyzer.studio.zacilingua_builder import slugify
 
 
 def test_slugify_and_word_frame():
-    assert slugify("¿Qué pasa si no lavas?") == "qu-pasa-si-no-lavas"
+    assert slugify("¿Qué pasa si no lavas?") == "que-pasa-si-no-lavas"
     assert slugify("!!!") == "video-maya"
     caps = [{"text": "Hola", "startMs": 0}, {"text": "bacterias", "startMs": 2000}]
     assert _find_word_frame(caps, "bacterias", 0, 99) == 60
@@ -165,3 +165,20 @@ def test_list_generated_videos_hides_intermediate_files(tmp_path, monkeypatch):
     vids = {v["name"]: v for v in list_generated_videos()}
     assert set(vids) == {"a (con subtitulos).mp4", "b.mp4"}
     assert vids["a (con subtitulos).mp4"]["clean_path"].endswith("a.mp4")
+
+
+def test_formats_without_ai_and_in_library(studio, tmp_path, monkeypatch):
+    _, url = studio
+    req = urllib.request.Request(url + "/api/generate-spec", method="POST", headers={"Content-Type": "application/json"},
+                                 data=json.dumps({"channel": "zacilingua", "style": "maya_chat", "local": True}).encode())
+    spec = json.loads(urllib.request.urlopen(req).read())["spec"]
+    assert spec["style"] == "maya_chat" and len(spec["items"]) >= 3
+    monkeypatch.setattr(server, "SHORTS_STUDIO_ROOT", tmp_path / "s")
+    monkeypatch.setattr(server, "ZACILINGUA_ROOT", tmp_path / "z")
+    out, proj = tmp_path / "s" / "out" / "zaci", tmp_path / "s" / "public" / "proyectos" / "zaci_x"
+    out.mkdir(parents=True), proj.mkdir(parents=True)
+    (out / "x.mp4").write_bytes(b"x")
+    (proj / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
+    v = list_generated_videos()[0]
+    assert v["channel"] == "zacilingua" and v["style"] == "Chat en maya" and v["title"] == spec["title"]
+    assert spec["hook"] in server.video_source(out / "x.mp4")["script"]

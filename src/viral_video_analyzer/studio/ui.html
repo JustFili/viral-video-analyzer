@@ -75,8 +75,6 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 .brief{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
 .ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .idea{background:var(--up);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start;border:1px solid transparent}.idea:hover{border-color:var(--brand)}
-.zf{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:center}.zf video{width:200px;border-radius:16px;display:block}
-.zf ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--mid)}.zf li{display:flex;gap:10px}.zf li svg{color:var(--ok)}
 
 /* editor */
 .edit{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}
@@ -96,6 +94,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 .toma header span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:32px;padding:0 11px;border-radius:99px;background:var(--up);font-size:13px;display:inline-flex;align-items:center;gap:6px}.chip:hover{background:#383c42}.chip[aria-pressed=true]{background:var(--brand);color:#fff}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
 .linea{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
 details summary{cursor:pointer;color:var(--mid);font-weight:550;min-height:36px;display:flex;align-items:center}
 pre,.code{font:12.5px/1.6 "Cascadia Code",Consolas,monospace}
@@ -131,7 +130,7 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
 #toast{position:fixed;inset:auto 0 24px;display:grid;justify-items:center;gap:8px;z-index:20;pointer-events:none;border:0;background:none;width:100%;padding:0;margin:0;overflow:visible}
 #toast div{background:#f4f4f2;color:#151617;padding:11px 18px;border-radius:11px;font-weight:600;max-width:min(560px,90vw);box-shadow:0 8px 30px #0009}#toast .mal{background:#ffd9d5}
 @media(max-width:1100px){.estilos{grid-template-columns:repeat(3,minmax(0,1fr))}.edit,.trend{grid-template-columns:minmax(0,1fr)}.edit .pega{display:none}}
-@media(max-width:760px){body{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line);gap:12px;padding:12px}.sw{grid-template-columns:1fr 1fr}.sw small,nav em{display:none}nav{grid-template-columns:repeat(3,1fr)}nav button{justify-content:center;padding:0 6px;gap:6px;font-size:14px}main{padding:20px 14px 50px}.estilos{grid-template-columns:1fr 1fr}.brief,.ideas,.fin,.zf,.g3,.linea{grid-template-columns:minmax(0,1fr)}.steps button{padding:0 9px}}
+@media(max-width:760px){body{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line);gap:12px;padding:12px}.sw{grid-template-columns:1fr 1fr}.sw small,nav em{display:none}nav{grid-template-columns:repeat(3,1fr)}nav button{justify-content:center;padding:0 6px;gap:6px;font-size:14px}main{padding:20px 14px 50px}.estilos{grid-template-columns:1fr 1fr}.brief,.ideas,.fin,.g3,.linea{grid-template-columns:minmax(0,1fr)}.steps button{padding:0 9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:3s!important}}
 </style>
 </head>
@@ -169,12 +168,16 @@ const FONDOS = {plaza:'Plaza colonial',cenote:'Cenote',comedor:'Comedor',feria:'
 const PLUMA = {gamer:'Gamer',espacio:'Espacio',ciencia:'Ciencia',ciudad:'Ciudad',casa:'Casa'};
 
 const guardado = (() => { try { return JSON.parse(localStorage.studio || '{}'); } catch { return {}; } })();
-const S = {vista:'crear', paso:1, canal:'justfilii', estilo:'craft', temas:{}, specs:{}, ideas:null, toma:0, job:null, espera:null, filtro:'todos', busca:'', cat:'', ...guardado};
-const guarda = () => { try { localStorage.studio = JSON.stringify({canal:S.canal, estilo:S.estilo, temas:S.temas, specs:S.specs}); } catch {} };
+const S = {vista:'crear', paso:1, canal:'justfilii', estilo:'craft', formato:'maya_reto', temas:{}, specs:{}, ideas:null, toma:0, job:null, espera:null, filtro:'todos', busca:'', cat:'', ...guardado};
+const guarda = () => { try { localStorage.studio = JSON.stringify({canal:S.canal, estilo:S.estilo, formato:S.formato, temas:S.temas, specs:S.specs}); } catch {} };
 let D = null, reloj = null, listoVisto = null;
 
 const spec = () => S.specs[S.canal];
 const estiloDe = id => D.catalog.styles.find(x => x.id === id) || D.catalog.styles[0];
+const formatoDe = id => D.catalog.zaci.formats.find(x => x.id === id) || D.catalog.zaci.formats[0];
+const esFormato = sp => !!sp?.items && String(sp.style).startsWith('maya_');
+const muestra = id => id === 'elenco' ? 'zacilingua' : id;
+const enBanco = t => D.catalog.zaci.bank.find(e => e.maya === t);
 const src = (p, k = 'video') => `/api/${k}?path=${encodeURIComponent(p)}`;
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -213,13 +216,13 @@ const pasos = () => h`<div class="steps">${[['Idea',1],['Guion',2],['Video',3]].
 
 function vIdea() {
   const z = S.canal === 'zacilingua', tema = S.temas[S.canal] || '';
-  return h`<div class="head"><div><h1>¿Qué video hacemos hoy?</h1><p>${z ? 'Elige un tema de maya y la IA escribe los diálogos del elenco.' : 'Elige un estilo, escribe el tema y la IA arma el guion toma por toma.'}</p></div>${pasos()}</div>
+  const lista = z ? D.catalog.zaci.formats : D.catalog.styles, act = z ? S.formato : S.estilo, el = z ? formatoDe(act) : estiloDe(act);
+  return h`<div class="head"><div><h1>¿Qué video hacemos hoy?</h1><p>Elige un estilo, escribe el tema y la IA arma el guion.</p></div>${pasos()}</div>
   <div class="col" style="gap:22px">
-  ${z ? h`<div class="card zf"><video src="/assets/zacilingua.mp4" poster="/assets/zacilingua.jpg" muted loop autoplay playsinline></video><div><h2>Elenco animado + app de maya</h2><ul>${['Cinco personajes con diálogos y remate','Demostración de la app con la frase en maya','Pronunciación revisada con Whisper','Subtítulos sincronizados'].map(t => h`<li>${i('ok')}${t}</li>`)}</ul></div></div>`
-    : h`<div class="estilos" role="group" aria-label="Estilo de video">${D.catalog.styles.map(e => h`<button class="est" data-act="estilo" data-v="${e.id}" aria-pressed="${e.id === S.estilo}" title="${e.desc}"><video src="/assets/${e.id}.mp4" poster="/assets/${e.id}.jpg" muted loop playsinline preload="metadata"></video><u>${i('ok')}</u><span><b>${e.name}</b><small>${e.ref}</small></span></button>`)}</div>`}
-  <div class="card col"><div class="brief"><label class="f">Tema${!z && h` · ${estiloDe(S.estilo).desc}`}<textarea id="tema" rows="2" placeholder="${z ? 'Ej. cómo decir «tengo hambre» en maya' : 'Ej. ¿qué pasaría si vivieras 100 días bajo tierra?'}  (vacío: la IA elige uno)">${tema}</textarea></label>
+  <div class="estilos" role="group" aria-label="Estilo de video">${lista.map(e => h`<button class="est" data-act="${z ? 'formato' : 'estilo'}" data-v="${e.id}" aria-pressed="${e.id === el.id}" title="${e.desc}"><video src="/assets/${muestra(e.id)}.mp4" poster="/assets/${muestra(e.id)}.jpg" muted loop playsinline preload="metadata"></video><u>${i('ok')}</u><span><b>${e.name}</b><small>${e.ref}</small></span></button>`)}</div>
+  <div class="card col"><div class="brief"><label class="f">Tema · ${el.desc}<textarea id="tema" rows="2" placeholder="${z ? 'Ej. cómo decir «tengo hambre» en maya' : 'Ej. ¿qué pasaría si vivieras 100 días bajo tierra?'}  (vacío: la IA elige uno)">${tema}</textarea></label>
     <button class="btn go big" data-act="guion" ${S.espera && new Raw('disabled')}>${carga('guion', null, 'Escribir guion', 'Escribiendo…')}${S.espera !== 'guion' && i('go')}</button></div>
-    <div class="row"><button class="btn sm" data-act="ideas" ${S.espera && new Raw('disabled')}>${carga('ideas', 'idea', 'Dame 3 ideas', 'Pensando ideas…')}</button><span class="s mid">${S.espera ? 'La IA suele tardar entre 20 segundos y 2 minutos' : `Usa ${D.total_rules} reglas aprendidas de ${D.total_analyzed} videos virales`}</span></div>
+    <div class="row"><button class="btn sm" data-act="ideas" ${S.espera && new Raw('disabled')}>${carga('ideas', 'idea', 'Dame 3 ideas', 'Pensando ideas…')}</button>${z && el.id !== 'elenco' && h`<button class="btn sm" data-act="azar" ${S.espera && new Raw('disabled')}>${carga('azar', 're', 'Guion al instante, sin IA', 'Armando…')}</button>`}<span class="s mid">${S.espera ? 'La IA suele tardar entre 20 segundos y 2 minutos' : `Usa ${D.total_rules} reglas aprendidas de ${D.total_analyzed} videos virales`}</span></div>
     ${S.ideas && h`<div class="ideas">${S.ideas.map((x, n) => h`<button class="idea" data-act="idea" data-v="${n}" ${S.espera && new Raw('disabled')}><b>${x.title}</b><span class="s mid">${x.hook_options?.[0]?.text}</span></button>`)}</div>`}
   </div></div>`;
 }
@@ -238,24 +241,33 @@ function vToma(s, n, sp, escenas) {
     <div class="g2">${campo('Texto grande', k + 'marca_text', s.marca_text, 'maxlength="24"')}${campo('Texto pequeño', k + 'marca_sub', s.marca_sub, 'maxlength="34"')}</div>
     ${escenas && h`<div><p class="s mid" style="margin-bottom:8px">Objetos en pantalla (máximo 3)</p><div class="chips">${c.props.map(p => h`<button class="chip" data-act="prop" data-v="${p}" aria-pressed="${(s.props || []).includes(p)}">${p}</button>`)}</div></div>`}</div>`}</section>`;
 }
+function vFormato(sp) {
+  const c = D.catalog.zaci, f = formatoDe(sp.style), ops = c.bank.filter(e => f.tipos.includes(e.tipo)), chat = sp.style === 'maya_chat';
+  return h`<div class="card col"><h2>Gancho y cierre</h2><div class="g2">${campo('Título en pantalla', 'hook_title', sp.hook_title, 'maxlength="18"')}${campo('Subtítulo', 'hook_subtitle', sp.hook_subtitle, 'maxlength="28"')}</div>${campo('Lo primero que dice el narrador', 'hook', sp.hook, 'maxlength="110"')}${campo('Pregunta final', 'closing', sp.closing, 'maxlength="70"')}</div>
+  <div class="card col"><div class="row sp"><h2>${chat ? 'Mensajes' : f.tipos[0] === 'frase' ? 'Frases' : 'Palabras'}</h2><button class="btn sm" data-act="masItem" ${sp.items.length >= f.max && new Raw('disabled')}>${i('crear')}Agregar</button></div>
+    <p class="s mid">Solo aparece maya verificado con el manual de la UNAM y otras fuentes. Para agregar palabras, edita maya_banco.json.</p>
+    ${sp.items.map((m, n) => h`<div class="item"><span class="num">${sp.style === 'maya_top' ? sp.items.length - n : n + 1}</span><select data-item="${n}" aria-label="Entrada ${n + 1}">${(ops.some(e => e.maya === m) ? ops : [enBanco(m), ...ops].filter(Boolean)).map(e => h`<option value="${e.maya}" ${e.maya === m && new Raw('selected')}>${e.emoji} ${e.maya} · ${e.es}</option>`)}</select><span class="row" style="gap:0;flex-wrap:nowrap"><button class="ic" data-act="mueveItem" data-v="${n}" data-d="-1" aria-label="Subir entrada ${n + 1}" ${!n && new Raw('disabled')}>${i('up')}</button><button class="ic" data-act="mueveItem" data-v="${n}" data-d="1" aria-label="Bajar entrada ${n + 1}" ${n === sp.items.length - 1 && new Raw('disabled')}>${i('down')}</button><button class="ic" data-act="quitaItem" data-v="${n}" aria-label="Quitar entrada ${n + 1}" ${sp.items.length <= f.min && new Raw('disabled')}>${i('x')}</button></span></div>`)}</div>
+  <div class="card col"><h2>Escenario</h2><div class="g3">${sel('Mundo', 'world', sp.world, Object.fromEntries(Object.entries(c.worlds).map(([k, w]) => [k, w.name])))}${sel('Lugar', 'scene', sp.scene, c.worlds[sp.world].scenes)}${sel('Personaje', 'hero', sp.hero, c.cast)}</div></div>`;
+}
 function telefono() {
+  if (esFormato(spec())) { const id = spec().style; return h`<video src="/assets/${id}.mp4" poster="/assets/${id}.jpg" muted loop autoplay playsinline></video>`; }
   const sp = spec(), z = S.canal === 'zacilingua', s = z ? null : sp.shots?.[S.toma] || {}, id = z ? 'zacilingua' : sp.style || 'caricatura';
   return h`<video src="/assets/${id}.mp4" poster="/assets/${id}.jpg" muted loop autoplay playsinline></video>${s && h`<div style="color:${/^#[0-9a-f]{6}$/i.test(s.marca_color) ? s.marca_color : '#ffd23f'}">${s.marca_text}<small>${s.marca_sub}</small></div><p>${s.trigger_word || (sp.script_text || '').split(' ').slice(0, 2).join(' ')}</p>`}`;
 }
 function vGuion() {
   const sp = spec(), z = S.canal === 'zacilingua'; if (!sp) { S.paso = 1; return vIdea(); }
-  const e = estiloDe(sp.style), escenas = D.catalog.scenes[e.family];
+  const ff = esFormato(sp), e = estiloDe(sp.style), escenas = D.catalog.scenes[e.family];
   if (!z && S.toma >= (sp.shots || []).length) S.toma = 0;
-  return h`<div class="head"><div><h1>Revisa el guion</h1><p>${z ? 'Elenco de Zacilingua' : `${e.name} · ${sp.shots?.length || 0} tomas`}. Todo lo que cambies se guarda solo.</p></div>${pasos()}</div>
+  return h`<div class="head"><div><h1>Revisa el guion</h1><p>${ff ? formatoDe(sp.style).name : z ? 'Elenco animado' : `${e.name} · ${sp.shots?.length || 0} tomas`}. Todo lo que cambies se guarda solo.</p></div>${pasos()}</div>
   <div class="edit"><div class="col" style="gap:18px">
-  ${z ? h`<div class="card col"><h2>Frase y gancho</h2><div class="g3">${campo('Título gancho', 'hook_title', sp.hook_title)}${campo('Subtítulo', 'hook_subtitle', sp.hook_subtitle)}${sel('Escenario', 'scene_bg', sp.scene_bg, FONDOS)}</div><div class="g2">${campo('Frase en maya', 'maya_phrase', sp.maya_phrase)}${campo('Significado', 'maya_meaning', sp.maya_meaning)}${campo('Respuesta en maya', 'maya_reply', sp.maya_reply)}${campo('Texto escrito en la app', 'spanish_input', sp.spanish_input)}</div><p class="s mid">Confirma la escritura en maya antes de generar: la IA puede equivocarse.</p></div>
+  ${ff ? vFormato(sp) : z ? h`<div class="card col"><h2>Frase y gancho</h2><div class="g3">${campo('Título gancho', 'hook_title', sp.hook_title)}${campo('Subtítulo', 'hook_subtitle', sp.hook_subtitle)}${sel('Escenario', 'scene_bg', sp.scene_bg, FONDOS)}</div><div class="g2">${campo('Frase en maya', 'maya_phrase', sp.maya_phrase)}${campo('Significado', 'maya_meaning', sp.maya_meaning)}${campo('Respuesta en maya', 'maya_reply', sp.maya_reply)}${campo('Texto escrito en la app', 'spanish_input', sp.spanish_input)}</div>${[sp.maya_phrase, sp.maya_reply].every(enBanco) ? h`<p class="s row" style="color:var(--ok)">${i('ok')}La frase y la respuesta están en el banco verificado</p>` : h`<div class="aviso s">${[sp.maya_phrase, sp.maya_reply].filter(t => !enBanco(t)).join(' y ')}: no está en el banco verificado. Confírmalo con un hablante antes de publicar.</div>`}</div>
     <div class="card col"><h2>Diálogos</h2>${Object.keys(LINEAS).filter(k => sp.lines?.[k]).map(k => h`<label class="linea"><span class="s mid">${LINEAS[k]}</span><input data-linea="${k}" value="${sp.lines[k].text}"></label>`)}</div>`
   : h`<div class="card col"><div class="g2">${campo('Título de trabajo', 'title', sp.title)}${sel('Voz', 'voice', sp.voice, VOCES)}</div><label class="f">Lo que se narra<textarea data-k="script_text" rows="6">${sp.script_text}</textarea></label><p class="s mid" id="cuenta">${cuenta(sp.script_text)}</p>
       ${sp.hero && h`<div class="row"><span class="s mid">Protagonista</span>${[['shirt','Sudadera'],['pants','Pantalón'],['hair','Cabello'],['skin','Piel']].map(([k, t]) => h`<label class="row s" style="gap:8px"><input type="color" data-k="hero.${k}" value="${sp.hero[k]}">${t}</label>`)}</div>`}</div>
     <div class="card col"><div class="row sp"><h2>Tomas</h2><button class="btn sm" data-act="agrega" ${(sp.shots || []).length >= 10 && new Raw('disabled')}>${i('crear')}Agregar toma</button></div>${(sp.shots || []).map((s, n) => vToma(s, n, sp, escenas))}</div>`}
   <details class="card"><summary>Editar como JSON</summary><textarea class="code" id="json" rows="14" spellcheck="false">${JSON.stringify(sp, null, 2)}</textarea><button class="btn sm" data-act="json" style="margin-top:10px">Aplicar JSON</button></details>
   <div class="pie"><button class="btn" data-act="guion" ${S.espera && new Raw('disabled')}>${carga('guion', 're', 'Otra versión', 'Escribiendo…')}</button><button class="btn go big" data-act="render" ${(S.espera || S.job?.status === 'running') && new Raw('disabled')}>${carga('render', 'film', S.job?.status === 'running' ? 'Hay un proceso en marcha' : 'Generar video', 'Iniciando…')}</button></div>
-  </div><div class="pega"><div class="tel" id="tel">${telefono()}</div><p class="s mid">Muestra del estilo con los textos de la toma elegida. El escenario final se ve al generar.</p></div></div>`;
+  </div><div class="pega"><div class="tel" id="tel">${telefono()}</div><p class="s mid">${ff ? 'Muestra del estilo. Tus palabras y tu escenario se ven al generar.' : 'Muestra del estilo con los textos de la toma elegida. El escenario final se ve al generar.'}</p></div></div>`;
 }
 
 function kitHTML(k, path) {
@@ -342,15 +354,24 @@ async function abre(p) {
 }
 const pon = (o, ruta, v) => { const ks = ruta.split('.'), u = ks.pop(); ks.reduce((a, k) => a[k], o)[u] = v; };
 
+async function pideGuion(estilo, local) {
+  const canal = S.canal, r = await api('/api/generate-spec', {channel:canal, topic:S.temas[canal] || null, style:estilo, local:!!local});
+  S.specs[canal] = r.spec; S.toma = 0; S.paso = 2; guarda(); scrollTo(0, 0); if (r.notice) aviso(r.notice, true);
+}
 const ACT = {
   ir: v => { S.vista = v; pinta(); scrollTo(0, 0); },
   canal: v => { if (S.espera) return; S.canal = v; S.ideas = null; if (S.vista === 'crear' && S.paso < 3) S.paso = 1; guarda(); pinta(); },
   paso: v => { S.paso = +v; pinta(); scrollTo(0, 0); },
   verJob: () => { if (S.job.kind === 'analyze') S.vista = 'trend'; else { S.vista = 'crear'; S.paso = 3; } pinta(); },
   estilo: v => { S.estilo = v; guarda(); pinta(); },
+  formato: v => { S.formato = v; guarda(); pinta(); },
+  azar: () => conEspera('azar', () => pideGuion(S.formato, true)),
+  masItem: () => { const sp = spec(), f = formatoDe(sp.style), usados = sp.items.map(m => enBanco(m)?.es), e = D.catalog.zaci.bank.find(x => f.tipos.includes(x.tipo) && !usados.includes(x.es)); if (e) sp.items.push(e.maya); guarda(); pinta(); },
+  quitaItem: v => { spec().items.splice(+v, 1); guarda(); pinta(); },
+  mueveItem: (v, b) => { const a = spec().items, d = +v + +b.dataset.d; [a[v], a[d]] = [a[d], a[v]]; guarda(); pinta(); },
   ideas: () => conEspera('ideas', async () => { S.ideas = (await api('/api/generate-ideas', {channel:S.canal, topic:S.temas[S.canal] || null})).ideas || []; }),
   idea: v => { S.temas[S.canal] = S.ideas[v].title; guarda(); ACT.guion(); },
-  guion: () => conEspera('guion', async () => { const canal = S.canal, estilo = S.paso === 2 && spec()?.style || S.estilo; S.specs[canal] = (await api('/api/generate-spec', {channel:canal, topic:S.temas[canal] || null, style:estilo})).spec; S.toma = 0; S.paso = 2; guarda(); scrollTo(0, 0); }),
+  guion: () => conEspera('guion', () => pideGuion(S.paso === 2 && spec()?.style || (S.canal === 'zacilingua' ? S.formato : S.estilo))),
   toma: v => { S.toma = S.toma === +v ? -1 : +v; pinta(); if (S.toma < 0) $('#tel') && ($('#tel').innerHTML = val(telefono())); },
   mueve: (v, b) => { const a = spec().shots, d = +v + +b.dataset.d; [a[v], a[d]] = [a[d], a[v]]; S.toma = d; guarda(); pinta(); },
   quita: v => { spec().shots.splice(+v, 1); S.toma = Math.max(0, Math.min(S.toma, spec().shots.length - 1)); guarda(); pinta(); },
@@ -373,6 +394,8 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 $('#dlg').addEventListener('close', () => { $('#dlg').innerHTML = ''; });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.item) { const a = spec().items; a[+t.dataset.item] = t.value; guarda(); return; }
+  if (t.dataset.k === 'world') { const sp = spec(), l = D.catalog.zaci.worlds[t.value].scenes; sp.world = t.value; if (!l[sp.scene]) sp.scene = ['plaza', 'piramide'].find(x => l[x]); guarda(); pinta(); return; }
   if (t.id === 'tema') { S.temas[S.canal] = t.value; guarda(); }
   else if (t.id === 'busca') { S.busca = t.value; const c = t.selectionStart; pinta(); $('#busca').setSelectionRange(c, c); }
   else if (t.dataset.k) { pon(spec(), t.dataset.k, t.value); guarda(); if (t.dataset.k === 'script_text') $('#cuenta').textContent = cuenta(t.value); if ($('#tel') && t.dataset.k.startsWith('shots')) { const n = document.createElement('div'); n.innerHTML = val(telefono()); $('#tel > div')?.replaceWith(n.querySelector('div') || ''); $('#tel > p')?.replaceWith(n.querySelector('p') || ''); } $('#json') && ($('#json').value = JSON.stringify(spec(), null, 2)); }

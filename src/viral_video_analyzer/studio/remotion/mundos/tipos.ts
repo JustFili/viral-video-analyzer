@@ -6,9 +6,12 @@ export type Shot = {
   scene: string; action: string; expr: Expr; camera: string;
   buddy: string; props: string[];
   marca_text: string; marca_sub: string; marca_color: string;
+  /** solo formatos de Zacilingua: sube (+) o baja (-) la imagen, en fracción de pantalla, y si mueve la boca */
+  dy?: number; habla?: boolean;
 };
 export type Hero = { shirt: string; pants: string; hair: string; skin: string };
-export type Spec = { style: Estilo; hero: Hero; totalFrames: number; shots: Shot[] };
+/** `elenco`: usa a un personaje de Zacilingua en vez de `hero`; `limpio`: sin destello en los cortes */
+export type Spec = { style: Estilo; hero: Hero; totalFrames: number; shots: Shot[]; elenco?: string; limpio?: boolean };
 export const FPS = 30;
 export const esCraft = (e: Estilo) => e.startsWith("craft");
 export const esCarrera = (e: Estilo) => e === "craft_parkour" || e === "blocks_obby";

@@ -7,7 +7,7 @@ import { plastico } from "./kit";
 
 export type Luz = { arriba: string; abajo: string; sol: string; solI: number; hemi: [string, string, number]; niebla: [number, number]; dir?: number[]; astro?: "sol" | "luna"; estrellas?: boolean };
 export type Escena = { g: THREE.Group; luz: Luz; interior?: boolean; anim?: (t: number) => void };
-const DIA: Luz = { arriba: "#3f8fea", abajo: "#c4e6ff", sol: "#fff1d0", solI: 3.4, hemi: ["#cfe6ff", "#8a8f6a", 1.7], niebla: [24, 75], astro: "sol" };
+const DIA: Luz = { arriba: "#3f8fea", abajo: "#c4e6ff", sol: "#fff1d0", solI: 3.4, hemi: ["#cfe6ff", "#8a8f6a", 1.7], niebla: [26, 85], astro: "sol" };
 const NOCHE: Luz = { arriba: "#0c1440", abajo: "#38478f", sol: "#a9c0ff", solI: 1.9, hemi: ["#7d92e6", "#38406a", 1.5], niebla: [16, 60], astro: "luna", estrellas: true };
 const punto = (g: THREE.Group, x: number, y: number, z: number, c: string, i = 14, d = 11) => { const l = new THREE.PointLight(c, i, d, 1.6); l.position.set(x, y, z); g.add(l); };
 const nubes = (g: THREE.Group, y: number, color: string, redonda: boolean) => {
@@ -93,12 +93,46 @@ const CRAFT: Record<string, () => Escena> = {
     punto(g, -3.2, 2, -1.2, "#ffbe6b", 14, 10); punto(g, 1.5, 4.2, 0, "#ffd79a", 24, 14); g.add(v.malla());
     return { g, interior: true, luz: { arriba: "#7fb8ef", abajo: "#bfe0ff", sol: "#ffe9c8", solI: 1.7, hemi: ["#ffe9cf", "#8a6a4a", 1.7], niebla: [30, 80], dir: [2, 4.5, 9] } };
   },
+  piramide: () => {
+    const v = new Voxeles(), g = new THREE.Group(), a = terreno(v, "pasto", "tierra", 4, 61), cz = -33;
+    for (let i = 0; i < 7; i++) v.caja(-10 + i, i * 2, cz - 10 + i, 10 - i, i * 2 + 1, cz + 10 - i, i % 2 ? "arenisca" : "piedra");
+    for (let y = 0; y < 14; y++) { const z = cz + 11 - Math.floor(y / 2); v.caja(-2, y, z - 1, 2, y, z, "arenisca"); for (const x of [-3, 3]) v.caja(x, y, z - 1, x, y + 1, z, "piedra"); }
+    v.caja(-3, 14, cz - 3, 3, 17, cz + 2, "arenisca"); v.caja(-3, 18, cz - 3, 3, 18, cz + 2, "piedra"); v.caja(-1, 14, cz + 2, 1, 16, cz + 2, "obsidiana"); v.set(-2, 16, cz + 2, "brillo"); v.set(2, 16, cz + 2, "brillo");
+    [[-6, -3], [6, -4], [-8, 3], [8, 2], [-13, -8], [13, -9], [-6, 8], [6, 8]].forEach(([x, z], i) => v.arbol(x, a(x, z), z, 5 + (i % 3)));
+    for (const x of [-4, 4]) { v.caja(x, 0, -5, x, 1, -5, "piedra"); v.set(x, 2, -5, "brillo"); }
+    for (let i = 0; i < 30; i++) { const x = Math.round((azar(i, 1) - 0.5) * 18), z = Math.round(-8 + azar(i, 2) * 16); if (Math.abs(x) > 2 && !v.get(x, a(x, z), z)) flor(g, x, a(x, z), z, i); }
+    g.add(v.malla()); return { g, luz: { ...DIA, arriba: "#2f86dd", abajo: "#ffe6bd", sol: "#ffe6b4", solI: 3.6 }, anim: nubes(g, 21, "#fff8ec", false) };
+  },
+  cenote: () => {
+    const v = new Voxeles(), g = new THREE.Group();
+    for (let x = -13; x <= 13; x++) for (let z = -20; z <= 14; z++) {
+      const r = Math.hypot(x / 9, (z + 6) / 12), borde = 1 + (ruido(x / 3 + 9, z / 3) - 0.5) * 0.35, plataforma = Math.abs(x) <= 3 && z >= -3;
+      if (r > borde) { const h = (z > -5 ? 3 : 9) + Math.round(ruido(x / 4, z / 4) * 3); v.caja(x, -2, z, x, h, z, "piedra"); if (azar(x, z) > 0.6) v.set(x, Math.floor(azar(x, z + 3) * h), z, "adoquin"); v.set(x, h + 1, z, "pasto"); if (r < borde + 0.25 && azar(x, z + 9) > 0.45) for (let k = 0; k < 3 + azar(x, z) * 5; k++) v.set(x, h - k, z, "hojas"); }
+      else if (plataforma) { v.caja(x, -2, z, x, -1, z, "arenisca"); } else v.set(x, -2, z, "agua");
+    }
+    v.arbol(-10, 12, -12, 5); v.arbol(9, 12, -14, 5); for (const x of [-3, 3]) { v.set(x, 0, -3, "tronco"); v.set(x, 1, -3, "brillo"); }
+    g.add(v.malla()); const rayo = new THREE.MeshBasicMaterial({ color: "#dffcff", transparent: true, opacity: 0.045, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false });
+    const haces = [-3.5, 0.5, 4].map((x, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.7 + i * 0.3, 15, 20, 1, true), rayo); m.position.set(x, 5, -9 - i); m.rotation.z = 0.2; g.add(m); return m; });
+    punto(g, 0, 2.5, -7, "#5ff0e0", 26, 16);
+    return { g, luz: { arriba: "#8fe0ff", abajo: "#bdf4ff", sol: "#fff3d2", solI: 3.5, hemi: ["#e2fdff", "#8fc4b8", 2.1], niebla: [22, 70], dir: [3, 11, 10] }, anim: (t) => { haces.forEach((m, i) => { m.rotation.z = 0.2 + Math.sin(t * 0.5 + i) * 0.05; }); } };
+  },
   cielo: () => {
     const v = new Voxeles(), g = new THREE.Group();
     const isla = (cx: number, cy: number, cz: number, r: number, l = r) => { for (let x = -r; x <= r; x++) for (let z = -l; z <= l; z++) { const d = Math.hypot(x / r, z / l); if (d > 1) continue; const h = Math.round((1 - d) * r * 0.9 + azar(x + cx, z) * 1.5); for (let y = 0; y <= h; y++) v.set(cx + x, cy - 1 - y, cz + z, y ? (y > 2 ? "piedra" : "tierra") : "pasto"); } };
     isla(0, 0, 4, 5, 13); isla(-12, 3, -14, 5); isla(11, 6, -18, 6); isla(0, 10, -30, 7); isla(12, -3, -4, 4); v.arbol(-3, 0, -3, 5, "cerezo"); v.arbol(11, 6, -18, 6); v.arbol(-12, 3, -14, 5, "cerezo"); v.arbol(4, 0, 2, 4);
     g.add(v.malla()); const a = nubes(g, -9, "#ffffff", false), b = nubes(g, 16, "#ffffff", false); return { g, luz: { ...DIA, arriba: "#4b7fe8", abajo: "#ffd9ec", niebla: [30, 90] }, anim: (t) => { a(t); b(t); } };
   },
+};
+/** partículas suaves que dan vida a cada escenario: [color, tamaño, cantidad, velocidad (negativa = caen), vaivén] */
+const AMBIENTE: Record<string, [string, number, number, number, number]> = {
+  pradera: ["#ffc4dd", 0.07, 70, -0.5, 1.1], aldea: ["#ffe9a8", 0.045, 60, 0.18, 0.8], cueva: ["#9fdcff", 0.035, 60, 0.12, 0.5], infierno: ["#ff9a3c", 0.06, 150, 1.5, 0.7],
+  desierto: ["#ffe2a4", 0.04, 90, 0.1, 2.2], noche: ["#d6ff7a", 0.055, 60, 0.14, 1.4], casa: ["#ffe9c4", 0.025, 45, 0.08, 0.5], cielo: ["#ffb7dc", 0.075, 90, -0.45, 1.3], piramide: ["#d6ff9a", 0.05, 60, 0.12, 1.3], cenote: ["#c9fff2", 0.045, 80, 0.2, 0.7],
+  parque: ["#ff8fc0", 0.08, 55, -0.5, 1.2], cuarto: ["#ffffff", 0.025, 40, 0.08, 0.5], escuela: ["#ffffff", 0.025, 40, 0.08, 0.5], espacio: ["#c9c2ff", 0.05, 70, 0.1, 0.6], volcan: ["#ffb14a", 0.07, 150, 1.6, 0.7], playa: ["#ffffff", 0.05, 45, 0.25, 1.6], plaza: ["#ffd23f", 0.08, 80, -0.55, 1.1], ciudad: ["#ffffff", 0.05, 40, 0.15, 1.4],
+};
+const conAmbiente = (n: string, e: Escena): Escena => {
+  const a = AMBIENTE[n]; if (!a) return e; const [color, tam, cant, vel, vaiven] = a, antes = e.anim;
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(tam, tam, tam * 0.4), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }), cant), o = new THREE.Object3D(); m.frustumCulled = false; e.g.add(m);
+  return { ...e, anim: (t) => { antes?.(t); for (let i = 0; i < cant; i++) { const y = (((azar(i, 12) * 9 + t * vel * (0.7 + azar(i, 15) * 0.6)) % 9) + 9) % 9; o.position.set((azar(i, 11) - 0.5) * 14 + Math.sin(t * 0.9 + i) * vaiven * 0.4, y, -11 + azar(i, 13) * 13); o.rotation.set(t * 1.3 + i, t + i * 2, i); o.scale.setScalar(Math.min(1, y * 1.5, (9 - y) * 1.5)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.instanceMatrix.needsUpdate = true; } };
 };
 const flor = (g: THREE.Group, x: number, y: number, z: number, i: number) => {
   const m = (w: number, h: number, c: string, py: number) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), new THREE.MeshLambertMaterial({ color: c })); q.position.set(x, y + py, z); q.castShadow = true; g.add(q); };
@@ -148,11 +182,23 @@ const BLOCKS: Record<string, () => Escena> = {
   volcan: () => { const j = new Juguete(); j.caja(0, -1.2, -8, 60, 0.6, 64, "#ff6a1a", false, true); for (let i = 0; i < 11; i++) j.caja(0, -0.5, 16 - i * 4.2, 5, 0.5, 4, ["#ffcf2b", "#4aa3ff", "#40c274", "#ff62c0"][i % 4], true);
     for (const [x, z, h] of [[-7, -4, 5], [7, -7, 7], [-9, -14, 9], [9, 3, 4], [-7, 6, 3], [6, -17, 6]]) { j.caja(x, -1, z, 3.4, h, 3.4, "#4a3444", true); j.caja(x, h - 1, z, 2, 1.2, 2, "#5d4256"); } for (let i = 0; i < 9; i++) j.cil(0, i * 1.5 - 1, -36, 13 - i * 1.15, 1.6, i > 7 ? "#ff8a2a" : "#4a3444", 12 - i * 1.15);
     const g = j.fin(); punto(g, -4, 1, 0, "#ff7a2a", 30, 14); punto(g, 4, 1, -4, "#ff7a2a", 30, 14); return { g, luz: { arriba: "#3d1638", abajo: "#ff8748", sol: "#ffe0b8", solI: 2.7, hemi: ["#ffc4a0", "#b0502a", 1.2], niebla: [30, 80] } }; },
+  plaza: () => { const j = new Juguete(); j.caja(0, -0.5, -6, 46, 0.5, 54, "#e9dcc0"); for (let x = -5; x <= 5; x++) for (let z = -5; z <= 4; z++) if ((x + z) % 2) j.caja(x * 2, 0, z * 2, 1.96, 0.03, 1.96, "#d8b98a");
+    j.caja(0, 0, -13, 21, 7.4, 4, "#f2b630"); j.caja(0, 7.4, -13, 21.8, 0.6, 4.6, "#fff6e0"); j.caja(0, 8, -13, 5, 2.6, 3.4, "#f2b630"); j.caja(0, 10.6, -13, 5.6, 0.5, 4, "#fff6e0"); j.cil(0, 11.1, -13, 1.5, 1.7, "#d9553b", 0.15);
+    const reloj = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.14, 32).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ffffff" })); reloj.position.set(0, 9.3, -11.25); j.g.add(reloj); j.caja(0, 9.3, -11.15, 0.1, 0.55, 0.05, "#2e2622"); j.caja(0.2, 9.25, -11.15, 0.45, 0.1, 0.05, "#2e2622");
+    for (let i = -3; i <= 3; i++) { const x = i * 2.85; j.caja(x, 0, -10.95, 1.8, 3.7, 0.12, "#a8452c"); const arco = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.12, 28).rotateX(Math.PI / 2), plastico("#a8452c", 0.5)); arco.position.set(x, 3.7, -10.95); j.g.add(arco); j.caja(x + 1.42, 0, -10.8, 0.42, 5.2, 0.42, "#fff6e0"); j.caja(x, 5.6, -10.95, 1.1, 1.2, 0.12, "#8fd3e8"); }
+    for (const s of [-1, 1]) { j.arbol(s * 6.4, -4.5, "#2fa34d"); j.arbol(s * 7, 4, "#38b557"); j.caja(s * 4.3, 0, -2.4, 0.9, 0.7, 2.4, "#fffaf0"); j.caja(s * 4.3, 0.7, -2.4, 1, 0.14, 2.6, "#1f9d62"); j.cil(s * 3.6, 0, -6.6, 0.1, 4.2, "#2e2622"); j.caja(s * 3.6, 4.2, -6.6, 0.5, 0.6, 0.5, "#ffe9a8", false, true); }
+    const col = ["#ff5e57", "#ffd23f", "#2fb4a0", "#ff8ad4", "#4aa3ff"], ban: THREE.Mesh[] = [];
+    for (let f = 0; f < 3; f++) for (let i = 0; i < 15; i++) { const u = i / 14 - 0.5, m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.72), new THREE.MeshLambertMaterial({ color: col[(i + f) % 5], side: THREE.DoubleSide })); m.position.set(u * 13, 5.4 + f * 0.5 + u * u * 4.4, -3 - f * 3); ban.push(m); j.g.add(m); }
+    const g = j.fin(), nb = nubes(g, 19, "#ffffff", true); return { g, luz: { ...CIELO_J, arriba: "#2b8fe6", abajo: "#ffeccb", sol: "#ffefcc" }, anim: (t) => { nb(t); ban.forEach((m, i) => { m.rotation.x = Math.sin(t * 3 + i * 0.7) * 0.28; }); } }; },
+  cenote: () => { const j = new Juguete(); j.caja(0, -1.6, -8, 40, 0.5, 40, "#18b6c9"); for (let i = 0; i < 9; i++) j.caja(-9 + (i * 5) % 18, -1.08, -6 - (i % 4) * 3, 2.6, 0.05, 0.3, "#c8fbff"); j.caja(0, -1.2, 5, 7, 1.2, 15, "#e8cf9d", true);
+    for (let i = 0; i < 17; i++) { const a = Math.PI * (0.02 + (i / 16) * 0.96), x = Math.cos(a) * 11.5, z = -5 - Math.sin(a) * 11, h = 6 + azar(i, 1) * 3; j.caja(x, -1.6, z, 3.2, h, 3.2, i % 2 ? "#b9a98c" : "#a8977b"); j.caja(x, h - 1.6, z, 3.5, 0.7, 3.5, "#3faa4e", true); for (let k = 0; k < 2; k++) j.caja(x * 0.86 + (k - 0.5) * 1.1, h - 3.4 - azar(i, k) * 2, z + 1.4 * (z < -12 ? 1 : 0.4), 0.22, 3 + azar(i, k) * 2, 0.22, "#2f9440"); }
+    for (const s of [-1, 1]) { j.caja(s * 7.6, -1.6, 4, 4.4, 5, 14, "#b9a98c"); j.caja(s * 7.6, 3.4, 4, 4.8, 0.7, 14, "#3faa4e", true); } j.cil(-2.9, 0, -1.4, 0.12, 1.3, "#8a5a34"); j.cil(2.9, 0, -1.4, 0.12, 1.3, "#8a5a34");
+    const g = j.fin(); punto(g, 0, 2, -8, "#5ff0e0", 30, 18); return { g, luz: { ...CIELO_J, arriba: "#58c4f5", abajo: "#d2f8ff", hemi: ["#dcfbff", "#5fa8a4", 1.3] }, anim: nubes(g, 17, "#ffffff", true) }; },
   playa: () => { const j = new Juguete(); j.caja(0, -0.5, 4, 40, 0.5, 26, "#ffe09a", true); j.caja(0, -0.75, -30, 80, 0.5, 44, "#2fb4f0"); for (let i = 0; i < 5; i++) j.caja(-8 + i * 5, -0.26, -13 - (i % 3) * 5, 3.5, 0.06, 0.35, "#e4faff");
     for (const [x, z] of [[-5, -3], [6, -5], [6, 5], [-7, 6]]) { for (let i = 0; i < 5; i++) j.cil(x + i * 0.13, i * 0.85, z, 0.26, 0.9, i % 2 ? "#b57a45" : "#a2683a"); for (let i = 0; i < 6; i++) { const m = j.caja(x + 0.6 + Math.cos(i * 1.05) * 1, 4.1, z + Math.sin(i * 1.05) * 1, 2.1, 0.14, 0.7, "#35b04a"); m.rotation.y = -i * 1.05; } }
     j.cil(4, 0, -1.6, 0.07, 2.6, "#ffffff"); j.cil(4, 2.4, -1.6, 1.7, 0.7, "#ff5a4d", 0.1); j.caja(4, 0, -1.4, 1.1, 0.25, 2.2, "#4aa3ff"); j.caja(-10, -0.2, -25, 7, 2.4, 6, "#40c274", true); const g = j.fin(); return { g, luz: { ...CIELO_J, abajo: "#d9f7ff", niebla: [40, 110] }, anim: nubes(g, 15, "#ffffff", true) }; },
 };
-export const crearEscena = (craft: boolean, n: string) => { const M = craft ? CRAFT : BLOCKS; return (M[n] ?? M[craft ? "pradera" : "parque"])(); };
+export const crearEscena = (craft: boolean, n: string) => { const M = craft ? CRAFT : BLOCKS; return conAmbiente(n, (M[n] ?? M[craft ? "pradera" : "parque"])()); };
 
 // ------------------------------------------------------------------ carreras (parkour / obby): un salto cada T segundos
 export const T_SALTO = 0.66;
@@ -163,8 +209,19 @@ export const recorrido = (t: number) => {
   const q = Math.max(0, t) / T_SALTO, i = Math.floor(q), u = q - i, a = pt(i), b = pt(i + 1), aire = clamp((u - 0.3) / 0.7), k = u < 0.3 ? u * 0.55 : lerp(0.165, 1, aire);
   return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, suave(aire)) + Math.sin(aire * Math.PI) * 1.05, z: lerp(a.z, b.z, k), aire, giro: Math.atan2(b.x - a.x, b.z - a.z) };
 };
-const BIOMA: Record<string, string[]> = { pradera: ["pasto", "tronco", "hojas", "pasto"], aldea: ["adoquin", "tablas", "ladrillo", "libros"], cueva: ["piedra", "diamante", "oro", "adoquin"], infierno: ["roca", "obsidiana", "rubi", "roca"], nieve: ["nevado", "nieve", "nevado", "lanaAzul"], desierto: ["arena", "arenisca", "arena", "oro"], noche: ["pasto", "brillo", "lanaMor", "tronco"], casa: ["tablas", "libros", "lanaRoja", "vidrio"], cielo: ["lanaBla", "cerezo", "vidrio", "lanaAma"] };
-const COLOR: Record<string, string[]> = { parque: ["#5cc84a", "#ffcf2b", "#ff62c0", "#4aa3ff"], ciudad: ["#ff6b4a", "#3f8cff", "#ffc531", "#c9ced8"], cuarto: ["#7c5cff", "#ff5a4d", "#fff1c9", "#49b0ff"], escuela: ["#ffd98a", "#2c9e6f", "#4aa3ff", "#ff5a4d"], espacio: ["#a59ed0", "#7c5cff", "#58c7ff", "#ff62c0"], volcan: ["#ffcf2b", "#ff7a2a", "#6a4560", "#ff4040"], playa: ["#ffe09a", "#2fb4f0", "#40c274", "#ff8a5c"] };
+const BIOMA: Record<string, string[]> = { pradera: ["pasto", "tronco", "hojas", "pasto"], aldea: ["adoquin", "tablas", "ladrillo", "libros"], cueva: ["piedra", "diamante", "oro", "adoquin"], infierno: ["roca", "obsidiana", "rubi", "roca"], nieve: ["nevado", "nieve", "nevado", "lanaAzul"], desierto: ["arena", "arenisca", "arena", "oro"], noche: ["pasto", "brillo", "lanaMor", "tronco"], casa: ["tablas", "libros", "lanaRoja", "vidrio"], cielo: ["lanaBla", "cerezo", "vidrio", "lanaAma"], piramide: ["arenisca", "piedra", "pasto", "arenisca"], cenote: ["piedra", "hojas", "arenisca", "vidrio"] };
+const COLOR: Record<string, string[]> = { parque: ["#5cc84a", "#ffcf2b", "#ff62c0", "#4aa3ff"], ciudad: ["#ff6b4a", "#3f8cff", "#ffc531", "#c9ced8"], cuarto: ["#7c5cff", "#ff5a4d", "#fff1c9", "#49b0ff"], escuela: ["#ffd98a", "#2c9e6f", "#4aa3ff", "#ff5a4d"], espacio: ["#a59ed0", "#7c5cff", "#58c7ff", "#ff62c0"], volcan: ["#ffcf2b", "#ff7a2a", "#6a4560", "#ff4040"], playa: ["#ffe09a", "#2fb4f0", "#40c274", "#ff8a5c"], plaza: ["#f2b630", "#d9553b", "#2fb4a0", "#fff6e0"], cenote: ["#18b6c9", "#3faa4e", "#e8cf9d", "#58c4f5"] };
+/** monedas en el aire de cada salto (desaparecen al tocarlas) y polvo al aterrizar */
+const extrasCarrera = (g: THREE.Group, craft: boolean, n: number) => {
+  const N = n * 3, geo = craft ? new THREE.BoxGeometry(0.25, 0.25, 0.07) : new THREE.CylinderGeometry(0.15, 0.15, 0.06, 20).rotateX(Math.PI / 2), mon = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: "#ffc928", emissive: "#a86400", emissiveIntensity: 0.55, roughness: 0.3 }), N);
+  const P = 12, pol = new THREE.InstancedMesh(new THREE.BoxGeometry(0.13, 0.13, 0.13), new THREE.MeshBasicMaterial({ color: craft ? "#efe6d2" : "#ffffff", transparent: true, opacity: 0.85 }), P), o = new THREE.Object3D(); mon.frustumCulled = pol.frustumCulled = false; mon.castShadow = true; g.add(mon, pol);
+  return (t: number) => {
+    for (let i = 0; i < N; i++) { const tm = (Math.floor(i / 3) + 0.48 + (i % 3) * 0.17) * T_SALTO, r = recorrido(tm), d = t - tm; o.position.set(r.x, r.y + 0.75 + Math.max(0, d) * 5, r.z); o.rotation.set(0, t * 4 + i * 0.5, 0); o.scale.setScalar(d > 0.1 ? 0.0001 : d > -0.04 ? Math.max(0.0001, 1 - (d + 0.04) * 7) : 1); o.updateMatrix(); mon.setMatrixAt(i, o.matrix); }
+    const k = Math.floor(t / T_SALTO), e = (t - k * T_SALTO) / 0.38, b = recorrido(k * T_SALTO + 0.001);
+    for (let i = 0; i < P; i++) { const a = (i / P) * 6.28, v = 0.25 + e * (0.5 + azar(i, k) * 0.5); o.position.set(b.x + Math.cos(a) * v, b.y + 0.06 + e * (1 - e) * 1.2 * azar(i, k + 5), b.z + Math.sin(a) * v); o.rotation.set(a, e * 4, 0); o.scale.setScalar(k > 0 && e < 1 ? 1.2 * (1 - e) + 0.0001 : 0.0001); o.updateMatrix(); pol.setMatrixAt(i, o.matrix); }
+    mon.instanceMatrix.needsUpdate = pol.instanceMatrix.needsUpdate = true;
+  };
+};
 export const crearCarrera = (craft: boolean, shots: Shot[], total: number): Escena => {
   const n = Math.ceil(total / FPS / T_SALTO) + 16, shotDe = (i: number) => shots.find((s) => i * T_SALTO * FPS < s.b) ?? shots[shots.length - 1], g = new THREE.Group();
   if (craft) {
@@ -176,7 +233,7 @@ export const crearCarrera = (craft: boolean, shots: Shot[], total: number): Esce
       for (const s of [-1, 1]) { if (azar(i, s + 20) > 0.42) continue; const ix = s * (7 + Math.round(azar(i, s) * 5)), iy = p.y - 4 + Math.round(azar(i, s + 3) * 7), r = 2 + Math.round(azar(i, s + 6)); for (let dx = -r; dx <= r; dx++) for (let dz = -r; dz <= r; dz++) for (let dy = 0; dy < 4; dy++) if (Math.hypot(dx, dz) + dy * 0.8 < r + 0.4) v.set(ix + dx, iy - 1 - dy, p.z + dz, dy ? (dy > 1 ? "piedra" : "tierra") : b[0]); if (azar(i, s + 9) > 0.35) v.arbol(ix, iy, p.z, 4, i % 3 ? "hojas" : "cerezo"); }
     }
     for (let x = -26; x <= 26; x++) for (let z = 14; z > -n * PASO - 24; z--) { const s = shotDe(Math.max(0, -z / PASO)).scene; v.set(x, -11, z, s === "infierno" || s === "cueva" ? "lava" : "agua"); }
-    g.add(v.malla()); return { g, luz: { ...DIA, niebla: [26, 78] } };
+    g.add(v.malla()); return { g, luz: { ...DIA, niebla: [26, 78] }, anim: extrasCarrera(g, true, n) };
   }
   const j = new Juguete();
   for (let i = 0; i < n; i++) {
@@ -185,5 +242,5 @@ export const crearCarrera = (craft: boolean, shots: Shot[], total: number): Esce
     if (i % 5 === 4) for (const s of [-1, 1]) { j.caja(p.x + s * 1.9, p.y - 0.5, p.z, 0.16, 2.6, 0.16, "#ffffff"); j.caja(p.x + s * 2.35, p.y + 1.4, p.z, 0.8, 0.55, 0.08, c[(i + 1) % 4]); }
     for (const s of [-1, 1]) if (azar(i, s + 20) > 0.45) { const h = 5 + azar(i, s) * 11; j.caja(s * (8 + azar(i, s + 2) * 6), -11, p.z, 3, h, 3, c[(i + 2) % 4], true); }
   }
-  j.caja(0, -11.5, (-n * PASO) / 2, 90, 0.5, n * PASO + 60, "#e8481c", false, true); const h = j.fin(); return { g: h, luz: { ...CIELO_J, niebla: [30, 85] } };
+  j.caja(0, -11.5, (-n * PASO) / 2, 90, 0.5, n * PASO + 60, "#e8481c", false, true); const h = j.fin(); return { g: h, luz: { ...CIELO_J, niebla: [30, 85] }, anim: extrasCarrera(h, false, n) };
 };

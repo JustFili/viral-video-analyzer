@@ -25,6 +25,7 @@ from ..memory.db import Database
 from ..memory.playbook import load_playbook, save_playbook, top_rules, update_playbook
 from ..pipeline import analyze, run_auto
 from .justfilii_builder import build_justfilii_video, generate_justfilii_spec
+from . import maya_builder as maya
 from .paths import SHORTS_STUDIO_ROOT, ZACILINGUA_ROOT
 from .styles import CARICATURA, STYLE_BY_ID, catalog
 from .zacilingua_builder import build_zacilingua_video, generate_zacilingua_spec
@@ -35,7 +36,7 @@ STEP_RE = re.compile(r"^\[(?:Zacilingua|JustFilii|Studio)\] (.+?)\.\.\.$")
 PCT_RE = re.compile(r"(?:Rendered|Encoded|Rendering|Capturing)\D{0,20}(\d+)\s*/\s*(\d+)")
 KIT_TIMEOUT = 45  # s por intento: si la IA está lenta, el kit sale de los datos medidos
 # Pasos que anuncia cada proceso (para la barra de avance)
-STEPS = {"render-justfilii": 9, "render-zacilingua": 8}
+STEPS = {"render-justfilii": 9, "render-zacilingua": 8, "render-maya": 6}
 
 
 @dataclass
@@ -132,9 +133,10 @@ class StudioState:
 
 def video_source(mp4: Path) -> dict:
     """Canal, título y guion de un video ya generado (lo que se pueda recuperar del disco)."""
-    zaci = ZACILINGUA_ROOT.resolve() in mp4.resolve().parents
+    elenco = ZACILINGUA_ROOT.resolve() in mp4.resolve().parents
+    formato = mp4.parent.name == "zaci"
     name = mp4.stem.replace(" (con subtitulos)", "")
-    folder = mp4.parent.parent if zaci else SHORTS_STUDIO_ROOT / "public" / "proyectos" / f"qp_{name}"
+    folder = mp4.parent.parent if elenco else SHORTS_STUDIO_ROOT / "public" / "proyectos" / f"{'zaci' if formato else 'qp'}_{name}"
     spec: dict = {}
     try:
         spec = json.loads((folder / "spec.json").read_text(encoding="utf-8"))
@@ -142,7 +144,9 @@ def video_source(mp4: Path) -> dict:
         pass
     script = spec.get("script_text") or " ".join(
         str(x.get("text", "")) for x in (spec.get("lines") or {}).values() if isinstance(x, dict))
-    return {"channel": "zacilingua" if zaci else "justfilii", "script": script, "style": spec.get("style"),
+    if maya.is_formato(spec.get("style")):
+        script = " ".join(x["sub"] or x["texto"] for x in maya.voice_lines(spec))
+    return {"channel": "zacilingua" if elenco or formato else "justfilii", "script": script, "style": spec.get("style"),
             "title": spec.get("title") or spec.get("hook_title") or name.replace("-", " ")}
 
 
@@ -196,7 +200,7 @@ def thumbnail(s: Settings, mp4: Path) -> Path | None:
 
 def list_generated_videos() -> list[dict]:
     qp = SHORTS_STUDIO_ROOT / "out" / "qp"
-    files = list(ZACILINGUA_ROOT.glob("video-*/renders/*.mp4")) + [
+    files = list(ZACILINGUA_ROOT.glob("video-*/renders/*.mp4")) + list((SHORTS_STUDIO_ROOT / "out" / "zaci").glob("*.mp4")) + [
         p for p in qp.glob("*.mp4")
         # la versión sin subtítulos se ofrece dentro de la que sí los tiene
         if not p.stem.endswith("_mudo") and not p.with_name(f"{p.stem} (con subtitulos).mp4").exists()
@@ -209,7 +213,7 @@ def list_generated_videos() -> list[dict]:
         title = src["title"]
         items.append({
             "channel": src["channel"], "name": mp4.name, "path": str(mp4), "title": title[:1].upper() + title[1:],
-            "style": STYLE_BY_ID.get(src["style"] or "", {}).get("name"), "mtime": st.st_mtime,
+            "style": {**STYLE_BY_ID, **maya.FORMATO}.get(src["style"] or "", {}).get("name"), "mtime": st.st_mtime,
             "size_mb": round(st.st_size / (1024 * 1024), 1),
             "clean_path": str(clean) if clean != mp4 and clean.exists() else None,
         })
@@ -308,7 +312,7 @@ def make_handler(state: StudioState):
                     "hashtags": {c: [h for h in rank_hashtags(channel_videos(videos, c)) if not h["generic"] and h["videos"] >= 3][:14]
                                  for c in ("zacilingua", "justfilii")},
                     "videos": list_generated_videos(),
-                    "catalog": catalog(),
+                    "catalog": {**catalog(), "zaci": maya.catalog()},
                     "job": state.last_job(),
                 })
 
@@ -366,6 +370,19 @@ def make_handler(state: StudioState):
                     )
                     return self._json(200, data)
 
+                if parsed.path == "/api/generate-spec" and maya.is_formato(body.get("style")) and body.get("channel") == "zacilingua":
+                    style, topic, notice = body["style"], body.get("topic"), None
+                    try:
+                        llm = None if body.get("local") else build_llm(s)
+                    except Exception:  # sin clave: el guion sale del banco
+                        llm = None
+                    if llm is None:
+                        spec = maya.local_spec(style, topic)
+                    else:
+                        llm.client.timeout = KIT_TIMEOUT
+                        spec, notice = maya.generate_maya_spec(llm, s, load_playbook(s.playbook_path), style, topic)
+                    return self._json(200, {"spec": spec, "notice": notice})
+
                 if parsed.path == "/api/generate-spec":
                     llm = build_llm(s)
                     if llm is None:
@@ -384,8 +401,14 @@ def make_handler(state: StudioState):
                     ch = body.get("channel", "zacilingua")
                     spec = body.get("spec") or {}
 
+                    formato = ch == "zacilingua" and maya.is_formato(spec.get("style"))
+                    if formato:
+                        spec = maya.normalize(spec, spec["style"])
+
                     def render(log, on_output):
-                        if ch == "zacilingua":
+                        if formato:
+                            mp4 = maya.build_maya_video(spec, s, state.py_exe, log)
+                        elif ch == "zacilingua":
                             mp4 = build_zacilingua_video(spec, s, state.py_exe, log)
                         else:
                             mp4 = build_justfilii_video(spec, state.py_exe, log)
@@ -398,7 +421,7 @@ def make_handler(state: StudioState):
                             return mp4
 
                     title = spec.get("title") or spec.get("hook_title") or "Short"
-                    job_id = state.start_job(f"render-{'zacilingua' if ch == 'zacilingua' else 'justfilii'}", render, title)
+                    job_id = state.start_job("render-maya" if formato else f"render-{'zacilingua' if ch == 'zacilingua' else 'justfilii'}", render, title)
                     return self._json(200, {"job_id": job_id})
 
                 if parsed.path in ("/api/kit", "/api/reveal"):

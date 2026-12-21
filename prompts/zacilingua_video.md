@@ -15,7 +15,9 @@ Vas a escribir un guion completo para un Short animado (25–35 s) con el elenco
    - `saludo` (enseñanza/comparación): `ge1` (Gerson explica el dato cultural/maya) -> `a1` (Zacilingua App pronuncia `maya_phrase`) -> `fi1` (Fili pregunta cómo responder o usarla) -> `a2` (Zacilingua App pronuncia `maya_reply`) -> `n2` (Narrador remata).
    - `app` (demo del traductor): `n3` (Narrador: "Lo escribes en Zacilingua y escuchas cómo suena") -> `a3` (App repite `maya_phrase`).
    - `final` (práctica + CTA): `al2` (Alex dice `maya_phrase` orgulloso) -> `jo1` (Josué responde `maya_reply`) -> `n4` (Narrador CTA hacia `zacilingua.com`).
-3. **Maya yucateco real**: Usa únicamente palabras/frases reales y verificables de maya yucateco (p. ej. `Ba'ax ka wa'alik?`, `Mix ba'al`, `In wi'ij`, `In yaakumech`, `Kaan` / `Ka'an`, `Ts'ono'ot`, `Ki'imak in wóol`, `Máan`, `Tu'ux ka bin?`). En `tts_text` escribe una guía fonética natural para voz en español (`x` = `sh`, `j` = `h` suave, `'` = corte glotal con guion `-`), y en `text` la ortografía maya correcta.
+3. **Maya yucateco verificado**: `maya_phrase` y `maya_reply` deben salir de este banco, copiadas exactamente, y `maya_meaning`/`maya_reply_meaning` deben respetar su traducción:
+{{bank}}
+   No escribas otras palabras en maya. En `tts_text` escribe una guía fonética natural para voz en español (`x` = `sh`, `j` = `h` suave, `'` = corte glotal con guion `-`), y en `text` la ortografía maya correcta.
 4. **Escenario**: elige `scene_bg` entre `"plaza"`, `"cenote"`, `"comedor"`, `"feria"`, `"casa"`.
 
 # Formato de salida

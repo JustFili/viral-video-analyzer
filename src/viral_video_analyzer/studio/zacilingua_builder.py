@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
+import unicodedata
 from pathlib import Path
 from typing import Callable
 
@@ -20,6 +22,9 @@ TEMPLATE_DIR = ZACILINGUA_ROOT / "video-cenote-amigos"
 WHISPER_EXE = SHORTS_STUDIO_ROOT / "whisper" / "main.exe"
 WHISPER_MODEL = SHORTS_STUDIO_ROOT / "whisper" / "ggml-small.bin"
 
+# sin esto, un acento raro de Whisper tumba el proceso en Windows (consola cp1252)
+UTF8_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+
 BG_MAP = {
     "plaza": ("PLAZA", "plaza"),
     "cenote": ("CENOTE", "cenote"),
@@ -30,20 +35,25 @@ BG_MAP = {
 
 
 def slugify(text: str, fallback: str = "video-maya") -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if unicodedata.category(c) != "Mn")
+    s = re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
     return (s[:40] or fallback).strip("-")
 
 
 def generate_zacilingua_spec(llm: LLMClient, settings: Settings, playbook: dict,
                              topic: str | None = None, n_rules: int = 12) -> dict:
     """Usa el LLM y las reglas top del playbook para crear un storyboard Zacilingua."""
+    from .maya_builder import banco_para_prompt  # maya_builder importa este módulo
+
     rules = top_rules(playbook, n_rules)
     prompt = render_prompt(
         settings.prompts_dir / "zacilingua_video.md",
         rules=format_rules(rules),
         topic=topic or "(libre: elige una frase o error común en maya yucateco muy útil para TikTok)",
+        bank=banco_para_prompt(["frase"]),
     )
     spec = llm.complete_json(prompt)
+    spec["style"] = "elenco"
     spec["slug"] = slugify(spec.get("slug") or spec.get("hook_title") or "saludo-maya")
     if spec.get("scene_bg") not in BG_MAP:
         spec["scene_bg"] = "plaza"
@@ -198,6 +208,10 @@ if __name__ == "__main__":
         (proj / "tools" / name).write_text(content, encoding="utf-8")
 
 
+# globos anclados por abajo: crecen hacia arriba en dos renglones, sin salirse del cuadro ni tapar caras
+GLOBOS = ".bub .b.sm { white-space: normal; width: max-content; max-width: 660px; font-size: 48px; }"
+
+
 def _write_scenes(proj: Path, spec: dict) -> None:
     part_key, svg_id = BG_MAP.get(spec.get("scene_bg", "plaza"), ("PLAZA", "plaza"))
     bg_tag = "{{" + part_key + "}}"
@@ -220,8 +234,8 @@ def _write_scenes(proj: Path, spec: dict) -> None:
     #g-t-c, #g-t-m {{ -webkit-text-stroke: 0; mix-blend-mode: multiply; opacity: 0; }}
     #g-t-c, #g-t-c span {{ color: #33c6d8; -webkit-text-stroke: 0; }}
     #g-t-m, #g-t-m span {{ color: #ff4f8b; -webkit-text-stroke: 0; }}
-    #g-stamp {{ top: 470px; left: 80px; right: 80px; }}
-    #g-bub1 {{ left: 280px; top: 820px; }} #g-bub2 {{ left: 60px; top: 770px; }}
+    #g-stamp {{ top: 270px; left: 80px; right: 80px; }}
+    {GLOBOS} #g-bub1 {{ left: 330px; bottom: 960px; }} #g-bub2 {{ left: 60px; bottom: 960px; }}
   </style>
   <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
     <div id="g-cam">{bg_tag}{{{{GERSON}}}}{{{{CRISTO}}}}{{{{ALEX}}}}{{{{FILI}}}}{{{{JOSUE}}}}</div>
@@ -231,8 +245,8 @@ def _write_scenes(proj: Path, spec: dict) -> None:
       <div id="g-t" class="gt">{esc(spec.get("hook_title", "¡APRENDE MAYA!"))}<span>{esc(spec.get("hook_subtitle", "así se dice de verdad"))}</span></div>
     </div>
     <div id="g-stamp" class="stamp" data-layout-allow-overlap><b>{esc(spec.get("stamp_text", "❌ NO LITERAL"))}</b></div>
-    <div id="g-bub1" class="bub al"><div class="b sm">{esc(l["al1"]["text"])}</div></div>
-    <div id="g-bub2" class="bub cr"><div class="b sm">{esc(l["cr1"]["text"])}</div></div>
+    <div id="g-bub1" class="bub al"><div class="b sm">{esc(_corto(l["al1"]["text"]))}</div></div>
+    <div id="g-bub2" class="bub cr"><div class="b sm">{esc(_corto(l["cr1"]["text"]))}</div></div>
   </div>
   <script>
     {{{{HELPERS}}}}
@@ -281,8 +295,8 @@ def _write_scenes(proj: Path, spec: dict) -> None:
     .card .ph {{ font-size: 34px; font-weight: 900; color: #7c7067; }}
     .card .m {{ font-size: 42px; font-weight: 1000; margin-top: 6px; }}
     .card .m b {{ background: #ffd23f; padding: 2px 14px; border-radius: 12px; }}
-    #s-bub-ge {{ left: 380px; top: 820px; }} #s-bub-a1 {{ left: 460px; top: 930px; }}
-    #s-bub-fi {{ left: 340px; top: 820px; }} #s-bub-a2 {{ left: 480px; top: 930px; }}
+    {GLOBOS} #s-bub-ge {{ right: 60px; bottom: 960px; }} #s-bub-a1 {{ right: 60px; bottom: 960px; }}
+    #s-bub-fi {{ right: 170px; bottom: 960px; }} #s-bub-a2 {{ right: 60px; bottom: 960px; }}
   </style>
   <div id="root" data-composition-id="saludo" data-width="1080" data-height="1920">
     <div id="s-cam">{bg_tag}{{{{GERSON}}}}{{{{CRISTO}}}}{{{{ALEX}}}}{{{{FILI}}}}{{{{JOSUE}}}}</div>
@@ -300,9 +314,9 @@ def _write_scenes(proj: Path, spec: dict) -> None:
         <div class="m">= <b>{esc(spec["maya_reply_meaning"])}</b></div>
       </div>
     </div>
-    <div id="s-bub-ge" class="bub ge r"><div class="b sm">{esc(l["ge1"]["text"][:36])}</div></div>
+    <div id="s-bub-ge" class="bub ge r"><div class="b sm">{esc(_corto(l["ge1"]["text"]))}</div></div>
     <div id="s-bub-a1" class="bub g r"><div class="b sm">🔊 {esc(spec["maya_phrase"])}</div></div>
-    <div id="s-bub-fi" class="bub fi r"><div class="b sm">{esc(l["fi1"]["text"][:34])}</div></div>
+    <div id="s-bub-fi" class="bub fi r"><div class="b sm">{esc(_corto(l["fi1"]["text"]))}</div></div>
     <div id="s-bub-a2" class="bub g r"><div class="b sm">🔊 {esc(spec["maya_reply"])}</div></div>
   </div>
   <script>
@@ -420,7 +434,7 @@ def _write_scenes(proj: Path, spec: dict) -> None:
     #f-chips span {{ background: #fffaf0; color: #126e82; border: 5px solid #2e2622; border-radius: 22px; padding: 6px 20px 8px; font-size: 36px; font-weight: 1000; opacity: 0; }}
     #f-btn {{ display: inline-block; margin-top: 24px; background: #ffd23f; color: #2e2622; border: 6px solid #2e2622; border-radius: 30px; padding: 10px 36px 14px; font-size: 54px; font-weight: 1000; box-shadow: 0 10px 0 rgba(0,0,0,0.35); }}
     #f-btn small {{ display: block; font-size: 30px; font-weight: 800; letter-spacing: 0.08em; }}
-    #f-bub1 {{ left: 240px; top: 820px; }} #f-bub2 {{ left: 30px; top: 760px; }}
+    {GLOBOS} #f-bub1 {{ left: 330px; bottom: 960px; }} #f-bub2 {{ left: 40px; bottom: 960px; }}
   </style>
   <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
     <div id="f-cam">{bg_tag}{{{{GERSON}}}}{{{{CRISTO}}}}{{{{ALEX}}}}{{{{FILI}}}}{{{{JOSUE}}}}</div>
@@ -465,6 +479,20 @@ def _write_scenes(proj: Path, spec: dict) -> None:
     (proj / "src" / "final.html").write_text(final, encoding="utf-8")
 
 
+def _otro_guion(slug: str, spec: dict) -> bool:
+    """True si la carpeta existe con otros diálogos (p. ej. un intento fallido editado después)."""
+    f = ZACILINGUA_ROOT / f"video-{slug}" / "spec.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8")).get("lines") != spec.get("lines")
+    except (OSError, ValueError, AttributeError):
+        return f.parent.exists()
+
+
+def _corto(text: str, limit: int = 58) -> str:
+    """Recorta un globo de diálogo sin partir palabras."""
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(",;:. ") + "…"
+
+
 def build_zacilingua_video(
     spec: dict,
     settings: Settings,
@@ -472,7 +500,11 @@ def build_zacilingua_video(
     log: Callable[[str], None] = print,
 ) -> Path:
     """Crea la carpeta del proyecto Hyperframes, genera voces Gemini Live, sincroniza y renderiza MP4."""
-    slug = slugify(spec.get("slug") or "saludo-maya")
+    slug = base = slugify(spec.get("slug") or "saludo-maya")
+    n = 2
+    # carpeta nueva si ya hay un video con ese nombre: si no, se pisaría y se reutilizarían sus voces
+    while any((ZACILINGUA_ROOT / f"video-{slug}" / "renders").glob("*.mp4")) or _otro_guion(slug, spec):
+        slug, n = f"{base}-{n}", n + 1
     proj = ZACILINGUA_ROOT / f"video-{slug}"
     for sub in ("src", "compositions", "parts", "tools", "assets/voice/raw/takes_live", "assets/bgm", "assets/fonts", "assets/img", "assets/sfx", "renders"):
         (proj / sub).mkdir(parents=True, exist_ok=True)
@@ -483,6 +515,8 @@ def build_zacilingua_video(
                 shutil.copy2(f, proj / folder / f.name)
     for f in ("captions.tpl.html", "wipes.tpl.html", "build_scenes.py"):
         shutil.copy2(TEMPLATE_DIR / "tools" / f, proj / "tools" / f)
+    cap = proj / "tools" / "captions.tpl.html"  # subtítulos más grandes: se leen sin acercar el teléfono
+    cap.write_text(cap.read_text(encoding="utf-8").replace("font-size: 54px", "font-size: 66px"), encoding="utf-8")
     shutil.copy2(TEMPLATE_DIR / "hyperframes.json", proj / "hyperframes.json")
     (proj / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -494,7 +528,7 @@ def build_zacilingua_video(
         proc = subprocess.Popen(
             cmd,
             cwd=str(proj),
-            stdout=subprocess.PIPE,
+            env=UTF8_ENV, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
             encoding="utf-8",

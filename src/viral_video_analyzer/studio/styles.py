@@ -14,11 +14,11 @@ ESCENAS = {
     "craft": {
         "pradera": "Pradera", "aldea": "Aldea", "cueva": "Cueva con minerales", "infierno": "Mundo de lava",
         "nieve": "Montaña nevada", "desierto": "Desierto", "noche": "Noche con antorchas",
-        "casa": "Casa de madera", "cielo": "Islas flotantes",
+        "casa": "Casa de madera", "cielo": "Islas flotantes", "piramide": "Pirámide maya", "cenote": "Cenote",
     },
     "blocks": {
         "parque": "Parque", "ciudad": "Ciudad", "cuarto": "Cuarto gamer", "escuela": "Escuela",
-        "espacio": "Espacio", "volcan": "Volcán", "playa": "Playa",
+        "espacio": "Espacio", "volcan": "Volcán", "playa": "Playa", "plaza": "Plaza de Yucatán", "cenote": "Cenote",
     },
 }
 
