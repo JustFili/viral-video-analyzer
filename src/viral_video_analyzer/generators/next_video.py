@@ -11,8 +11,15 @@ from ..memory.playbook import top_rules
 from ..models import utcnow
 
 CHANNEL_CONTEXT = {
-    "zacilingua": "Zacilingua (TikTok/Shorts): enseña maya yucateco e idiomas de forma rápida y divertida.",
-    "justfilii": "JustFilii (YouTube): gaming y shorts animados con IA.",
+    "zacilingua": (
+        "Zacilingua (TikTok/Shorts): enfocado exclusivamente en el traductor de maya yucateco "
+        "(palabras, frases, pronunciación y expresiones en maya de forma rápida y divertida)."
+    ),
+    "justfilii": (
+        "JustFilii (YouTube/TikTok): contenido de entretenimiento en general "
+        "(curiosidades, '¿qué pasaría si...?', retos, gaming y shorts dinámicos o animados; "
+        "no es canal de idiomas ni de traductor en maya)."
+    ),
 }
 
 

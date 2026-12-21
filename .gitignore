@@ -21,3 +21,7 @@ data/*.sqlite-journal
 .idea/
 .DS_Store
 Thumbs.db
+
+# Generado por el Studio
+data/thumbs/
+data/publish_kits/

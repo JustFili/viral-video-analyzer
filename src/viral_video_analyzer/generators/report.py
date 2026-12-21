@@ -21,7 +21,7 @@ def _num(x: float | int | None) -> str:
 
 def build_report(settings: Settings, db: Database, playbook: dict,
                  analyses: list[VideoAnalysis] | None = None,
-                 stats: dict | None = None, next_video_path: Path | None = None) -> str:
+                 stats: dict | None = None, next_video_path: Path | list[Path] | None = None) -> str:
     now = utcnow()
     niche = [v for v in db.list_videos("niche") if is_viral(v, settings.channels.niche)]
     niche.sort(key=virality_score, reverse=True)
@@ -89,8 +89,11 @@ def build_report(settings: Settings, db: Database, playbook: dict,
     out.append("")
 
     if next_video_path:
-        out += ["## Próximos guiones", "",
-                f"Generados en `{next_video_path.relative_to(settings.root).as_posix()}`.", ""]
+        paths = next_video_path if isinstance(next_video_path, list) else [next_video_path]
+        out += ["## Próximos guiones", ""]
+        for p in paths:
+            out.append(f"- Generados en `{p.relative_to(settings.root).as_posix()}`.")
+        out.append("")
     return "\n".join(out)
 
 

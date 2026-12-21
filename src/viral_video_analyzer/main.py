@@ -143,6 +143,13 @@ def cmd_run_auto(args) -> None:
     console.print(f"[bold green]Flujo completo.[/] Reporte: {path}")
 
 
+def cmd_studio(args) -> None:
+    s = _settings(args)  # carga .env antes de que el studio lea sus rutas
+    from .studio.server import run_studio_server
+
+    run_studio_server(s, host=args.host, port=args.port, open_browser=not args.no_open)
+
+
 # ---------------------------------------------------------------- parser
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="vva", description="Analizador de YouTube Shorts virales")
@@ -182,11 +189,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     c = sub.add_parser("run-auto", help="Flujo completo: recolectar, analizar, playbook, reporte")
     c.add_argument("--limit", type=int, help="Máximo de videos a analizar")
-    c.add_argument("--channel", default="zacilingua", help="Canal para los guiones generados")
+    c.add_argument("--channel", default="zacilingua,justfilii",
+                   help="Canal(es) separados por coma para los guiones generados")
     c.add_argument("--no-generate", action="store_true", help="No generar guiones al final")
     c.add_argument("--skip-niche", action="store_true")
     c.add_argument("--skip-references", action="store_true")
     c.set_defaults(func=cmd_run_auto)
+
+    c = sub.add_parser("studio", help="Abrir la interfaz web local para generar guiones y videos")
+    c.add_argument("--host", default="127.0.0.1")
+    c.add_argument("--port", type=int, default=8765)
+    c.add_argument("--no-open", action="store_true", help="No abrir el navegador automáticamente")
+    c.set_defaults(func=cmd_studio)
 
     return p
 

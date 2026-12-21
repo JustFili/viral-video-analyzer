@@ -107,6 +107,43 @@ redactada un poco distinto) se fusiona con la existente. El mismo video nunca su
 | `data/outputs/next_video_*.md/.json` | Ganchos y guiones generados |
 | `reports/report_*.md`, `reports/latest.md` | Reportes de cada corrida |
 
+## Shorts Studio (interfaz local)
+
+```powershell
+vva studio            # o doble clic en INICIAR_STUDIO.bat
+```
+
+Abre `http://127.0.0.1:8765` con tres secciones:
+
+- **Crear**: canal → estilo y tema → guion editable toma por toma → video MP4 con voz, música y subtítulos.
+- **Biblioteca**: todos los videos generados, con reproductor y descarga.
+- **Tendencias**: hashtags con más vistas por día y reglas del playbook.
+
+### Estilos de JustFilii
+
+| Estilo | Qué es |
+|---|---|
+| Caricatura 3D | Personaje de tinta en un mundo 3D |
+| Mundo de cubos | Historia en un mundo de bloques pixelado (tipo Minecraft): 9 escenarios |
+| Bloques de juguete | Muñecos de plástico en sets de colores (tipo Roblox): 7 escenarios |
+| Parkour de cubos | El personaje salta sin parar mientras se narra la historia |
+| Obby de colores | Carrera de obstáculos sobre lava mientras se narra |
+
+Los cuatro estilos de bloques son modelos y texturas propios generados por código
+(`studio/remotion/mundos/`); no usan archivos de Minecraft ni de Roblox y no están afiliados a ellos.
+
+### Título y hashtags recomendados
+
+Al terminar cada render aparece un kit para copiar y pegar: título, alternativas, descripción y hashtags.
+Cada hashtag medido muestra la mediana de vistas por día y en cuántos videos analizados aparece. Se descartan
+los que solo usa un canal. Si la IA no responde, el kit se arma solo con los datos medidos.
+
+### Requisitos del Studio
+
+Además de este repo necesita `ffmpeg`, Node.js, `GEMINI_API_KEY` y los proyectos locales de video, que no
+están incluidos: ShortsStudio (Remotion + Whisper) para JustFilii y ZACILINGUA (Hyperframes) para Zacilingua.
+Sus rutas se configuran con `VVA_SHORTS_STUDIO_DIR` y `VVA_ZACILINGUA_DIR`.
+
 ## Automatización con GitHub Actions
 
 `.github/workflows/auto-analyze.yml` corre `vva run-auto` los lunes y jueves (13:00 UTC). También
@@ -138,12 +175,16 @@ guardado atómico), el parseo de JSON y subtítulos, y la persistencia en SQLite
 ├── config/channels.yaml          # canales de referencia, nicho y umbrales
 ├── prompts/
 │   ├── analyze_video.md          # análisis comparativo -> JSON estricto
-│   └── apply_learnings.md        # reglas top -> ganchos y guiones
+│   ├── apply_learnings.md        # reglas top -> ganchos y guiones
+│   ├── justfilii_*.md            # guiones de JustFilii (caricatura y bloques)
+│   ├── zacilingua_video.md       # guiones de Zacilingua
+│   └── publish_kit.md            # título, descripción y hashtags
 ├── src/viral_video_analyzer/
 │   ├── collectors/               # yt-dlp, YouTube Data API, subtítulos
 │   ├── analyzers/                # métricas, cliente LLM, análisis comparativo
 │   ├── memory/                   # SQLite y playbook.json
 │   ├── generators/               # próximos guiones y reporte Markdown
+│   ├── studio/                   # interfaz web, estilos y motor 3D
 │   ├── pipeline.py               # collect / analyze / run_auto
 │   └── main.py                   # CLI (vva)
 ├── tests/

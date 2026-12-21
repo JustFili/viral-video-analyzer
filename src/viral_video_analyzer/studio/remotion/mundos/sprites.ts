@@ -1,0 +1,30 @@
+// Objetos en 3D a partir de dibujos de píxeles: el Studio los pide por nombre (campo "props").
+type Sprite = { p: Record<string, string>; r: string[] };
+const K = "#241c2b";
+export const SPRITES: Record<string, Sprite> = {
+  diamante: { p: { k: "#1d6f7d", a: "#4fe9e0", b: "#c6fffa", c: "#22b3bd" }, r: ["..kkkkkk..", ".kbbaaack.", "kbbaaaacck", "kaaaaaacck", ".kaaaacck.", "..kaacck..", "...kack...", "....kk...."] },
+  corazon: { p: { k: "#6e1022", a: "#ff3b52", b: "#ffb0ba" }, r: [".kk...kk.", "kaak.kaak", "kabakaaak", "kaaaaaaak", "kaaaaaaak", ".kaaaaak.", "..kaaak..", "...kak...", "....k...."] },
+  estrella: { p: { k: "#8f5a00", a: "#ffd12e", b: "#fff3b0" }, r: ["....kk....", "...kbak...", "...kbak...", "kkkkbakkkk", "kbbaaaaaak", ".kaaaaaak.", "..kaaaak..", ".kaaaaaak.", ".kaakkaak.", ".kkk..kkk."] },
+  moneda: { p: { k: "#8f5a00", a: "#ffc91f", b: "#fff0a0", c: "#d18f0c" }, r: ["..kkkk..", ".kbbaak.", "kbaccaak", "kbacaaak", "kaacaack", "kaaccack", ".kaaack.", "..kkkk.."] },
+  dinero: { p: { k: "#175a2b", a: "#4fc46a", b: "#d9ffe0" }, r: ["kkkkkkkkkkk", "kaaaabaaaak", "kaaabbbaaak", "kbaabaaaabk", "kaaabbbaaak", "kbaaaabaabk", "kaaabbbaaak", "kaaaabaaaak", "kkkkkkkkkkk"] },
+  trofeo: { p: { k: "#8f5a00", a: "#ffcf2b", b: "#fff3b0", c: "#4a3a34" }, r: ["kkkkkkkkkk", "k.kbaaak.k", "k.kbaaak.k", "kkkbaaakkk", "..kbaaak..", "...kaak...", "....kk....", "....kk....", "..cccccc..", "..cccccc.."] },
+  espada: { p: { k: "#173b57", a: "#69d9f2", b: "#dcfbff", c: "#7a4e2a" }, r: ["........kkk", ".......kabk", "......kabk.", ".....kabk..", "....kabk...", "kk.kabk....", "kakabk.....", ".kakk......", "..kak......", ".cckkk.....", "cc........."] },
+  pico: { p: { k: "#33363f", a: "#b9c1cc", c: "#8a5a30" }, r: ["..kkkkk...", ".kaaaaakk.", "..kkkkaaak", "....cckaak", "...cc.kaak", "..cc...kak", ".cc....kak", "cc......k."] },
+  cofre: { p: { k: "#3d2512", a: "#b57a35", b: "#d99c4d", c: "#ffd84a" }, r: ["kkkkkkkkkk", "kbbbbbbbbk", "kbaaaaaabk", "kkkkcckkkk", "kaaaccaaak", "kaaaaaaaak", "kaaaaaaaak", "kkkkkkkkkk"] },
+  dinamita: { p: { k: "#7c1717", a: "#e53b35", b: "#f7f2e6", c: "#ffd84a", d: K }, r: ["....c.....", "....d.....", "kakakakaka", "kakakakaka", "bbbbbbbbbb", "bdddbdbddb", "bbbbbbbbbb", "kakakakaka", "kakakakaka"] },
+  pocion: { p: { k: "#4b3a63", a: "#d44fe0", b: "#ffc4ff", c: "#a5703c", d: "#e8f4ff" }, r: ["...cc...", "..kddk..", "...kk...", "..kddk..", ".kdaaak.", "kbaaaaak", "kbaaaaak", ".kaaaak.", "..kkkk.."] },
+  fuego: { p: { k: "#d9340b", a: "#ff8a1f", b: "#ffe45c" }, r: ["....k....", "...kk.k..", "..kak.kk.", ".kaaakak.", ".kaabaak.", "kaabbbaak", "kabbbbbak", ".kabbbak.", "..kkkkk.."] },
+  calavera: { p: { k: K, a: "#f2efe6", b: "#cfc9ba" }, r: [".kkkkkkk.", "kaaaaaaak", "kaaaaaaak", "kakkakkak", "kakkakkak", "kaaakaaak", ".kaaaaak.", ".kakakak.", ".kkkkkkk."] },
+  llave: { p: { k: "#8f5a00", a: "#ffcf2b" }, r: [".kkkk.....", "kaaaak....", "kakkakkkkk", "kakkaaaaak", "kaaaakkkak", ".kkkk..kkk"] },
+  libro: { p: { k: "#4a1f1a", a: "#c2453a", b: "#fff6e0", c: "#ffd84a" }, r: ["kkkkkkkk.", "kaaaaaakb", "kaccccakb", "kaaaaaakb", "kaccaaakb", "kaaaaaakb", "kaaaaaakb", "kkkkkkkkb", ".bbbbbbbb"] },
+  pastel: { p: { k: "#5b2f1d", a: "#fff7f0", b: "#ff5a6e", c: "#c58148", d: "#ffd84a" }, r: ["....d.....", "....b.....", ".kkkkkkkk.", "kaabaabaak", "kaaaaaaaak", "kacaaccaak", "kccccccccc", "kbbbbbbbbk", "kcccccccck", ".kkkkkkkk."] },
+  comida: { p: { k: "#5a3212", a: "#e8a04a", b: "#fff0c0", c: "#5cb63c", d: "#7a3b20", e: "#ffcb2e" }, r: ["..kkkkkk..", ".kabaabak.", "kaaabaaaak", "kaaaaaaaak", "cccccccccc", "eeeeeeeeee", "dddddddddd", "kaaaaaaaak", ".kkkkkkkk."] },
+  computadora: { p: { k: "#2a2d38", a: "#3fb6ff", b: "#d8f3ff", c: "#8b93a5" }, r: ["kkkkkkkkkkk", "kaaaaaaaaak", "kabbbaaaaak", "kaaaaaaaaak", "kabbbbbaaak", "kaaaaaaaaak", "kkkkkkkkkkk", "....ccc....", "..ccccccc.."] },
+  celular: { p: { k: "#23252f", a: "#5ad1ff", b: "#ffffff", c: "#ff4f7b" }, r: ["kkkkkk", "kaaaak", "kabbak", "kaaaak", "kcaack", "kcccck", "kaccak", "kaaaak", "kkbbkk", "kkkkkk"] },
+  reloj: { p: { k: "#49351c", a: "#fff8e6", b: "#ffcf2b", r: "#e3392f", d: K }, r: ["..kkkkk..", ".kbbbbbk.", "kbaadaabk", "kbaadaabk", "kbaadrrbk", "kbaaaaabk", "kbaaaaabk", ".kbbbbbk.", "..kkkkk.."] },
+  cerebro: { p: { k: "#8c2f58", a: "#ff93ba", b: "#ffc9dc", c: "#d65f8c" }, r: ["..kkkkkk..", ".kbacabak.", "kbaacacaak", "kacaacaack", "kaaccaacak", "kacaacaaak", ".kaacackk.", "..kkkkak..", ".....kk..."] },
+  cohete: { p: { k: "#30384c", a: "#f3f6fb", b: "#ff4f4f", c: "#58c7ff", d: "#ffb52e" }, r: ["....kk....", "...kbbk...", "..kbbbbk..", "..kaaaak..", "..kaccak..", "..kaccak..", ".kkaaaakk.", "kbkaaaakbk", "kbkkkkkkbk", "....dd....", "...dddd..."] },
+  bomba: { p: { k: "#17181f", a: "#3a3d4c", b: "#8f95aa", c: "#c9a26b", d: "#ffb52e" }, r: ["......cd.", ".....c...", "..kkkkk..", ".kbbaaak.", "kbbaaaaak", "kbaaaaaak", "kaaaaaaak", ".kaaaaak.", "..kkkkk.."] },
+  pregunta: { p: { k: "#5b3b00", a: "#ffd12e" }, r: [".kkkkkk.", "kaaaaaak", "kakkkaak", "kkk.kaak", "...kaak.", "..kaak..", "..kkkk..", "..kaak..", "..kkkk.."] },
+  alerta: { p: { k: "#6e0f0f", a: "#ff4436", b: "#ffffff" }, r: ["....kk....", "...kaak...", "...kbbk...", "..kabbak..", "..kabbak..", ".kaabbaak.", ".kaaaaaak.", "kaaabbaaak", "kkkkkkkkkk"] },
+};
