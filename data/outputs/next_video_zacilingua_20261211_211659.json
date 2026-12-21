@@ -1,0 +1,175 @@
+{
+  "ideas": [
+    {
+      "title": "No digas HOLA en Maya, di esto",
+      "hook_options": [
+        {
+          "text": "¿Sigues diciendo 'hola' en maya? ¡Estás quedando mal!",
+          "technique": "Conflicto incómodo en segunda persona"
+        },
+        {
+          "text": "¿Cómo se saludan los verdaderos mayas hoy?",
+          "technique": "Pregunta directa sobre tema cotidiano"
+        },
+        {
+          "text": "¡Deja de traducir 'hola' palabra por palabra al maya!",
+          "technique": "Frase de acción imperativa"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¡Deja de decir 'hola' literal en maya!",
+          "on_screen_text": "¡NO DIGAS 'HOLA' EN MAYA! ❌",
+          "visual": "Primer plano del creador haciendo gesto de alto con cara de desaprobación."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 11,
+          "voiceover": "En Yucatán decimos: Ba'ax ka wa'alik. Se pronuncia 'Bah-ash kah wa-ah-lik' y significa ¿qué dices?",
+          "on_screen_text": "Ba'ax ka wa'alik?\n(Bah-ash kah wa-ah-lik) 🗣️",
+          "visual": "Texto gigante con la pronunciación fonética mientras el creador señala la pantalla al ritmo de la voz."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 11,
+          "end_sec": 15,
+          "voiceover": "Si respondes 'Mixba'al' que es 'nada', ¡ya hablas como local!",
+          "on_screen_text": "Mixba'al = Nada 🥑",
+          "visual": "Creador guiñando el ojo y sonriendo a la cámara."
+        }
+      ],
+      "cta": "¿Sabías esto? Comenta 'Ba'ax' si quieres parte 2.",
+      "rules_applied": [
+        "Iniciar el primer segundo con una frase de acción en segunda persona o conflicto incómodo.",
+        "Mantener la duración entre 12 y 20 segundos para maximizar la tasa de retención completa.",
+        "Eliminar pausas o silencios de más de un segundo entre frases en la locución."
+      ],
+      "caption": "¡Saluda como un verdadero maya yucateco! 🌺 Aprende 'Ba'ax ka wa'alik' en 15 segundos. #AprendeMaya #Zacilingua",
+      "hashtags": [
+        "#maya",
+        "#yucatan",
+        "#aprendemaya",
+        "#idiomas",
+        "#zacilingua"
+      ]
+    },
+    {
+      "title": "¿Cómo decir TENGO HAMBRE en Maya?",
+      "hook_options": [
+        {
+          "text": "¿Sabes decir que te mueres de hambre en maya?",
+          "technique": "Pregunta directa sin preámbulos"
+        },
+        {
+          "text": "Toca tu vientre y di esta palabra en maya si tienes hambre.",
+          "technique": "Reto visual y de acción directa"
+        },
+        {
+          "text": "¡Tu estómago habla maya y no lo sabías!",
+          "technique": "Dato curioso extravagante"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¿Sabes pedir comida en maya en 3 segundos?",
+          "on_screen_text": "¿TENGO HAMBRE EN MAYA? 🌮",
+          "visual": "El creador se toca el estómago haciendo sonido de rugido de tripa."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 10,
+          "voiceover": "Solo di: In wi'ij. Pronúncialo 'In wi-ij'. Significa literalmente: Tengo hambre.",
+          "on_screen_text": "In wi'ij 🥑\n(In wi-ij)",
+          "visual": "Aparece un taco volando en animación simple y la palabra en verde fosforescente."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 10,
+          "end_sec": 14,
+          "voiceover": "Repite conmigo: In wi'ij... ¡y a comer tacos!",
+          "on_screen_text": "¡In wi'ij! 🌮",
+          "visual": "El creador muerde un taco ficticio mirando fijamente a la cámara."
+        }
+      ],
+      "cta": "¿Tienes hambre ahora mismo? Comenta 'In wi'ij'.",
+      "rules_applied": [
+        "Limitar videos humorísticos o educativos breves a menos de 15 segundos para elevar la retención.",
+        "Lanzar una pregunta directa o reto en los primeros 3 segundos sin introducciones.",
+        "Iniciar la primera frase directamente con el conflicto o dato curioso sin preámbulos."
+      ],
+      "caption": "¡Que no te agarre el hambre en Yucatán sin saber decir esto! 🌮 In wi'ij = Tengo hambre. #MayaRapido #Shorts",
+      "hashtags": [
+        "#mayayucateco",
+        "#mexico",
+        "#aprenderidiomas",
+        "#zacilingua",
+        "#culturamaya"
+      ]
+    },
+    {
+      "title": "Aprende a decir TE AMO en Maya",
+      "hook_options": [
+        {
+          "text": "Dile esto a tu crush en maya y te dirá que sí.",
+          "technique": "Conflicto / beneficio romántico directo"
+        },
+        {
+          "text": "¿Cómo se dice TE AMO en maya yucateco?",
+          "technique": "Pregunta directa"
+        },
+        {
+          "text": "¡Mira cómo suena la palabra más hermosa del maya!",
+          "technique": "Acción inmediata con expectativa"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 2,
+          "voiceover": "¡Dile esto a tu crush hoy!",
+          "on_screen_text": "Dile 'TE AMO' en Maya ❤️",
+          "visual": "Creador sosteniendo un corazón rojo gigante frente a la cámara."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 2,
+          "end_sec": 9,
+          "voiceover": "Te amo se dice: In yaakumech. Pronuncia 'In yah-koo-mech'. Yaakún significa amar.",
+          "on_screen_text": "In yaakumech 💕\n(In yah-koo-mech)",
+          "visual": "Fondo rosa, texto brillante con la pronunciación fonética clara."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 9,
+          "end_sec": 13,
+          "voiceover": "Etiqueta a la persona que quieres que te diga In yaakumech.",
+          "on_screen_text": "In yaakumech = Te amo ✨",
+          "visual": "El creador lanza un beso a la cámara en un bucle continuo."
+        }
+      ],
+      "cta": "Etiqueta a tu persona favorita en los comentarios.",
+      "rules_applied": [
+        "Mostrar el conflicto o reto visual principal en el primer segundo del video.",
+        "Ir directo a la acción o remate visual en el segundo cero sin introducciones habladas.",
+        "Mantener la duración por debajo de 30 segundos para historias o datos curiosos simples."
+      ],
+      "caption": "Dedícale un 'In yaakumech' a esa persona especial ❤️ Aprende maya fácil con Zacilingua.",
+      "hashtags": [
+        "#amor",
+        "#teamo",
+        "#maya",
+        "#yucatan",
+        "#zacilingua"
+      ]
+    }
+  ]
+}

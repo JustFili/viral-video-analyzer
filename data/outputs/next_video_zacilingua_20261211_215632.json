@@ -1,0 +1,175 @@
+{
+  "ideas": [
+    {
+      "title": "¿Cómo mandar a dormir a alguien en maya?",
+      "hook_options": [
+        {
+          "text": "¿Quieres mandar a dormir a alguien en maya sin que se moleste?",
+          "technique": "Pregunta directa sobre situación cotidiana"
+        },
+        {
+          "text": "Mira lo que pasa si le dices 'Xeen wenel' a un yucateco",
+          "technique": "Desafío de curiosidad con reacción"
+        },
+        {
+          "text": "Deja de decir 'vete a dormir', mejor usa esta palabra en maya",
+          "technique": "Frase de acción en segunda persona"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¿Cómo mandas a alguien a dormir en maya de forma divertida?",
+          "on_screen_text": "¿CÓMO DECIR 'VETE A DORMIR' EN MAYA? 😴",
+          "visual": "El creador señala la cámara con expresión cómica de cansancio."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 10,
+          "voiceover": "Solo diles: 'Xeen wenel'. Se pronuncia Shen-we-nel y significa literalmente vete a dormir.",
+          "on_screen_text": "Xeen wenel ➡️ (Shen-we-nel) = Vete a dormir 🛌",
+          "visual": "Texto en pantalla gigante con la guía fonética y sticker animado de cama."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 10,
+          "end_sec": 15,
+          "voiceover": "Guárdalo antes de que se te olvide usarlo hoy en la noche.",
+          "on_screen_text": "¡Guárdalo ya! 💾",
+          "visual": "El creador hace el gesto de guardar el video apuntando abajo a la derecha."
+        }
+      ],
+      "cta": "Guarda este video para cuando necesites mandar a dormir a alguien.",
+      "rules_applied": [
+        "[gancho] Iniciar en el segundo cero con una pregunta directa sobre un tema cotidiano o curioso.",
+        "[estructura] Mantener la duración entre 12 y 20 segundos para maximizar la tasa de retención completa.",
+        "[ritmo] Eliminar pausas o silencios de más de un segundo entre frases en la locución."
+      ],
+      "caption": "Aprende a decir 'Vete a dormir' en maya yucateco rápido y fácil. 😴 Maya para el día a día. #AprendeMaya #Zacilingua",
+      "hashtags": [
+        "#AprendeMaya",
+        "#MayaYucateco",
+        "#Yucatan",
+        "#Idiomas",
+        "#Zacilingua"
+      ]
+    },
+    {
+      "title": "La palabra maya para describir a tu amigo panzón",
+      "hook_options": [
+        {
+          "text": "Existe una palabra maya exacta para describir a tu amigo panzón",
+          "technique": "Dato curioso e identificación social directa"
+        },
+        {
+          "text": "No le digas gordo a tu amigo, dile esta palabra en maya",
+          "technique": "Frase de acción en segunda persona con reto"
+        },
+        {
+          "text": "¿Sabías que los mayas tienen una palabra tierna para la panza?",
+          "technique": "Pregunta directa sobre curiosidad lingüística"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Existe una palabra en maya perfecta para describir a tu amigo el tragón.",
+          "on_screen_text": "PALABRA MAYA INFALIBLE 🥑",
+          "visual": "El creador se infla el estómago exageradamente frente a la cámara."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 12,
+          "voiceover": "Se dice 'Purux', pronúncialo Poo-roosh. Significa alguien de panza grande y simpática.",
+          "on_screen_text": "PURUX ➡️ (Poo-roosh) = Panzón simpático 🤰✨",
+          "visual": "Aparece la palabra en texto llamativo con la pronunciación fonética clara."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 12,
+          "end_sec": 18,
+          "voiceover": "Etiqueta a tu amigo el más Purux en los comentarios.",
+          "on_screen_text": "Etiqueta a tu amigo PURUX 👇",
+          "visual": "El creador se ríe y señala la sección de comentarios."
+        }
+      ],
+      "cta": "Etiqueta a tu amigo más Purux en los comentarios.",
+      "rules_applied": [
+        "[gancho] Iniciar la primera frase directamente con el conflicto o dato curioso sin preámbulos.",
+        "[gancho] Mostrar el conflicto o reto visual principal en el primer segundo del video.",
+        "[estructura] Mantener la duración por debajo de 30 segundos para historias o datos curiosos simples."
+      ],
+      "caption": "¿Tienes un amigo Purux? 🤭 Descubre el significado de esta palabra maya tan popular en Yucatán. #MayaYucateco #Purux",
+      "hashtags": [
+        "#MayaYucateco",
+        "#DiccionarioMaya",
+        "#Yucatan",
+        "#HumorYucateco",
+        "#Zacilingua"
+      ]
+    },
+    {
+      "title": "¿Saludas mal en maya? Corrige esto en 10 segundos",
+      "hook_options": [
+        {
+          "text": "¿Apoco sigues diciendo 'Hola' normal cuando vas a Yucatán?",
+          "technique": "Pregunta de reto incómodo"
+        },
+        {
+          "text": "Deja de saludar en español y aprende este saludo maya en 3 segundos",
+          "technique": "Frase de acción en segunda persona"
+        },
+        {
+          "text": "¿Sabías que 'Bix a beel' no significa simplemente 'Hola'?",
+          "technique": "Dato curioso directo sobre traducción"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¿Sigues diciendo 'Hola' en Yucatán? Estás cometiendo un error.",
+          "on_screen_text": "¡NO SALUDES ASÍ EN MAYA! ❌",
+          "visual": "El creador hace una cruz con los brazos con expresión de desaprobación."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 10,
+          "voiceover": "Di mejor: 'Bix a beel'. Se pronuncia Bish-a-bel y significa '¿Cómo está tu camino?'.",
+          "on_screen_text": "Bix a beel ➡️ (Bish-a-bel) = ¿Cómo está tu camino? 🛣️",
+          "visual": "Texto en pantalla dinámico mostrando la frase en maya y su hermoso significado literal."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 10,
+          "end_sec": 14,
+          "voiceover": "Sígueme para aprender maya real todos los días.",
+          "on_screen_text": "Sígueme para más Maya 🌺",
+          "visual": "El creador guiña el ojo y señala el botón de seguir."
+        }
+      ],
+      "cta": "Sígueme para dominar el maya yucateco rápidamente.",
+      "rules_applied": [
+        "[retencion] Limitar videos humorísticos o educativos breves a menos de 15 segundos para elevar la retención.",
+        "[gancho] Lanzar una pregunta directa o reto en los primeros 3 segundos sin introducciones.",
+        "[gancho] Iniciar el primer segundo con una frase de acción en segunda persona o conflicto incómodo."
+      ],
+      "caption": "El saludo en maya tiene un significado hermoso. 🙏 Aprende 'Bix a beel' hoy mismo. #TraductorMaya #Zacilingua",
+      "hashtags": [
+        "#AprendeMaya",
+        "#BixaBeel",
+        "#MayaYucateco",
+        "#CulturaMaya",
+        "#Zacilingua"
+      ]
+    }
+  ]
+}

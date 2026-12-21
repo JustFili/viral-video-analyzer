@@ -1,0 +1,175 @@
+{
+  "ideas": [
+    {
+      "title": "El insulto más tierno en Maya",
+      "hook_options": [
+        {
+          "text": "¡Nunca le digas esto a un yucateco a menos que lo ames!",
+          "technique": "Conflicto cultural directo"
+        },
+        {
+          "text": "¿Te están insultando o te están enamorando en maya?",
+          "technique": "Patrón interrumpido llamativo"
+        },
+        {
+          "text": "Grité esto en Mérida y todos me sonrieron.",
+          "technique": "Conducta inusual"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¡Nunca le digas esto a un yucateco a menos que lo ames!",
+          "on_screen_text": "¿Insulto o amor?",
+          "visual": "Primer plano expresivo comiendo un panucho con cara de sorpresa."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 12,
+          "voiceover": "La palabra es 'Chan peek'' [Pronunciación: Chan peck]. Significa perrito, pero si agregas 'K'as' dices 'K'as chan peek'' [Pronunciación: K'as chan peck].",
+          "on_screen_text": "Chan peek' (Chan peck)\nK'as chan peek'",
+          "visual": "Corte rápido a un cachorro feíto pero tierno con texto dinámico maya en pantalla."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 12,
+          "end_sec": 18,
+          "voiceover": "Te están diciendo 'perrito feo', ¡pero con infinito cariño!",
+          "on_screen_text": "K'as chan peek' = Perrito feo tierno",
+          "visual": "Zoom in rápido a cámara mostrando el texto de la traducción final."
+        }
+      ],
+      "cta": "Guarda este video antes de que se te olvide cómo responder en Yucatán.",
+      "rules_applied": [
+        "[estructura] Mantener la duración por debajo de los 30 segundos para maximizar el porcentaje de retención.",
+        "[ritmo] Eliminar pausas y silencios entre frases para acelerar el ritmo del diálogo.",
+        "[gancho] Inicia con un conflicto visual o cultural directo en los primeros tres segundos."
+      ],
+      "caption": "El insulto más tierno del maya yucateco 🐶❤️ Aprende a decir 'K'as chan peek'' sin herir a nadie.",
+      "hashtags": [
+        "#MayaYucateco",
+        "#Zacilingua",
+        "#AprendeMaya",
+        "#Yucatan",
+        "#ShortsEspanol"
+      ]
+    },
+    {
+      "title": "Decir NO SÉ en maya en 1 segundo",
+      "hook_options": [
+        {
+          "text": "Los yucatecos no dicen 'no sé', dicen ESTO.",
+          "technique": "Máxima curiosidad visual"
+        },
+        {
+          "text": "Olvídate del español, esta palabra te salva en Yucatán.",
+          "technique": "Premisa absurda"
+        },
+        {
+          "text": "Hice este sonido en el mercado y me entendieron al instante.",
+          "technique": "Acción visual inusual"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Los yucatecos no dicen 'no sé', dicen ESTO.",
+          "on_screen_text": "¿No sabes maya?",
+          "visual": "Gesto exagderado de confusión a cámara sin pausas iniciales."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 10,
+          "voiceover": "En lugar de complicarte, solo di 'Ma' in woojel' [Pronunciación: Ma in wojel]. O más rápido: ¡Mixba'al! [Pronunciación: Mish-ba-al].",
+          "on_screen_text": "Ma' in woojel (Ma in wojel)\nMixba'al (Mishbaal)",
+          "visual": "Aparición rápida de letras de colores fosforescentes al ritmo de la voz."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 10,
+          "end_sec": 15,
+          "voiceover": "Úsalo hoy mismo para sonar como todo un nativo.",
+          "on_screen_text": "¡Guárdalo ya!",
+          "visual": "Guiño a la cámara con transición directa de regreso al inicio en loop."
+        }
+      ],
+      "cta": "Comenta si ya conocías la palabra Mixba'al.",
+      "rules_applied": [
+        "[retencion] Mantener la duración total por debajo de 20 segundos para asegurar altas tasas de retención.",
+        "[ritmo] Eliminar pausas o silencios mayores a un segundo en la locución o edición.",
+        "[gancho] Iniciar el video directamente en el punto de máxima tensión o curiosidad visual."
+      ],
+      "caption": "Resuelve cualquier pregunta en Yucatán con 'Ma' in woojel' o 'Mixba'al' 🌴 rapidísimo.",
+      "hashtags": [
+        "#AprenderMaya",
+        "#DiccionarioMaya",
+        "#YucatanTurismo",
+        "#Zacilingua",
+        "#Shorts"
+      ]
+    },
+    {
+      "title": "Hablas maya y no lo sabías",
+      "hook_options": [
+        {
+          "text": "Llevas toda tu vida hablando maya sin darte cuenta.",
+          "technique": "Patrón interrumpido llamativo"
+        },
+        {
+          "text": "¡Esta palabra cotidiana NO es del español!",
+          "technique": "Conflicto cultural directo"
+        },
+        {
+          "text": "Muestra este objeto a la cámara y sabrás su origen secreto.",
+          "technique": "Acción visual inusual"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Llevas toda tu vida hablando maya sin darte cuenta.",
+          "on_screen_text": "¿Hablas maya sin saberlo?",
+          "visual": "Señalar directo a la cámara con expresión de revelación sorpresiva."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 14,
+          "voiceover": "¿Has dicho 'Cenote'? Viene de 'Ts'ono'ot' [Pronunciación: Tzo-no-ot] que significa pozo de agua. ¿Y un 'Chuchuluco'? Viene de 'Ch'uuch'' [Pronunciación: Ch-uch], que es chupar o chichón.",
+          "on_screen_text": "Ts'ono'ot = Cenote\nCh'uuch' = Chuchuluco",
+          "visual": "Cortes ultra rápidos entre fotos de un cenote espectacular y un chichón animado."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 14,
+          "end_sec": 22,
+          "voiceover": "Comenta cuál otra palabra mexicana crees que viene del maya.",
+          "on_screen_text": "Comenta abajo ⬇️",
+          "visual": "Texto en pantalla gigante apuntando al área de comentarios."
+        }
+      ],
+      "cta": "Suscríbete a Zacilingua para descubrir más palabras en maya.",
+      "rules_applied": [
+        "[estructura] Condensar la duración del video por debajo de los 30 segundos para maximizar la tasa de finalización",
+        "[ritmo] Eliminar pausas y silencios entre frases para acelerar el ritmo del diálogo.",
+        "[gancho] Iniciar los primeros tres segundos con una premisa absurda o un patrón interrumpido llamativo."
+      ],
+      "caption": "Palabras en español mexicano que en realidad provienen del maya yucateco 😱 Maya cotidiano.",
+      "hashtags": [
+        "#CulturaMaya",
+        "#PalabrasMayas",
+        "#LenguaMaya",
+        "#Zacilingua",
+        "#MexicoVirales"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "ideas": [
+    {
+      "title": "¿Qué pasa si lanzas un iPhone al magma?",
+      "hook_options": [
+        {
+          "text": "Tiré un celular de mil dólares a un volcán real y esto fue lo que pasó.",
+          "technique": "Acción visual inusual y alta tensión"
+        },
+        {
+          "text": "Jamás hagas esto con tu teléfono a menos que quieras ver una explosión.",
+          "technique": "Premisa absurda e interrupción de patrón"
+        },
+        {
+          "text": "¿Un celular soporta mil grados de lava ardiente?",
+          "technique": "Conflicto visual directo"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Tiré un celular de mil dólares a un volcán real y esto fue lo que pasó.",
+          "on_screen_text": "¡CELULAR VS LAVA!",
+          "visual": "Primer plano de una mano sosteniendo un smartphone sobre magma hirviendo cayendo en cámara lenta."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 12,
+          "voiceover": "Al tocar la roca líquida a mil grados, la batería no explotó al instante. En tres segundos la pantalla se derritió como queso fresco.",
+          "on_screen_text": "1000°C 熔",
+          "visual": "Corte rápido al celular flotando en la lava mientras se derrite la pantalla instantáneamente."
+        },
+        {
+          "block": "clímax",
+          "start_sec": 12,
+          "end_sec": 18,
+          "voiceover": "De repente, el litio reaccionó lanzando una llama azul directo a la cámara.",
+          "on_screen_text": "¡REACCIÓN QUÍMICA!",
+          "visual": "Zoom ultra rápido al destello de llama azul sobre la roca hirviendo."
+        }
+      ],
+      "cta": "¿Tú te arriesgarías a hacer esto?",
+      "rules_applied": [
+        "[retencion] Mantener la duración total por debajo de 20 segundos para asegurar altas tasas de retención.",
+        "[ritmo] Eliminar pausas y silencios entre frases para acelerar el ritmo del diálogo.",
+        "[gancho] Iniciar el video con una acción visual o conducta inusual en los primeros tres segundos."
+      ],
+      "caption": "¿Un celular soporta mil grados de magma volcánico? El resultado te va a sorprender 🌋📱",
+      "hashtags": [
+        "#curiosidades",
+        "#experimento",
+        "#gaming",
+        "#entretenimiento",
+        "#shorts"
+      ]
+    },
+    {
+      "title": "El videojuego que te borra la cuenta si mueres",
+      "hook_options": [
+        {
+          "text": "Existe un juego donde perder significa que nunca más podrás volver a jugar.",
+          "technique": "Punto de máxima tensión"
+        },
+        {
+          "text": "Si mueres una sola vez en este juego, los creadores borran tu cuenta para siempre.",
+          "technique": "Premisa absurda"
+        },
+        {
+          "text": "Nadie ha logrado terminar el juego más castigador de la historia.",
+          "technique": "Conflicto cultural directo"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Existe un juego donde perder significa que nunca más podrás volver a jugar.",
+          "on_screen_text": "¡UN SOLO INTENTO!",
+          "visual": "Gameplay frenético con una barra de vida a punto de llegar a cero y alerta roja parpadeando."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 15,
+          "voiceover": "Se llama One Life. Si tu personaje cae, el servidor banea tu dirección IP al instante, destruyendo todo tu progreso sin reembolso.",
+          "on_screen_text": "BANEO DE IP PERMANENTE",
+          "visual": "Edición ultrarrápida mostrando el mensaje de 'YOU DIED' seguido de una pantalla de baneo."
+        },
+        {
+          "block": "cierre",
+          "start_sec": 15,
+          "end_sec": 22,
+          "voiceover": "Solo el cero punto uno por ciento de los jugadores se atreve a probarlo.",
+          "on_screen_text": "0.1% SOBREVIVE",
+          "visual": "Gráfico dinámico animado con un contador de jugadores cayendo a cero."
+        }
+      ],
+      "cta": "¿Te atreverías a jugarlo?",
+      "rules_applied": [
+        "[estructura] Mantener la duración por debajo de los 30 segundos para maximizar el porcentaje de retención.",
+        "[ritmo] Eliminar pausas y silencios entre frases para acelerar el ritmo del diálogo.",
+        "[gancho] Iniciar el video directamente en el punto de máxima tensión o curiosidad visual."
+      ],
+      "caption": "El juego definitivo donde no hay segundas oportunidades 🎮💀 ¿Lo jugarías?",
+      "hashtags": [
+        "#gaming",
+        "#videojuegos",
+        "#datoscuriosos",
+        "#justfilii"
+      ]
+    },
+    {
+      "title": "¿Qué pasa si comes solo hielo por 3 días?",
+      "hook_options": [
+        {
+          "text": "Un hombre intentó comer solo hielo durante tres días y esto le pasó a su cuerpo.",
+          "technique": "Acción inusual"
+        },
+        {
+          "text": "Tu cuerpo se auto-destruye si solo consumes agua congelada por 72 horas.",
+          "technique": "Máxima tensión"
+        },
+        {
+          "text": "Creía que engordaría menos, pero terminó en urgencias por congelar su estómago.",
+          "technique": "Premisa absurda"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Un hombre intentó comer solo hielo durante tres días y esto le pasó a su cuerpo.",
+          "on_screen_text": "3 DÍAS A BASE DE HIELO",
+          "visual": "Ilustración animada estilo 2D de una persona masticando cubos de hielo de forma desesperada."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 14,
+          "voiceover": "En el día uno, el esmalte de sus dientes comenzó a fisurarse. Para el día dos, su temperatura corporal cayó drásticamente a niveles de hipotermia leve.",
+          "on_screen_text": "HIPOTERMIA LEVE",
+          "visual": "Animación médica rápida mostrando el estómago enfriándose y los dientes fracturándose."
+        },
+        {
+          "block": "clímax",
+          "start_sec": 14,
+          "end_sec": 24,
+          "voiceover": "Al tercer día, su metabolismo se detuvo para ahorrar energía, quemando masa muscular en lugar de grasa.",
+          "on_screen_text": "METABOLISMO DESTRUIDO",
+          "visual": "Simulación visual del cuerpo quemando masa muscular con efectos de fuego azul helado."
+        }
+      ],
+      "cta": "Guarda este video antes de intentar una dieta absurda.",
+      "rules_applied": [
+        "[estructura] Condensar la duración del video por debajo de los 30 segundos para maximizar la tasa de finalización",
+        "[ritmo] Eliminar pausas o silencios mayores a un segundo en la locución o edición.",
+        "[gancho] Iniciar los primeros tres segundos con una premisa absurda o un patrón interrumpido llamativo."
+      ],
+      "caption": "Esto le ocurre a tu organismo si intentas alimentarte únicamente de hielo 🧊⚠️",
+      "hashtags": [
+        "#quepasaria si",
+        "#curiosidades",
+        "#animacion",
+        "#salud",
+        "#shorts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "ideas": [
+    {
+      "title": "¿Qué pasa si nunca lavas tu teclado?",
+      "hook_options": [
+        {
+          "text": "¿Sabías que tu teclado tiene más bacterias que un inodoro?",
+          "technique": "Pregunta directa sobre tema cotidiano"
+        },
+        {
+          "text": "¡Mira lo que hay debajo de esta tecla ahora mismo!",
+          "technique": "Acción inmediata con conflicto visual"
+        },
+        {
+          "text": "Si llevas más de 6 meses sin limpiar esto, estás en peligro.",
+          "technique": "Conflicto incómodo en segunda persona"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¿Sabías que tu teclado tiene 400 veces más bacterias que un inodoro?",
+          "on_screen_text": "TU TECLADO ESTÁ SUCIO 🦠",
+          "visual": "Primer plano macro levantando una tecla de teclado gamer llena de polvo y mugre en el segundo 0."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 11,
+          "voiceover": "Cada vez que comes jugando, acumulas piel muerta y comida. Esto crea un ecosistema de hongos que respiras a diario.",
+          "on_screen_text": "PIEL MUERTA + BACTERIAS",
+          "visual": "Corte rápido a animación 2D/3D mostrando gérmenes multiplicándose sobre las teclas."
+        },
+        {
+          "block": "cierre_loop",
+          "start_sec": 11,
+          "end_sec": 15,
+          "voiceover": "Pasa un limpia-tipos o alcohol isopropílico hoy mismo antes de descubrir...",
+          "on_screen_text": "¡LIMPIALO HOY!",
+          "visual": "Mano limpiando rápido el teclado con un cepillo y quedando brillante, conectando perfecto con el inicio."
+        }
+      ],
+      "cta": "¿Hace cuánto no limpias el tuyo? Comenta abajo y límpialo antes de descubrir...",
+      "rules_applied": [
+        "[gancho] Iniciar en el segundo cero con una pregunta directa sobre un tema cotidiano o curioso.",
+        "[estructura] Mantener la duración entre 12 y 20 segundos para maximizar la tasa de retención completa.",
+        "[ritmo] Eliminar pausas o silencios de más de un segundo entre frases en la locución."
+      ],
+      "caption": "Tu teclado podría ser un peligro biológico 😱💥 ¿Cuándo fue la última vez que lo limpiaste?",
+      "hashtags": [
+        "#curiosidades",
+        "#setupgamer",
+        "#datoscuriosos",
+        "#justfilii",
+        "#tech"
+      ]
+    },
+    {
+      "title": "El error de gaming que destruye tu PC",
+      "hook_options": [
+        {
+          "text": "Estás destruyendo tu tarjeta gráfica sin darte cuenta.",
+          "technique": "Conflicto directo en segunda persona"
+        },
+        {
+          "text": "¿Tu PC suena como turbina de avión cuando juegas?",
+          "technique": "Pregunta de identificación de problema"
+        },
+        {
+          "text": "NUNCA pongas tu PC en el suelo por esta razón.",
+          "technique": "Advertencia tajante sin preámbulos"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Estás destruyendo tu tarjeta gráfica si tienes la PC en el suelo.",
+          "on_screen_text": "¡NO HAGAS ESTO! ⚠️",
+          "visual": "En el segundo 0 se ve una PC en la alfombra absorbiendo una montaña de polvo en cámara rápida."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 13,
+          "voiceover": "La fuente de poder aspira todo el polvo de la alfombra como una aspiradora, bloqueando los ventiladores y sobrecalentando tus componentes hasta quemarlos.",
+          "on_screen_text": "SOBRECALENTAMIENTO = PC MUERTA",
+          "visual": "Cortes dinámicos mostrando temperaturas en rojo y ventiladores tapados de pelusa."
+        },
+        {
+          "block": "cierre_loop",
+          "start_sec": 13,
+          "end_sec": 18,
+          "voiceover": "Subirla solo 10 centímetros a una base evitará que recuerdes por qué...",
+          "on_screen_text": "SÚBELA A UNA MESA 📐",
+          "visual": "Se levanta la PC a un soporte de madera y el flujo de aire vuelve a ser azul/fresco."
+        }
+      ],
+      "cta": "Súbela a una mesa hoy mismo para evitar que...",
+      "rules_applied": [
+        "[gancho] Iniciar la primera frase directamente con el conflicto o dato curioso sin preámbulos.",
+        "[gancho] Mostrar el conflicto o reto visual principal en el primer segundo del video.",
+        "[estructura] Mantener la duración entre 12 y 20 segundos para maximizar la tasa de retención completa."
+      ],
+      "caption": "¡Salva tu PC antes de que sea tarde! 🖥️🔥 Este error común arruina tus componentes.",
+      "hashtags": [
+        "#pcgaming",
+        "#gamer",
+        "#techhacks",
+        "#justfilii",
+        "#pcbuilding"
+      ]
+    },
+    {
+      "title": "¿Puedes ganar este reto de reflejos en 5 segundos?",
+      "hook_options": [
+        {
+          "text": "Toca la pantalla justo cuando el círculo se ponga verde.",
+          "technique": "Reto directo en el primer segundo"
+        },
+        {
+          "text": "El 99% falla este test de velocidad mental.",
+          "technique": "Desafío de ego/estadística"
+        },
+        {
+          "text": "¿Tus reflejos son más rápidos que los de un gamer pro?",
+          "technique": "Pregunta/Desafío en 3 segundos"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Toca la pantalla exactamente cuando el círculo cambie a verde. ¡Ya!",
+          "on_screen_text": "¡TOCA CUANDO CAMBIE! 🟢",
+          "visual": "Un círculo grande cambia de color aleatoriamente en el centro de la pantalla con sonido de tensión."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 10,
+          "voiceover": "Rojo... rojo... ¡AHORA! Si lo lograste a la primera, tus reflejos están por debajo de 200 milisegundos.",
+          "on_screen_text": "0.18s ⚡ PRO GAMER",
+          "visual": "El círculo parpadea a verde de golpe, aparece un contador de milisegundos ultra rápido."
+        },
+        {
+          "block": "cierre_loop",
+          "start_sec": 10,
+          "end_sec": 14,
+          "voiceover": "Si fallaste, vuelve a intentarlo y dime si...",
+          "on_screen_text": "¿LO LOGRASTE? 👇",
+          "visual": "El círculo vuelve a ponerse rojo para reiniciar el loop del video perfecto."
+        }
+      ],
+      "cta": "Comenta tu tiempo exacto si fuiste capaz de...",
+      "rules_applied": [
+        "[retencion] Limitar videos humorísticos o educativos breves a menos de 15 segundos para elevar la retención.",
+        "[gancho] Lanzar una pregunta directa o reto en los primeros 3 segundos sin introducciones.",
+        "[gancho] Iniciar el primer segundo con una frase de acción en segunda persona o conflicto incómodo."
+      ],
+      "caption": "¿Qué tan rápidos son tus reflejos? ⚡ Comenta en qué milisegundo tocaste la pantalla.",
+      "hashtags": [
+        "#retos",
+        "#gaming",
+        "#test",
+        "#justfilii",
+        "#entretenimiento"
+      ]
+    }
+  ]
+}

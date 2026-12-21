@@ -1,7 +1,2059 @@
 {
   "version": 1,
-  "updated_at": null,
-  "total_videos_analyzed": 0,
-  "analyzed_video_ids": [],
-  "rules": {}
+  "updated_at": "2026-12-14T05:37:24+00:00",
+  "total_videos_analyzed": 30,
+  "analyzed_video_ids": [
+    "3afgluW9W-c",
+    "88MJfe4Oxtc",
+    "Af4F-nRbbhI",
+    "ECVVhiLvZL4",
+    "GaAntxN6zu0",
+    "-Bf_lYSXoJQ",
+    "oJE6mZd2GYY",
+    "rz_iv5I2nBo",
+    "L-GVQcdkbqs",
+    "tQSKfN7V2d8",
+    "4uPFuQY8gV4",
+    "htwa9FGOvis",
+    "i-0N1z0YWzg",
+    "w1qPJXszdwM",
+    "Rd8AW-NmyPU",
+    "jvPG3qYrodI",
+    "VbQzlVhutfo",
+    "Q4sHFH5q2rA",
+    "rsZNiWwcGFE",
+    "7pzSFKS80pM",
+    "XkvLZebF3xY",
+    "R72ev4ycyBE",
+    "ttG11pVWgEA",
+    "VhOxXR_yao0",
+    "Ns3sWakHcvE",
+    "fLnGqP3XFKA",
+    "kzRZNicV9Ro",
+    "F3D2pItdqwg",
+    "RmQplALOV-U",
+    "lhEoCohPAfk"
+  ],
+  "rules": {
+    "iniciar el video en el segundo cero con un conflicto o dilema de alta tension emocional": {
+      "rule": "Iniciar el video en el segundo cero con un conflicto o dilema de alta tensión emocional.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:14:33+00:00",
+      "last_seen": "2026-12-11T21:14:33+00:00",
+      "video_ids": [
+        "3afgluW9W-c"
+      ],
+      "examples": [
+        "Comenzar el video mostrando un desacuerdo o problema urgente antes de dar contexto."
+      ]
+    },
+    "estructurar la historia con una transformacion clara y una recompensa o catarsis final": {
+      "rule": "Estructurar la historia con una transformación clara y una recompensa o catarsis final.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:14:33+00:00",
+      "last_seen": "2026-12-11T21:14:33+00:00",
+      "video_ids": [
+        "3afgluW9W-c"
+      ],
+      "examples": [
+        "Pasar de un estado de ignorancia o fallo a un dominio total antes del final del Short."
+      ]
+    },
+    "eliminar pausas y silencios entre frases para acelerar el ritmo del dialogo": {
+      "rule": "Eliminar pausas y silencios entre frases para acelerar el ritmo del diálogo.",
+      "category": "ritmo",
+      "frequency": 3,
+      "priority_sum": 12,
+      "avg_priority": 4.0,
+      "score": 12.0,
+      "first_seen": "2026-12-11T21:14:33+00:00",
+      "last_seen": "2026-12-14T05:34:37+00:00",
+      "video_ids": [
+        "3afgluW9W-c",
+        "VbQzlVhutfo",
+        "XkvLZebF3xY"
+      ],
+      "examples": [
+        "Recortar el audio para que la respuesta de una frase empiece inmediatamente sobre la anterior.",
+        "Recortar los espacios entre preguntas y respuestas en las locuciones del editor.",
+        "Cortar el espacio de respiración en la voz en off de @justfilii entre datos curiosos para mantener estímulo continuo."
+      ]
+    },
+    "aprovechar personajes o temas en tendencia para contextualizar la narrativa": {
+      "rule": "Aprovechar personajes o temas en tendencia para contextualizar la narrativa.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:14:33+00:00",
+      "last_seen": "2026-12-11T21:14:33+00:00",
+      "video_ids": [
+        "3afgluW9W-c"
+      ],
+      "examples": [
+        "Utilizar elementos pop actuales como analogía para explicar la lección de aprendizaje."
+      ]
+    },
+    "mantener la duracion total por debajo de 20 segundos para asegurar altas tasas de retencion": {
+      "rule": "Mantener la duración total por debajo de 20 segundos para asegurar altas tasas de retención.",
+      "category": "retencion",
+      "frequency": 2,
+      "priority_sum": 9,
+      "avg_priority": 4.5,
+      "score": 9.0,
+      "first_seen": "2026-12-11T21:15:00+00:00",
+      "last_seen": "2026-12-11T22:09:13+00:00",
+      "video_ids": [
+        "88MJfe4Oxtc",
+        "rsZNiWwcGFE"
+      ],
+      "examples": [
+        "Reducir la explicación de una palabra en maya a una frase rápida de 15 segundos con un dato curioso visual.",
+        "Resumir la historia del juego de peleas en 25 segundos en lugar de 57."
+      ]
+    },
+    "iniciar el video con una advertencia o prohibicion impactante en los primeros 3 segundos": {
+      "rule": "Iniciar el video con una advertencia o prohibición impactante en los primeros 3 segundos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:15:00+00:00",
+      "last_seen": "2026-12-11T21:15:00+00:00",
+      "video_ids": [
+        "88MJfe4Oxtc"
+      ],
+      "examples": [
+        "'Nunca intentes pronunciar esta palabra en maya si estás en Yucatán...' en lugar de 'Sabías que...'"
+      ]
+    },
+    "eliminar pausas o silencios de voz superiores a medio segundo durante todo el guion": {
+      "rule": "Eliminar pausas o silencios de voz superiores a medio segundo durante todo el guion.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:15:00+00:00",
+      "last_seen": "2026-12-11T21:15:00+00:00",
+      "video_ids": [
+        "88MJfe4Oxtc"
+      ],
+      "examples": [
+        "Edición de audio ajustada quitando respiraciones y pausas dramáticas excesivas."
+      ]
+    },
+    "cerrar con una pregunta de curiosidad sobre la interfaz para estimular el me gusta": {
+      "rule": "Cerrar con una pregunta de curiosidad sobre la interfaz para estimular el me gusta.",
+      "category": "cta",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T21:15:00+00:00",
+      "last_seen": "2026-12-11T21:15:00+00:00",
+      "video_ids": [
+        "88MJfe4Oxtc"
+      ],
+      "examples": [
+        "Terminar diciendo '¿Ya viste qué pasa cuando presionas el botón verde?'"
+      ]
+    },
+    "mostrar el estimulo visual principal o resultado llamativo en el primer segundo": {
+      "rule": "Mostrar el estímulo visual principal o resultado llamativo en el primer segundo",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:15:34+00:00",
+      "last_seen": "2026-12-11T21:15:34+00:00",
+      "video_ids": [
+        "Af4F-nRbbhI"
+      ],
+      "examples": [
+        "Mostrar la palabra en maya o el elemento curioso de inmediato en pantalla antes de empezar a hablar."
+      ]
+    },
+    "condensar explicaciones informativas a menos de 45 segundos eliminando pausas de voz": {
+      "rule": "Condensar explicaciones informativas a menos de 45 segundos eliminando pausas de voz",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:15:34+00:00",
+      "last_seen": "2026-12-11T21:15:34+00:00",
+      "video_ids": [
+        "Af4F-nRbbhI"
+      ],
+      "examples": [
+        "Reducir la historia de los combos de videojuegos a 30 segundos manteniendo un ritmo acelerado."
+      ]
+    },
+    "aprovechar referentes culturales o franquicias populares para enganchar a audiencias masivas": {
+      "rule": "Aprovechar referentes culturales o franquicias populares para enganchar a audiencias masivas",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:15:34+00:00",
+      "last_seen": "2026-12-11T21:15:34+00:00",
+      "video_ids": [
+        "Af4F-nRbbhI"
+      ],
+      "examples": [
+        "Usar personajes de videojuegos conocidos para enseñar pronunciación o datos curiosos."
+      ]
+    },
+    "disenar el final conectando el audio con el inicio para crear un bucle perfecto": {
+      "rule": "Diseñar el final conectando el audio con el inicio para crear un bucle perfecto",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T21:15:34+00:00",
+      "last_seen": "2026-12-11T21:15:34+00:00",
+      "video_ids": [
+        "Af4F-nRbbhI"
+      ],
+      "examples": [
+        "Terminar la frase final de la leyenda justo en la palabra que da inicio al gancho del video."
+      ]
+    },
+    "mostrar la accion o conflicto principal directamente en el primer segundo": {
+      "rule": "Mostrar la acción o conflicto principal directamente en el primer segundo",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:15:45+00:00",
+      "last_seen": "2026-12-11T21:15:45+00:00",
+      "video_ids": [
+        "ECVVhiLvZL4"
+      ],
+      "examples": [
+        "Iniciar el video mostrando el momento de mayor tensión o resultado visual antes de hablar."
+      ]
+    },
+    "condensar la duracion del video por debajo de los 30 segundos para maximizar la tasa de finalizacion": {
+      "rule": "Condensar la duración del video por debajo de los 30 segundos para maximizar la tasa de finalización",
+      "category": "estructura",
+      "frequency": 3,
+      "priority_sum": 15,
+      "avg_priority": 5.0,
+      "score": 15.0,
+      "first_seen": "2026-12-11T21:15:45+00:00",
+      "last_seen": "2026-12-14T05:37:24+00:00",
+      "video_ids": [
+        "ECVVhiLvZL4",
+        "7pzSFKS80pM",
+        "lhEoCohPAfk"
+      ],
+      "examples": [
+        "Eliminar pausas y explicaciones secundarias para mantener la historia en 25 segundos.",
+        "Reducir la explicación de una leyenda o dato a un formato relámpago de 22 a 25 segundos.",
+        "Resumir la leyenda del Huay Chivo en 25 segundos eliminando pausas y descripciones secundarias."
+      ]
+    },
+    "apoyar la narrativa con elementos visuales claros que no dependan exclusivamente del audio": {
+      "rule": "Apoyar la narrativa con elementos visuales claros que no dependan exclusivamente del audio",
+      "category": "edicion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:15:45+00:00",
+      "last_seen": "2026-12-11T21:15:45+00:00",
+      "video_ids": [
+        "ECVVhiLvZL4"
+      ],
+      "examples": [
+        "Usar gráficos, demostraciones prácticas o texto explicativo sobre el video para audiencias sin sonido."
+      ]
+    },
+    "disenar el final del video para enganchar de forma fluida con el inicio": {
+      "rule": "Diseñar el final del video para enganchar de forma fluida con el inicio",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:15:45+00:00",
+      "last_seen": "2026-12-11T21:15:45+00:00",
+      "video_ids": [
+        "ECVVhiLvZL4"
+      ],
+      "examples": [
+        "Terminar con una frase incompleta o una acción que se resuelve visualmente en el segundo 0."
+      ]
+    },
+    "iniciar en el segundo cero con una pregunta directa sobre un tema cotidiano o curioso": {
+      "rule": "Iniciar en el segundo cero con una pregunta directa sobre un tema cotidiano o curioso.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:01+00:00",
+      "last_seen": "2026-12-11T21:16:01+00:00",
+      "video_ids": [
+        "GaAntxN6zu0"
+      ],
+      "examples": [
+        "Empezar diciendo '¿Sabías que en los centros de salud puedes hablar maya?' sin introducciones ni saludos."
+      ]
+    },
+    "eliminar pausas o silencios de mas de un segundo entre frases en la locucion": {
+      "rule": "Eliminar pausas o silencios de más de un segundo entre frases en la locución.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:01+00:00",
+      "last_seen": "2026-12-11T21:16:01+00:00",
+      "video_ids": [
+        "GaAntxN6zu0"
+      ],
+      "examples": [
+        "Recortar los silencios en la narración de leyendas para mantener la tensión constante."
+      ]
+    },
+    "condensar la informacion para mantener la duracion del video entre 30 y 45 segundos": {
+      "rule": "Condensar la información para mantener la duración del video entre 30 y 45 segundos.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:01+00:00",
+      "last_seen": "2026-12-11T21:16:01+00:00",
+      "video_ids": [
+        "GaAntxN6zu0"
+      ],
+      "examples": [
+        "Reducir los guiones explicativos de Zacilingua eliminando rodeos para retener más audiencia."
+      ]
+    },
+    "utilizar elementos visuales explicativos que muestren explicitamente lo que se narra en voz": {
+      "rule": "Utilizar elementos visuales explicativos que muestren explícitamente lo que se narra en voz.",
+      "category": "edicion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:01+00:00",
+      "last_seen": "2026-12-11T21:16:01+00:00",
+      "video_ids": [
+        "GaAntxN6zu0"
+      ],
+      "examples": [
+        "Superponer gráficos animando el origen del combo en Street Fighter mientras se relata la historia."
+      ]
+    },
+    "utilizar conceptos y temas de curiosidad universal para ampliar el publico objetivo": {
+      "rule": "Utilizar conceptos y temas de curiosidad universal para ampliar el público objetivo.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T21:16:01+00:00",
+      "last_seen": "2026-12-11T21:16:01+00:00",
+      "video_ids": [
+        "GaAntxN6zu0"
+      ],
+      "examples": [
+        "Relacionar términos en maya o mitos locales con fenómenos globales conocidos para atraer público no local."
+      ]
+    },
+    "mantener la duracion entre 12 y 20 segundos para maximizar la tasa de retencion completa": {
+      "rule": "Mantener la duración entre 12 y 20 segundos para maximizar la tasa de retención completa.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:09+00:00",
+      "last_seen": "2026-12-11T21:16:09+00:00",
+      "video_ids": [
+        "-Bf_lYSXoJQ"
+      ],
+      "examples": [
+        "Reducir la historia de los combos de 57s a 18s mostrando solo la jugada y la frase del error."
+      ]
+    },
+    "ir directo a la accion o remate visual en el segundo cero sin introducciones habladas": {
+      "rule": "Ir directo a la acción o remate visual en el segundo cero sin introducciones habladas.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:09+00:00",
+      "last_seen": "2026-12-11T21:16:09+00:00",
+      "video_ids": [
+        "-Bf_lYSXoJQ"
+      ],
+      "examples": [
+        "En lugar de decir 'Dicen que el brujo sale al monte', mostrar directamente la imagen impactante con texto corto."
+      ]
+    },
+    "eliminar silencios y pausas en la voz para mantener una densidad de estimulo alta": {
+      "rule": "Eliminar silencios y pausas en la voz para mantener una densidad de estímulo alta.",
+      "category": "audio",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:09+00:00",
+      "last_seen": "2026-12-11T21:16:09+00:00",
+      "video_ids": [
+        "-Bf_lYSXoJQ"
+      ],
+      "examples": [
+        "Recortar todas las pausas entre oraciones en narraciones de leyendas o datos curiosos."
+      ]
+    },
+    "disenar el final del video para que conecte de forma fluida con el inicio loop continuo": {
+      "rule": "Diseñar el final del video para que conecte de forma fluida con el inicio (loop continuo).",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:09+00:00",
+      "last_seen": "2026-12-11T21:16:09+00:00",
+      "video_ids": [
+        "-Bf_lYSXoJQ"
+      ],
+      "examples": [
+        "Terminar una frase justo en la palabra que da sentido a la primera frase del video."
+      ]
+    },
+    "utilizar titulos breves con palabras clave universales y emojis de alto contraste": {
+      "rule": "Utilizar títulos breves con palabras clave universales y emojis de alto contraste.",
+      "category": "titulo",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T21:16:09+00:00",
+      "last_seen": "2026-12-11T21:16:09+00:00",
+      "video_ids": [
+        "-Bf_lYSXoJQ"
+      ],
+      "examples": [
+        "Cambiar títulos largos por fórmulas directas como 'APRENDIÓ MAYA EN 5 SEG 🧠💀'."
+      ]
+    },
+    "mantener la duracion por debajo de 30 segundos para historias o datos curiosos simples": {
+      "rule": "Mantener la duración por debajo de 30 segundos para historias o datos curiosos simples.",
+      "category": "estructura",
+      "frequency": 2,
+      "priority_sum": 10,
+      "avg_priority": 5.0,
+      "score": 10.0,
+      "first_seen": "2026-12-11T21:16:16+00:00",
+      "last_seen": "2026-12-14T05:35:25+00:00",
+      "video_ids": [
+        "oJE6mZd2GYY",
+        "Ns3sWakHcvE"
+      ],
+      "examples": [
+        "Explicar una palabra en maya en 15 segundos enfocándose solo en la traducción más divertida.",
+        "Explicar una palabra en maya mostrando solo su uso cómico en 8 segundos."
+      ]
+    },
+    "iniciar la primera frase directamente con el conflicto o dato curioso sin preambulos": {
+      "rule": "Iniciar la primera frase directamente con el conflicto o dato curioso sin preámbulos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:16+00:00",
+      "last_seen": "2026-12-11T21:16:16+00:00",
+      "video_ids": [
+        "oJE6mZd2GYY"
+      ],
+      "examples": [
+        "Decir 'Esta palabra en maya te salvará en el hospital' en lugar de '¿Sabías que en los centros de salud...?'"
+      ]
+    },
+    "eliminar pausas de voz superiores a 1 segundo durante la narracion": {
+      "rule": "Eliminar pausas de voz superiores a 1 segundo durante la narración.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:16+00:00",
+      "last_seen": "2026-12-11T21:16:16+00:00",
+      "video_ids": [
+        "oJE6mZd2GYY"
+      ],
+      "examples": [
+        "Acelerar el ritmo de lectura al contar leyendas como el Huay Chivo para evitar saltos de usuario."
+      ]
+    },
+    "cerrar el relato con un toque comico o ironico inesperado": {
+      "rule": "Cerrar el relato con un toque cómico o irónico inesperado.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:16+00:00",
+      "last_seen": "2026-12-11T21:16:16+00:00",
+      "video_ids": [
+        "oJE6mZd2GYY"
+      ],
+      "examples": [
+        "Terminar un video sobre la palabra 'chuch' mostrando a alguien aplicándola de forma exagerada."
+      ]
+    },
+    "mantener la duracion por debajo de los 30 segundos para maximizar el porcentaje de retencion": {
+      "rule": "Mantener la duración por debajo de los 30 segundos para maximizar el porcentaje de retención.",
+      "category": "estructura",
+      "frequency": 4,
+      "priority_sum": 20,
+      "avg_priority": 5.0,
+      "score": 20.0,
+      "first_seen": "2026-12-11T21:16:23+00:00",
+      "last_seen": "2026-12-14T05:36:38+00:00",
+      "video_ids": [
+        "rz_iv5I2nBo",
+        "i-0N1z0YWzg",
+        "ttG11pVWgEA",
+        "kzRZNicV9Ro"
+      ],
+      "examples": [
+        "Condensar la historia de Zacilingua en un resumen dinámico de 20 segundos explicando solo la utilidad clave de la app.",
+        "Condensar la explicación de los combos o leyendas a 20-25 segundos eliminando pausas verbales.",
+        "Condensar historias o vocabulario en explicaciones de máximo 20 a 25 segundos.",
+        "Condensar una historia o mito de 50 segundos a solo 20 segundos quitando detalles secundarios."
+      ]
+    },
+    "iniciar el primer segundo con una frase de accion en segunda persona o conflicto incomodo": {
+      "rule": "Iniciar el primer segundo con una frase de acción en segunda persona o conflicto incómodo.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:23+00:00",
+      "last_seen": "2026-12-11T21:16:23+00:00",
+      "video_ids": [
+        "rz_iv5I2nBo"
+      ],
+      "examples": [
+        "Empezar con 'Intentas pedir comida en Yucatán pero nadie te entiende...' en lugar de '¿Sabías que en los centros de salud...'."
+      ]
+    },
+    "eliminar cualquier pausa o silencio entre oraciones para mantener un ritmo ininterrumpido": {
+      "rule": "Eliminar cualquier pausa o silencio entre oraciones para mantener un ritmo ininterrumpido.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:23+00:00",
+      "last_seen": "2026-12-11T21:16:23+00:00",
+      "video_ids": [
+        "rz_iv5I2nBo"
+      ],
+      "examples": [
+        "Cortar los silencios del audio en el relato de leyendas de JustFilii para que la narrativa fluya sin pausas."
+      ]
+    },
+    "estructurar la narrativa en una cadena continua de problema y solucion rapida": {
+      "rule": "Estructurar la narrativa en una cadena continua de problema y solución rápida.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:23+00:00",
+      "last_seen": "2026-12-11T21:16:23+00:00",
+      "video_ids": [
+        "rz_iv5I2nBo"
+      ],
+      "examples": [
+        "Plantear un dilema, mostrar un intento fallido y cerrar con el dato histórico o la solución del producto."
+      ]
+    },
+    "mostrar el conflicto o reto visual principal en el primer segundo del video": {
+      "rule": "Mostrar el conflicto o reto visual principal en el primer segundo del video.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:36+00:00",
+      "last_seen": "2026-12-11T21:16:36+00:00",
+      "video_ids": [
+        "L-GVQcdkbqs"
+      ],
+      "examples": [
+        "Mostrar inmediatamente una situación cómica o problema en maya antes de saludar o explicar."
+      ]
+    },
+    "mantener la duracion total entre 15 y 30 segundos para maximizar la tasa de finalizacion": {
+      "rule": "Mantener la duración total entre 15 y 30 segundos para maximizar la tasa de finalización.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:36+00:00",
+      "last_seen": "2026-12-11T21:16:36+00:00",
+      "video_ids": [
+        "L-GVQcdkbqs"
+      ],
+      "examples": [
+        "Condensar la historia de los 'combos' o del 'Huay Chivo' a 25 segundos eliminando frases secundarias."
+      ]
+    },
+    "eliminar pausas o silencios mayores a un segundo en la locucion o edicion": {
+      "rule": "Eliminar pausas o silencios mayores a un segundo en la locución o edición.",
+      "category": "ritmo",
+      "frequency": 2,
+      "priority_sum": 9,
+      "avg_priority": 4.5,
+      "score": 9.0,
+      "first_seen": "2026-12-11T21:16:36+00:00",
+      "last_seen": "2026-12-11T22:09:00+00:00",
+      "video_ids": [
+        "L-GVQcdkbqs",
+        "Q4sHFH5q2rA"
+      ],
+      "examples": [
+        "Recortar los vacíos entre frases en historias de misterio como la del Huay Chivo para mantener tensión.",
+        "Editar el audio de leyendas cortando silencios entre palabras para mantener tensión continua."
+      ]
+    },
+    "utilizar elementos visuales universales que expliquen la premisa sin necesidad de audio": {
+      "rule": "Utilizar elementos visuales universales que expliquen la premisa sin necesidad de audio.",
+      "category": "texto_en_pantalla",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:36+00:00",
+      "last_seen": "2026-12-11T21:16:36+00:00",
+      "video_ids": [
+        "L-GVQcdkbqs"
+      ],
+      "examples": [
+        "Agregar gráficos o animaciones directas sobre el significado de las palabras en maya para captar atención silenciosa."
+      ]
+    },
+    "limitar videos humoristicos o educativos breves a menos de 15 segundos para elevar la retencion": {
+      "rule": "Limitar videos humorísticos o educativos breves a menos de 15 segundos para elevar la retención.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:46+00:00",
+      "last_seen": "2026-12-11T21:16:46+00:00",
+      "video_ids": [
+        "tQSKfN7V2d8"
+      ],
+      "examples": [
+        "Presentar una sola palabra en maya difícil de pronunciar en un video de 10 segundos y cortar al remate."
+      ]
+    },
+    "lanzar una pregunta directa o reto en los primeros 3 segundos sin introducciones": {
+      "rule": "Lanzar una pregunta directa o reto en los primeros 3 segundos sin introducciones.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T21:16:46+00:00",
+      "last_seen": "2026-12-11T21:16:46+00:00",
+      "video_ids": [
+        "tQSKfN7V2d8"
+      ],
+      "examples": [
+        "Empezar directamente con '¿Cómo se dice gato en maya?' en vez de dar contexto previo."
+      ]
+    },
+    "eliminar despedidas y cerrar bruscamente con la reaccion final para forzar el bucle de reproduccion": {
+      "rule": "Eliminar despedidas y cerrar bruscamente con la reacción final para forzar el bucle de reproducción.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:46+00:00",
+      "last_seen": "2026-12-11T21:16:46+00:00",
+      "video_ids": [
+        "tQSKfN7V2d8"
+      ],
+      "examples": [
+        "Terminar el video justo en la cara de confusión del interlocutor sin decir 'suscríbete'."
+      ]
+    },
+    "priorizar la interaccion visual entre personas sobre la narracion en voz en off": {
+      "rule": "Priorizar la interacción visual entre personas sobre la narración en voz en off.",
+      "category": "edicion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T21:16:46+00:00",
+      "last_seen": "2026-12-11T21:16:46+00:00",
+      "video_ids": [
+        "tQSKfN7V2d8"
+      ],
+      "examples": [
+        "Grabar a personas reales intentando traducir frases en maya en lugar de solo mostrar texto con voz sintetizada."
+      ]
+    },
+    "condensar la premisa del titulo en menos de 7 palabras y usar elementos emocionales o emojis visuales": {
+      "rule": "Condensar la premisa del título en menos de 7 palabras y usar elementos emocionales o emojis visuales.",
+      "category": "titulo",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T21:16:46+00:00",
+      "last_seen": "2026-12-11T21:16:46+00:00",
+      "video_ids": [
+        "tQSKfN7V2d8"
+      ],
+      "examples": [
+        "Usar títulos directos como 'Así suena el maya en la calle 💅' en lugar de preguntas informativas largas."
+      ]
+    },
+    "iniciar el primer segundo directamente con la revelacion o conflicto sin introducciones ni saludos": {
+      "rule": "Iniciar el primer segundo directamente con la revelación o conflicto sin introducciones ni saludos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:07:34+00:00",
+      "last_seen": "2026-12-11T22:07:34+00:00",
+      "video_ids": [
+        "4uPFuQY8gV4"
+      ],
+      "examples": [
+        "Empezar diciendo 'Los combos nacieron por un error' en lugar de dar la fecha y ciudad de origen."
+      ]
+    },
+    "mantener la duracion por debajo de 20 segundos en videos de datos curiosos o entretenimiento rapido": {
+      "rule": "Mantener la duración por debajo de 20 segundos en videos de datos curiosos o entretenimiento rápido.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:07:34+00:00",
+      "last_seen": "2026-12-11T22:07:34+00:00",
+      "video_ids": [
+        "4uPFuQY8gV4"
+      ],
+      "examples": [
+        "Condensar la historia de la leyenda del Huay Chivo a 15 segundos enfocándose solo en la transformación."
+      ]
+    },
+    "eliminar todas las pausas de silencio superiores a 0 3 segundos en la edicion de audio": {
+      "rule": "Eliminar todas las pausas de silencio superiores a 0.3 segundos en la edición de audio.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:07:34+00:00",
+      "last_seen": "2026-12-11T22:07:34+00:00",
+      "video_ids": [
+        "4uPFuQY8gV4"
+      ],
+      "examples": [
+        "Cortar las respiraciones y las pausas entre cada verso de la narración de terror."
+      ]
+    },
+    "disenar la ultima frase para que conecte tematicamente con la primera palabra del video": {
+      "rule": "Diseñar la última frase para que conecte temáticamente con la primera palabra del video.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:07:34+00:00",
+      "last_seen": "2026-12-11T22:07:34+00:00",
+      "video_ids": [
+        "4uPFuQY8gV4"
+      ],
+      "examples": [
+        "Terminar diciendo 'Y por eso es que...' para enganchar con el gancho del inicio."
+      ]
+    },
+    "resaltar el concepto principal con texto gigante y emojis de impacto en los primeros 2 segundos": {
+      "rule": "Resaltar el concepto principal con texto gigante y emojis de impacto en los primeros 2 segundos.",
+      "category": "texto_en_pantalla",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T22:07:34+00:00",
+      "last_seen": "2026-12-11T22:07:34+00:00",
+      "video_ids": [
+        "4uPFuQY8gV4"
+      ],
+      "examples": [
+        "Poner la frase '¿USAR MAYA EN EL HOSPITAL? 😱' en texto amarillo centrado al iniciar el Short."
+      ]
+    },
+    "mostrar la accion o problema principal desde el segundo 0 sin introducciones habladas": {
+      "rule": "Mostrar la acción o problema principal desde el segundo 0 sin introducciones habladas.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:07:48+00:00",
+      "last_seen": "2026-12-11T22:07:48+00:00",
+      "video_ids": [
+        "htwa9FGOvis"
+      ],
+      "examples": [
+        "En lugar de saludar en Zacilingua, iniciar mostrando directo una frase en maya mal pronunciada y su corrección rápida."
+      ]
+    },
+    "eliminar pausas y silencios en la locucion para mantener un ritmo dinamico constante": {
+      "rule": "Eliminar pausas y silencios en la locución para mantener un ritmo dinámico constante.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:07:48+00:00",
+      "last_seen": "2026-12-11T22:07:48+00:00",
+      "video_ids": [
+        "htwa9FGOvis"
+      ],
+      "examples": [
+        "En historias como la del Huay Chivo, recortar los vacíos entre oraciones para dar agilidad al relato."
+      ]
+    },
+    "mantener estimulos visuales o cambios de plano cada 2 a 3 segundos": {
+      "rule": "Mantener estímulos visuales o cambios de plano cada 2 a 3 segundos.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:07:48+00:00",
+      "last_seen": "2026-12-11T22:07:48+00:00",
+      "video_ids": [
+        "htwa9FGOvis"
+      ],
+      "examples": [
+        "Al explicar la historia de los combos de pelea, insertar clips breves de juegos o efectos gráficos en cada afirmación."
+      ]
+    },
+    "estructurar la narrativa con un desenlace o solucion en los ultimos 5 segundos": {
+      "rule": "Estructurar la narrativa con un desenlace o solución en los últimos 5 segundos.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:07:48+00:00",
+      "last_seen": "2026-12-11T22:07:48+00:00",
+      "video_ids": [
+        "htwa9FGOvis"
+      ],
+      "examples": [
+        "En datos curiosos, guardar la revelación clave para el final exacto antes de reiniciar el bucle."
+      ]
+    },
+    "condensar la idea principal en una duracion optima entre 20 y 40 segundos": {
+      "rule": "Condensar la idea principal en una duración óptima entre 20 y 40 segundos.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T22:07:48+00:00",
+      "last_seen": "2026-12-11T22:07:48+00:00",
+      "video_ids": [
+        "htwa9FGOvis"
+      ],
+      "examples": [
+        "Editar explicaciones de centros de salud en maya para que duren máximo 35 segundos en lugar de 81."
+      ]
+    },
+    "iniciar el video directamente en el punto cumbre de la accion o conflicto": {
+      "rule": "Iniciar el video directamente en el punto cumbre de la acción o conflicto.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:07:59+00:00",
+      "last_seen": "2026-12-11T22:07:59+00:00",
+      "video_ids": [
+        "i-0N1z0YWzg"
+      ],
+      "examples": [
+        "En lugar de decir 'Dicen que el brujo...', comenzar mostrando visualmente la criatura en el primer segundo."
+      ]
+    },
+    "eliminar introducciones explicativas y apoyar el gancho con texto descriptivo directo en pantalla": {
+      "rule": "Eliminar introducciones explicativas y apoyar el gancho con texto descriptivo directo en pantalla.",
+      "category": "texto_en_pantalla",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:07:59+00:00",
+      "last_seen": "2026-12-11T22:07:59+00:00",
+      "video_ids": [
+        "i-0N1z0YWzg"
+      ],
+      "examples": [
+        "Colocar un título con alta tensión emocional (ej. 'MODO PÁNICO ACTIVADO') desde el inicio."
+      ]
+    },
+    "aumentar la velocidad del ritmo de cortes para mantener el estimulo visual activo": {
+      "rule": "Aumentar la velocidad del ritmo de cortes para mantener el estímulo visual activo.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:07:59+00:00",
+      "last_seen": "2026-12-11T22:07:59+00:00",
+      "video_ids": [
+        "i-0N1z0YWzg"
+      ],
+      "examples": [
+        "Alternar apoyos visuales cada 1.5 a 2 segundos mientras se narra la historia."
+      ]
+    },
+    "iniciar el video directamente en medio del conflicto o accion sin intros ni saludos": {
+      "rule": "Iniciar el video directamente en medio del conflicto o acción sin intros ni saludos",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:13+00:00",
+      "last_seen": "2026-12-11T22:08:13+00:00",
+      "video_ids": [
+        "w1qPJXszdwM"
+      ],
+      "examples": [
+        "Empezar el primer segundo diciendo: '¡No puedes traer eso aquí!' sin contexto previo"
+      ]
+    },
+    "eliminar todas las pausas de silencio entre oraciones para mantener un ritmo dinamico constante": {
+      "rule": "Eliminar todas las pausas de silencio entre oraciones para mantener un ritmo dinámico constante",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:13+00:00",
+      "last_seen": "2026-12-11T22:08:13+00:00",
+      "video_ids": [
+        "w1qPJXszdwM"
+      ],
+      "examples": [
+        "Recortar el audio al editar para que las respuestas entre personajes o frases se solapen"
+      ]
+    },
+    "utilizar elementos de cultura popular o marcas conocidas para lograr una conexion visual e idonea inmediata": {
+      "rule": "Utilizar elementos de cultura popular o marcas conocidas para lograr una conexión visual e idónea inmediata",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:08:13+00:00",
+      "last_seen": "2026-12-11T22:08:13+00:00",
+      "video_ids": [
+        "w1qPJXszdwM"
+      ],
+      "examples": [
+        "Integrar referencias cotidianas conocidas por la gran mayoría en la premisa del video"
+      ]
+    },
+    "cerrar el video con un giro comico o inesperado en lugar de una conclusion tradicional": {
+      "rule": "Cerrar el video con un giro cómico o inesperado en lugar de una conclusión tradicional",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:08:13+00:00",
+      "last_seen": "2026-12-11T22:08:13+00:00",
+      "video_ids": [
+        "w1qPJXszdwM"
+      ],
+      "examples": [
+        "Resolver un conflicto tenso con una sugerencia completamente absurda e irrelevante"
+      ]
+    },
+    "mantener la duracion de los videos de comedia o datos por debajo de los 30 segundos": {
+      "rule": "Mantener la duración de los videos de comedia o datos por debajo de los 30 segundos",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-11T22:08:13+00:00",
+      "last_seen": "2026-12-11T22:08:13+00:00",
+      "video_ids": [
+        "w1qPJXszdwM"
+      ],
+      "examples": [
+        "Eliminar detalles secundarios de la guionización hasta ajustar el tiempo total a 25-30s"
+      ]
+    },
+    "limitar la duracion del short a menos de 30 segundos si el concepto es directo": {
+      "rule": "Limitar la duración del short a menos de 30 segundos si el concepto es directo.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:27+00:00",
+      "last_seen": "2026-12-11T22:08:27+00:00",
+      "video_ids": [
+        "Rd8AW-NmyPU"
+      ],
+      "examples": [
+        "Condensar la explicación de una frase en maya a un intercambio cómico de 15 a 20 segundos."
+      ]
+    },
+    "iniciar el video en el primer segundo con una afirmacion o imagen chocante": {
+      "rule": "Iniciar el video en el primer segundo con una afirmación o imagen chocante.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:27+00:00",
+      "last_seen": "2026-12-11T22:08:27+00:00",
+      "video_ids": [
+        "Rd8AW-NmyPU"
+      ],
+      "examples": [
+        "Empezar un video diciendo 'No uses esta palabra en maya' en lugar de '¿Sabías que puedes usar este traductor?'."
+      ]
+    },
+    "eliminar silencios e interrupciones en la pista de voz para acelerar el ritmo": {
+      "rule": "Eliminar silencios e interrupciones en la pista de voz para acelerar el ritmo.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:08:27+00:00",
+      "last_seen": "2026-12-11T22:08:27+00:00",
+      "video_ids": [
+        "Rd8AW-NmyPU"
+      ],
+      "examples": [
+        "Recortar las pausas de más de 0.5 segundos en las narraciones sobre leyendas o datos curiosos."
+      ]
+    },
+    "utilizar la comedia o situaciones absurdas como vehiculo para transmitir informacion": {
+      "rule": "Utilizar la comedia o situaciones absurdas como vehículo para transmitir información.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:08:27+00:00",
+      "last_seen": "2026-12-11T22:08:27+00:00",
+      "video_ids": [
+        "Rd8AW-NmyPU"
+      ],
+      "examples": [
+        "Enseñar un término en maya dentro de un diálogo exagerado de vida cotidiana en lugar de un formato educativo formal."
+      ]
+    },
+    "manten la duracion total por debajo de 30 segundos para maximizar la retencion completa del espectador": {
+      "rule": "Mantén la duración total por debajo de 30 segundos para maximizar la retención completa del espectador.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:38+00:00",
+      "last_seen": "2026-12-11T22:08:38+00:00",
+      "video_ids": [
+        "jvPG3qYrodI"
+      ],
+      "examples": [
+        "Explicar una palabra maya o un dato en 20 segundos en lugar de 80."
+      ]
+    },
+    "elimina pausas de silencio en la voz durante toda la locucion para mantener un ritmo dinamico": {
+      "rule": "Elimina pausas de silencio en la voz durante toda la locución para mantener un ritmo dinámico.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:08:38+00:00",
+      "last_seen": "2026-12-11T22:08:38+00:00",
+      "video_ids": [
+        "jvPG3qYrodI"
+      ],
+      "examples": [
+        "Recortar todos los espacios en blanco entre frases en la edición de audio."
+      ]
+    },
+    "inicia con una pregunta directa sobre un objeto o situacion de la vida diaria": {
+      "rule": "Inicia con una pregunta directa sobre un objeto o situación de la vida diaria.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:38+00:00",
+      "last_seen": "2026-12-11T22:08:38+00:00",
+      "video_ids": [
+        "jvPG3qYrodI"
+      ],
+      "examples": [
+        "¿Sabías qué significa la palabra que usas todos los días en Yucatán?"
+      ]
+    },
+    "explica conceptos complejos usando analogias simples o metaforas visuales entretenidas": {
+      "rule": "Explica conceptos complejos usando analogías simples o metáforas visuales entretenidas.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:08:38+00:00",
+      "last_seen": "2026-12-11T22:08:38+00:00",
+      "video_ids": [
+        "jvPG3qYrodI"
+      ],
+      "examples": [
+        "Explicar la traducción de una frase comparándola con una situación cómica cotidiana."
+      ]
+    },
+    "iniciar el video con una afirmacion o pregunta absurda en los primeros tres segundos": {
+      "rule": "Iniciar el video con una afirmación o pregunta absurda en los primeros tres segundos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:48+00:00",
+      "last_seen": "2026-12-11T22:08:48+00:00",
+      "video_ids": [
+        "VbQzlVhutfo"
+      ],
+      "examples": [
+        "Comenzar con: '¿Sabías que hablar maya te ayuda a entrar gratis al hospital?'"
+      ]
+    },
+    "limitar la duracion total del video a menos de 20 segundos para maximizar retencion": {
+      "rule": "Limitar la duración total del video a menos de 20 segundos para maximizar retención.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:08:48+00:00",
+      "last_seen": "2026-12-11T22:08:48+00:00",
+      "video_ids": [
+        "VbQzlVhutfo"
+      ],
+      "examples": [
+        "Condensar la explicación de una palabra maya o mito en un micro-script de 15 segundos."
+      ]
+    },
+    "usar el humor o la exageracion como vehiculo para entregar el contenido educativo": {
+      "rule": "Usar el humor o la exageración como vehículo para entregar el contenido educativo.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:08:48+00:00",
+      "last_seen": "2026-12-11T22:08:48+00:00",
+      "video_ids": [
+        "VbQzlVhutfo"
+      ],
+      "examples": [
+        "Enseñar una frase en maya mediante una situación cotidiana cómica entre dos personajes."
+      ]
+    },
+    "iniciar el video en los primeros 2 segundos con un conflicto o dialogo directo sin intros": {
+      "rule": "Iniciar el video en los primeros 2 segundos con un conflicto o diálogo directo sin intros.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:09:00+00:00",
+      "last_seen": "2026-12-11T22:09:00+00:00",
+      "video_ids": [
+        "Q4sHFH5q2rA"
+      ],
+      "examples": [
+        "Empezar un video diciendo: '¡Si no traduces esto hoy, vas a reprobar!' en vez de '¿Sabías que...?'."
+      ]
+    },
+    "mantener la duracion total por debajo de los 35 segundos en videos de ficcion o entretenimiento": {
+      "rule": "Mantener la duración total por debajo de los 35 segundos en videos de ficción o entretenimiento.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:09:00+00:00",
+      "last_seen": "2026-12-11T22:09:00+00:00",
+      "video_ids": [
+        "Q4sHFH5q2rA"
+      ],
+      "examples": [
+        "Recortar la historia del Huay Chivo a 30 segundos omitiendo pausas prolongadas entre frases."
+      ]
+    },
+    "integrar situaciones cotidianas y relatables en contextos visuales llamativos o fuera de lugar": {
+      "rule": "Integrar situaciones cotidianas y relatables en contextos visuales llamativos o fuera de lugar.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:09:00+00:00",
+      "last_seen": "2026-12-11T22:09:00+00:00",
+      "video_ids": [
+        "Q4sHFH5q2rA"
+      ],
+      "examples": [
+        "Explicar expresiones en maya simulando una discusión callejera o una escena de videojuego."
+      ]
+    },
+    "comenzar el video inmediatamente con la accion principal sin intros ni pausas": {
+      "rule": "Comenzar el video inmediatamente con la acción principal sin intros ni pausas.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:09:13+00:00",
+      "last_seen": "2026-12-11T22:09:13+00:00",
+      "video_ids": [
+        "rsZNiWwcGFE"
+      ],
+      "examples": [
+        "Iniciar mostrando la palabra en maya a traducir directamente mientras se hace un gesto visual dinámico."
+      ]
+    },
+    "eliminar todos los silencios entre frases para mantener un flujo de voz continuo": {
+      "rule": "Eliminar todos los silencios entre frases para mantener un flujo de voz continuo.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:09:13+00:00",
+      "last_seen": "2026-12-11T22:09:13+00:00",
+      "video_ids": [
+        "rsZNiWwcGFE"
+      ],
+      "examples": [
+        "Cortar los espacios de respiración en el audio de la narración de leyendas o datos curiosos."
+      ]
+    },
+    "combinar elementos visuales contradictorios en el gancho para generar curiosidad": {
+      "rule": "Combinar elementos visuales contradictorios en el gancho para generar curiosidad.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:09:13+00:00",
+      "last_seen": "2026-12-11T22:09:13+00:00",
+      "video_ids": [
+        "rsZNiWwcGFE"
+      ],
+      "examples": [
+        "Mostrar un objeto moderno junto a una palabra antigua maya en el primer segundo."
+      ]
+    },
+    "mostrar una transformacion paso a paso con una recompensa visual clara al final": {
+      "rule": "Mostrar una transformación paso a paso con una recompensa visual clara al final.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:09:13+00:00",
+      "last_seen": "2026-12-11T22:09:13+00:00",
+      "video_ids": [
+        "rsZNiWwcGFE"
+      ],
+      "examples": [
+        "Mostrar el proceso rápido de cómo se dice y aplica una frase maya en una situación real."
+      ]
+    },
+    "afirma un error cotidiano en los primeros tres segundos para cuestionar al espectador": {
+      "rule": "Afirma un error cotidiano en los primeros tres segundos para cuestionar al espectador.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-11T22:09:31+00:00",
+      "last_seen": "2026-12-11T22:09:31+00:00",
+      "video_ids": [
+        "7pzSFKS80pM"
+      ],
+      "examples": [
+        "Iniciar con: 'Estás traduciendo mal estas frases en maya y no lo sabes'."
+      ]
+    },
+    "descarta opciones incorrectas en secuencias rapidas de cuatro segundos antes de dar la respuesta": {
+      "rule": "Descarta opciones incorrectas en secuencias rápidas de cuatro segundos antes de dar la respuesta.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:09:31+00:00",
+      "last_seen": "2026-12-11T22:09:31+00:00",
+      "video_ids": [
+        "7pzSFKS80pM"
+      ],
+      "examples": [
+        "Mostrar dos formas incorrectas de usar una app/traducción antes de revelar el uso correcto."
+      ]
+    },
+    "entrega la solucion final en los ultimos cinco segundos como recompensa directa del gancho": {
+      "rule": "Entrega la solución final en los últimos cinco segundos como recompensa directa del gancho.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:09:31+00:00",
+      "last_seen": "2026-12-11T22:09:31+00:00",
+      "video_ids": [
+        "7pzSFKS80pM"
+      ],
+      "examples": [
+        "Guardar el dato más revelador para el cierre exacto del video."
+      ]
+    },
+    "selecciona temas de interes universal que no requieran contexto previo del canal": {
+      "rule": "Selecciona temas de interés universal que no requieran contexto previo del canal.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-11T22:09:31+00:00",
+      "last_seen": "2026-12-11T22:09:31+00:00",
+      "video_ids": [
+        "7pzSFKS80pM"
+      ],
+      "examples": [
+        "Abordar curiosidades de cultura popular o hábitos comunes antes que nichos hiperlocales."
+      ]
+    },
+    "mantener la duracion total por debajo de 30 segundos en contenidos de alto dinamismo": {
+      "rule": "Mantener la duración total por debajo de 30 segundos en contenidos de alto dinamismo.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:34:37+00:00",
+      "last_seen": "2026-12-14T05:34:37+00:00",
+      "video_ids": [
+        "XkvLZebF3xY"
+      ],
+      "examples": [
+        "Condensar las explicaciones sobre cultura maya o historias de videojuegos en clips de 25 segundos enfocados en el clímax."
+      ]
+    },
+    "plantear una promesa o reto explicito en el primer segundo del video": {
+      "rule": "Plantear una promesa o reto explícito en el primer segundo del video.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:34:37+00:00",
+      "last_seen": "2026-12-14T05:34:37+00:00",
+      "video_ids": [
+        "XkvLZebF3xY"
+      ],
+      "examples": [
+        "Iniciar el video directamente diciendo: '¿Podrás traducir esta palabra en menos de 3 segundos?'"
+      ]
+    },
+    "apoyar la narracion con elementos visuales graficos dinamicos que se entiendan sin sonido": {
+      "rule": "Apoyar la narración con elementos visuales gráficos dinámicos que se entiendan sin sonido.",
+      "category": "edicion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:34:37+00:00",
+      "last_seen": "2026-12-14T05:34:37+00:00",
+      "video_ids": [
+        "XkvLZebF3xY"
+      ],
+      "examples": [
+        "Agregar texto grande en pantalla y animaciones tipo filtro interactivo mientras se habla."
+      ]
+    },
+    "iniciar el video con el conflicto o premisa principal dentro de los primeros 2 segundos": {
+      "rule": "Iniciar el video con el conflicto o premisa principal dentro de los primeros 2 segundos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:34:50+00:00",
+      "last_seen": "2026-12-14T05:34:50+00:00",
+      "video_ids": [
+        "R72ev4ycyBE"
+      ],
+      "examples": [
+        "En lugar de 'Sabías que en Yucatán...', comenzar directamente con: 'Traté de usar la app en un hospital y esto pasó'."
+      ]
+    },
+    "mantener la duracion total por debajo de 20 segundos cuando el concepto sea simple o comico": {
+      "rule": "Mantener la duración total por debajo de 20 segundos cuando el concepto sea simple o cómico.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:34:50+00:00",
+      "last_seen": "2026-12-14T05:34:50+00:00",
+      "video_ids": [
+        "R72ev4ycyBE"
+      ],
+      "examples": [
+        "Condensar la historia de los combos de pelea a una pregunta rápida y el dato clave en 15 segundos."
+      ]
+    },
+    "eliminar cualquier silencio o pausa muerta entre oraciones durante la edicion de audio": {
+      "rule": "Eliminar cualquier silencio o pausa muerta entre oraciones durante la edición de audio.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:34:50+00:00",
+      "last_seen": "2026-12-14T05:34:50+00:00",
+      "video_ids": [
+        "R72ev4ycyBE"
+      ],
+      "examples": [
+        "Recortar las pausas del narrador en historias como la leyenda del Huay Chivo para acelerar el ritmo."
+      ]
+    },
+    "incluir un giro o revelacion sorpresiva antes del segundo 12 del video": {
+      "rule": "Incluir un giro o revelación sorpresiva antes del segundo 12 del video.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:34:50+00:00",
+      "last_seen": "2026-12-14T05:34:50+00:00",
+      "video_ids": [
+        "R72ev4ycyBE"
+      ],
+      "examples": [
+        "Mostrar la consecuencia insólita de un experimento antes de la mitad del video."
+      ]
+    },
+    "apelar a emociones o situaciones cotidianas universales para maximizar la compartibilidad": {
+      "rule": "Apelar a emociones o situaciones cotidianas universales para maximizar la compartibilidad.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:34:50+00:00",
+      "last_seen": "2026-12-14T05:34:50+00:00",
+      "video_ids": [
+        "R72ev4ycyBE"
+      ],
+      "examples": [
+        "Relacionar palabras en maya con situaciones cómicas diarias de cualquier estudiante."
+      ]
+    },
+    "formular una pregunta sobre un mito o curiosidad popular en los primeros 3 segundos": {
+      "rule": "Formular una pregunta sobre un mito o curiosidad popular en los primeros 3 segundos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:35:02+00:00",
+      "last_seen": "2026-12-14T05:35:02+00:00",
+      "video_ids": [
+        "ttG11pVWgEA"
+      ],
+      "examples": [
+        "En vez de narrar una leyenda despacio, empezar con: '¿Qué pasa si te topas con el Huay Chivo?'"
+      ]
+    },
+    "disenar un loop perfecto conectando la ultima frase con la primera del video": {
+      "rule": "Diseñar un loop perfecto conectando la última frase con la primera del video.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:35:02+00:00",
+      "last_seen": "2026-12-14T05:35:02+00:00",
+      "video_ids": [
+        "ttG11pVWgEA"
+      ],
+      "examples": [
+        "Terminar el video diciendo 'Y por eso nunca debes...' conectando con '...olvidar esta palabra en maya.'"
+      ]
+    },
+    "eliminar introducciones y entrar directo al concepto en el segundo cero": {
+      "rule": "Eliminar introducciones y entrar directo al concepto en el segundo cero.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:35:02+00:00",
+      "last_seen": "2026-12-14T05:35:02+00:00",
+      "video_ids": [
+        "ttG11pVWgEA"
+      ],
+      "examples": [
+        "Iniciar directo con la patada del juego en lugar de decir 'Osaka, 1991'."
+      ]
+    },
+    "seleccionar temas o conceptos de alta identificacion y curiosidad general": {
+      "rule": "Seleccionar temas o conceptos de alta identificación y curiosidad general.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:35:02+00:00",
+      "last_seen": "2026-12-14T05:35:02+00:00",
+      "video_ids": [
+        "ttG11pVWgEA"
+      ],
+      "examples": [
+        "Explicar mitos cotidianos o palabras en maya asociadas a situaciones divertidas del día a día."
+      ]
+    },
+    "iniciar el video directamente con la premisa o dato mas impactante en el segundo cero": {
+      "rule": "Iniciar el video directamente con la premisa o dato más impactante en el segundo cero.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:35:14+00:00",
+      "last_seen": "2026-12-14T05:35:14+00:00",
+      "video_ids": [
+        "VhOxXR_yao0"
+      ],
+      "examples": [
+        "Comenzar diciendo: 'El diccionario maya prohíbe esta palabra por una razón' en vez de saludar."
+      ]
+    },
+    "condensar datos curiosos simples en formatos hipercortos de menos de 20 segundos": {
+      "rule": "Condensar datos curiosos simples en formatos hipercortos de menos de 20 segundos.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:35:14+00:00",
+      "last_seen": "2026-12-14T05:35:14+00:00",
+      "video_ids": [
+        "VhOxXR_yao0"
+      ],
+      "examples": [
+        "Explicar el origen de una leyenda o término en 15 segundos exactos sin rodeos."
+      ]
+    },
+    "eliminar pausas de silencio entre oraciones para mantener una cadencia de voz continua": {
+      "rule": "Eliminar pausas de silencio entre oraciones para mantener una cadencia de voz continua.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:35:14+00:00",
+      "last_seen": "2026-12-14T05:35:14+00:00",
+      "video_ids": [
+        "VhOxXR_yao0"
+      ],
+      "examples": [
+        "Recortar las pausas de respiración en la edición de audio de las leyendas mayas."
+      ]
+    },
+    "resolver la intriga principal justo en los ultimos dos segundos del video": {
+      "rule": "Resolver la intriga principal justo en los últimos dos segundos del video.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:35:14+00:00",
+      "last_seen": "2026-12-14T05:35:14+00:00",
+      "video_ids": [
+        "VhOxXR_yao0"
+      ],
+      "examples": [
+        "Explicar el fallo del juego de peleas en los últimos segundos para sostener la mirada."
+      ]
+    },
+    "describir elementos visuales de alto contraste o impacto grafico en la locucion": {
+      "rule": "Describir elementos visuales de alto contraste o impacto gráfico en la locución.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:35:14+00:00",
+      "last_seen": "2026-12-14T05:35:14+00:00",
+      "video_ids": [
+        "VhOxXR_yao0"
+      ],
+      "examples": [
+        "Enfatizar colores, texturas o formas llamativas al narrar un mito o hecho histórico."
+      ]
+    },
+    "mostrar la premisa visual en el primer segundo sin saludos ni intros": {
+      "rule": "Mostrar la premisa visual en el primer segundo sin saludos ni intros",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:35:25+00:00",
+      "last_seen": "2026-12-14T05:35:25+00:00",
+      "video_ids": [
+        "Ns3sWakHcvE"
+      ],
+      "examples": [
+        "Iniciar el video directamente en el centro de salud señalando el letrero en maya."
+      ]
+    },
+    "disenar el final del video para conectar fluidamente con el inicio": {
+      "rule": "Diseñar el final del video para conectar fluidamente con el inicio",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:35:25+00:00",
+      "last_seen": "2026-12-14T05:35:25+00:00",
+      "video_ids": [
+        "Ns3sWakHcvE"
+      ],
+      "examples": [
+        "Cortar el audio justo en la risa final para que el video vuelva a empezar automáticamente."
+      ]
+    },
+    "usar titulos con preguntas claras y emoticonos de banderas o simbolos reconocibles": {
+      "rule": "Usar títulos con preguntas claras y emoticonos de banderas o símbolos reconocibles",
+      "category": "titulo",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:35:25+00:00",
+      "last_seen": "2026-12-14T05:35:25+00:00",
+      "video_ids": [
+        "Ns3sWakHcvE"
+      ],
+      "examples": [
+        "¿Sabías que esta palabra en maya se usa todos los días en Yucatán? 😱🇲🇽"
+      ]
+    },
+    "iniciar el video en medio de una interaccion conflictiva o dialogo de alto impacto": {
+      "rule": "Iniciar el video en medio de una interacción conflictiva o diálogo de alto impacto.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:35:53+00:00",
+      "last_seen": "2026-12-14T05:35:53+00:00",
+      "video_ids": [
+        "fLnGqP3XFKA"
+      ],
+      "examples": [
+        "Comenzar un video sobre el maya con una discusión humorística sobre cómo traducir una grosería típica."
+      ]
+    },
+    "introducir un giro comico o revelacion inesperada en el ultimo tercio del video": {
+      "rule": "Introducir un giro cómico o revelación inesperada en el último tercio del video.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:35:53+00:00",
+      "last_seen": "2026-12-14T05:35:53+00:00",
+      "video_ids": [
+        "fLnGqP3XFKA"
+      ],
+      "examples": [
+        "Revelar al final que la lección de maya era para comunicarse en secreto frente al profesor."
+      ]
+    },
+    "mantener un cambio de linea de dialogo o remate auditivo cada tres a cinco segundos": {
+      "rule": "Mantener un cambio de línea de diálogo o remate auditivo cada tres a cinco segundos.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:35:53+00:00",
+      "last_seen": "2026-12-14T05:35:53+00:00",
+      "video_ids": [
+        "fLnGqP3XFKA"
+      ],
+      "examples": [
+        "Interrumpir la explicación de datos con reacciones cortas y sonidos de efectos cómicos."
+      ]
+    },
+    "utilizar situaciones universales y nostalgicas para conectar con la experiencia diaria de la audiencia": {
+      "rule": "Utilizar situaciones universales y nostálgicas para conectar con la experiencia diaria de la audiencia.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:35:53+00:00",
+      "last_seen": "2026-12-14T05:35:53+00:00",
+      "video_ids": [
+        "fLnGqP3XFKA"
+      ],
+      "examples": [
+        "Recrear una situación típica de salón de clases al enseñar frases en maya."
+      ]
+    },
+    "cerrar con una frase de remate absurda que incentive volver a ver la escena": {
+      "rule": "Cerrar con una frase de remate absurda que incentive volver a ver la escena.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:35:53+00:00",
+      "last_seen": "2026-12-14T05:35:53+00:00",
+      "video_ids": [
+        "fLnGqP3XFKA"
+      ],
+      "examples": [
+        "Terminar la explicación con una broma inesperada que enlace con el inicio del audio."
+      ]
+    },
+    "iniciar el video con una accion visual o conducta inusual en los primeros tres segundos": {
+      "rule": "Iniciar el video con una acción visual o conducta inusual en los primeros tres segundos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:36:38+00:00",
+      "last_seen": "2026-12-14T05:36:38+00:00",
+      "video_ids": [
+        "kzRZNicV9Ro"
+      ],
+      "examples": [
+        "Mostrar a alguien haciendo un gesto raro antes de explicar la regla gramatical o el dato en maya."
+      ]
+    },
+    "eliminar silencios mayores a medio segundo en la pista de voz": {
+      "rule": "Eliminar silencios mayores a medio segundo en la pista de voz.",
+      "category": "audio",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:36:38+00:00",
+      "last_seen": "2026-12-14T05:36:38+00:00",
+      "video_ids": [
+        "kzRZNicV9Ro"
+      ],
+      "examples": [
+        "Recortar las pausas entre oraciones al narrar la leyenda para evitar caídas de tensión."
+      ]
+    },
+    "resolver la promesa visual o pregunta del gancho antes del segundo quince": {
+      "rule": "Resolver la promesa visual o pregunta del gancho antes del segundo quince.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:36:38+00:00",
+      "last_seen": "2026-12-14T05:36:38+00:00",
+      "video_ids": [
+        "kzRZNicV9Ro"
+      ],
+      "examples": [
+        "Explicar el motivo de la palabra o costumbre justo después de mostrar la sorpresa inicial."
+      ]
+    },
+    "cerrar con una pregunta de una sola frase corta que conecte con el loop": {
+      "rule": "Cerrar con una pregunta de una sola frase corta que conecte con el loop.",
+      "category": "cta",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:36:38+00:00",
+      "last_seen": "2026-12-14T05:36:38+00:00",
+      "video_ids": [
+        "kzRZNicV9Ro"
+      ],
+      "examples": [
+        "Terminar con '¿Tú qué habrías hecho?' justo antes de que el video vuelva a empezar."
+      ]
+    },
+    "iniciar los primeros tres segundos con una premisa absurda o un patron interrumpido llamativo": {
+      "rule": "Iniciar los primeros tres segundos con una premisa absurda o un patrón interrumpido llamativo.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:37:04+00:00",
+      "last_seen": "2026-12-14T05:37:04+00:00",
+      "video_ids": [
+        "F3D2pItdqwg"
+      ],
+      "examples": [
+        "Iniciar diciendo 'Le enseñé insultos en maya a un robot y esto pasó' en lugar de '¿Sabías que puedes aprender maya?'."
+      ]
+    },
+    "mantener la duracion total por debajo de 30 segundos en contenido de entretenimiento o demostracion": {
+      "rule": "Mantener la duración total por debajo de 30 segundos en contenido de entretenimiento o demostración.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:37:04+00:00",
+      "last_seen": "2026-12-14T05:37:04+00:00",
+      "video_ids": [
+        "F3D2pItdqwg"
+      ],
+      "examples": [
+        "Condensar la explicación de la app Zacilingua a un caso de uso cómico de 20 segundos."
+      ]
+    },
+    "priorizar el valor de entretenimiento o curiosidad por encima del discurso promocional o institucional": {
+      "rule": "Priorizar el valor de entretenimiento o curiosidad por encima del discurso promocional o institucional.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:37:04+00:00",
+      "last_seen": "2026-12-14T05:37:04+00:00",
+      "video_ids": [
+        "F3D2pItdqwg"
+      ],
+      "examples": [
+        "Mostrar situaciones extremas o divertidas usando el traductor en la vida real."
+      ]
+    },
+    "eliminar pausas e interrupciones en el audio para mantener un ritmo narrativo acelerado e ininterrumpido": {
+      "rule": "Eliminar pausas e interrupciones en el audio para mantener un ritmo narrativo acelerado e ininterrumpido.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:37:04+00:00",
+      "last_seen": "2026-12-14T05:37:04+00:00",
+      "video_ids": [
+        "F3D2pItdqwg"
+      ],
+      "examples": [
+        "Recortar los silencios largos entre frases al contar leyendas como la del Huay Chivo."
+      ]
+    },
+    "disenar un remate final sin despido formal para incentivar la reproduccion automatica en bucle": {
+      "rule": "Diseñar un remate final sin despido formal para incentivar la reproducción automática en bucle.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:37:04+00:00",
+      "last_seen": "2026-12-14T05:37:04+00:00",
+      "video_ids": [
+        "F3D2pItdqwg"
+      ],
+      "examples": [
+        "Cortar el video justo tras la reacción principal sin decir 'suscríbete' ni 'síguenos'."
+      ]
+    },
+    "iniciar el video directamente en el punto de maxima tension o curiosidad visual": {
+      "rule": "Iniciar el video directamente en el punto de máxima tensión o curiosidad visual.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:37:13+00:00",
+      "last_seen": "2026-12-14T05:37:13+00:00",
+      "video_ids": [
+        "RmQplALOV-U"
+      ],
+      "examples": [
+        "Mostrar el momento exacto donde ocurre el error del combo antes de empezar a narrar la historia de Street Fighter."
+      ]
+    },
+    "condensar la narrativa en menos de 30 segundos para maximizar la tasa de finalizacion": {
+      "rule": "Condensar la narrativa en menos de 30 segundos para maximizar la tasa de finalización.",
+      "category": "retencion",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:37:13+00:00",
+      "last_seen": "2026-12-14T05:37:13+00:00",
+      "video_ids": [
+        "RmQplALOV-U"
+      ],
+      "examples": [
+        "Reducir la leyenda del Huay Chivo a 20 segundos eliminando pausas y descripciones secundarias."
+      ]
+    },
+    "eliminar saludos e introducciones para entrar sin demora al conflicto principal": {
+      "rule": "Eliminar saludos e introducciones para entrar sin demora al conflicto principal.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:37:13+00:00",
+      "last_seen": "2026-12-14T05:37:13+00:00",
+      "video_ids": [
+        "RmQplALOV-U"
+      ],
+      "examples": [
+        "Ir directo a la frase clave en Zacilingua sin decir '¿Sabías que en los centros de salud...'."
+      ]
+    },
+    "disenar la escena final para conectar directamente con el inicio creando un loop perfecto": {
+      "rule": "Diseñar la escena final para conectar directamente con el inicio creando un loop perfecto.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:37:13+00:00",
+      "last_seen": "2026-12-14T05:37:13+00:00",
+      "video_ids": [
+        "RmQplALOV-U"
+      ],
+      "examples": [
+        "Terminar la pregunta de '¿Qué pasaría si...?' cortando justo antes del resultado para reiniciar el audio."
+      ]
+    },
+    "inicia con un conflicto visual o cultural directo en los primeros tres segundos": {
+      "rule": "Inicia con un conflicto visual o cultural directo en los primeros tres segundos.",
+      "category": "gancho",
+      "frequency": 1,
+      "priority_sum": 5,
+      "avg_priority": 5.0,
+      "score": 5.0,
+      "first_seen": "2026-12-14T05:37:24+00:00",
+      "last_seen": "2026-12-14T05:37:24+00:00",
+      "video_ids": [
+        "lhEoCohPAfk"
+      ],
+      "examples": [
+        "Mostrar a un hablante nativo retando a alguien a pronunciar una palabra maya compleja."
+      ]
+    },
+    "prioriza expresiones y reacciones humanas en vivo sobre narraciones teoricas en off": {
+      "rule": "Prioriza expresiones y reacciones humanas en vivo sobre narraciones teóricas en off.",
+      "category": "ritmo",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:37:24+00:00",
+      "last_seen": "2026-12-14T05:37:24+00:00",
+      "video_ids": [
+        "lhEoCohPAfk"
+      ],
+      "examples": [
+        "Grabar la reacción en tiempo real de una persona usando la app Zacilingua en la calle."
+      ]
+    },
+    "apela a temas de identidad cultural o gastronomia local para estimular comentarios y compartidos": {
+      "rule": "Apela a temas de identidad cultural o gastronomía local para estimular comentarios y compartidos.",
+      "category": "tema",
+      "frequency": 1,
+      "priority_sum": 4,
+      "avg_priority": 4.0,
+      "score": 4.0,
+      "first_seen": "2026-12-14T05:37:24+00:00",
+      "last_seen": "2026-12-14T05:37:24+00:00",
+      "video_ids": [
+        "lhEoCohPAfk"
+      ],
+      "examples": [
+        "Comparar expresiones mayas cotidianas con modismos usados en otras partes del mundo."
+      ]
+    },
+    "cierra el video con un remate comico o giro inesperado para dejar una impresion positiva": {
+      "rule": "Cierra el video con un remate cómico o giro inesperado para dejar una impresión positiva.",
+      "category": "estructura",
+      "frequency": 1,
+      "priority_sum": 3,
+      "avg_priority": 3.0,
+      "score": 3.0,
+      "first_seen": "2026-12-14T05:37:24+00:00",
+      "last_seen": "2026-12-14T05:37:24+00:00",
+      "video_ids": [
+        "lhEoCohPAfk"
+      ],
+      "examples": [
+        "Terminar un dato curioso con un chiste corto o una cara de sorpresa del creador."
+      ]
+    }
+  }
 }

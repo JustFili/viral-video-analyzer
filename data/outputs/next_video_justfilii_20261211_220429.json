@@ -1,0 +1,176 @@
+{
+  "ideas": [
+    {
+      "title": "¿Cómo se dice 'amigo panzón' en Maya?",
+      "hook_options": [
+        {
+          "text": "¿Tienes un amigo panzón? Los mayas tenían una palabra perfecta para él.",
+          "technique": "Pregunta directa en los primeros 3 segundos"
+        },
+        {
+          "text": "¡No le digas gordo a tu amigo, dile esta palabra en maya!",
+          "technique": "Acción directa y conflicto incómodo"
+        },
+        {
+          "text": "Existe una palabra en maya diseñada específicamente para la panza de tu compa.",
+          "technique": "Dato curioso sin preámbulos"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¿Tienes un amigo con mucha panza? En maya no le dicen gordo...",
+          "on_screen_text": "TU AMIGO PANZÓN 🤰",
+          "visual": "Zoom RÁPIDO a una ilustración animada de un amigo sobándose la barriga."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 9,
+          "voiceover": "Le dicen 'Pu'uk' (pronunciado Pu-uk), que literalmente significa 'montañita'.",
+          "on_screen_text": "PU'UK (Pu-uk) = Montañita 🏔️",
+          "visual": "Aparece un texto gigante con efecto de choque visual y una montaña animada sobre la panza."
+        },
+        {
+          "block": "remate",
+          "start_sec": 9,
+          "end_sec": 14,
+          "voiceover": "Etiqueta a tu amigo 'Pu'uk' en los comentarios sin decirle nada.",
+          "on_screen_text": "Etiqueta a tu Pu'uk 👇",
+          "visual": "Corte rápido a flechas animadas señalando a la sección de comentarios."
+        }
+      ],
+      "cta": "Etiqueta a tu amigo Pu'uk en los comentarios.",
+      "rules_applied": [
+        "[retencion] Limitar videos humorísticos o educativos breves a menos de 15 segundos para elevar la retención.",
+        "[gancho] Lanzar una pregunta directa o reto en los primeros 3 segundos sin introducciones.",
+        "[gancho] Iniciar la primera frase directamente con el conflicto o dato curioso sin preámbulos.",
+        "[ritmo] Eliminar pausas o silencios de más de un segundo entre frases en la locución."
+      ],
+      "caption": "¿Tienes un compa así? En maya no es gordo, es una montañita. 😂",
+      "hashtags": [
+        "#JustFilii",
+        "#Curiosidades",
+        "#Maya",
+        "#Humor",
+        "#Shorts"
+      ]
+    },
+    {
+      "title": "El apodo maya para tu amigo barrigón",
+      "hook_options": [
+        {
+          "text": "¡Etiqueta al amigo que tiene esta panza en maya!",
+          "technique": "Reto directo en el primer segundo"
+        },
+        {
+          "text": "¿Sabes cómo llamaban los mayas a la gente con gran barriga?",
+          "technique": "Pregunta directa sobre tema curioso"
+        },
+        {
+          "text": "Si tu amigo tiene panza de chela, tienes que decirle esta palabra maya.",
+          "technique": "Conflicto directo y cotidiano"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "Si tu amigo tiene panzota, los mayas tienen la palabra exacta.",
+          "on_screen_text": "PANZA EN MAYA 🍺",
+          "visual": "Corte inmediato a imagen cómica de una panza sobresaliendo de una camiseta."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 8,
+          "voiceover": "Se dice 'Nak'en' (pronunciado Na-ken), que describe a alguien con barriga prominente.",
+          "on_screen_text": "NAK'EN (Na-ken) 🤰",
+          "visual": "Efecto de sonido 'pop' al aparecer la palabra en letras amarillas brillantes con destellos."
+        },
+        {
+          "block": "remate",
+          "start_sec": 8,
+          "end_sec": 13,
+          "voiceover": "Envíaselo al primer Nak'en que se te venga a la mente.",
+          "on_screen_text": "Mándaselo a tu Nak'en 🚀",
+          "visual": "Icono de compartir animado rebotando en la pantalla."
+        }
+      ],
+      "cta": "Mándaselo al primer Nak'en que se te venga a la mente.",
+      "rules_applied": [
+        "[estructura] Mantener la duración entre 12 y 20 segundos para maximizar la tasa de retención completa.",
+        "[gancho] Iniciar la primera frase directamente con el conflicto o dato curioso sin preámbulos.",
+        "[ritmo] Eliminar pausas o silencios de más de un segundo entre frases en la locución."
+      ],
+      "caption": "Ya no le digas panzón, dile Nak'en. 🤭",
+      "hashtags": [
+        "#JustFilii",
+        "#Aprende",
+        "#Maya",
+        "#Amigos",
+        "#Humor"
+      ]
+    },
+    {
+      "title": "La palabra maya: El amigo 'Sapito'",
+      "hook_options": [
+        {
+          "text": "¿Tu amigo jura que es de hueso ancho? Dile esto en maya.",
+          "technique": "Frase de conflicto incómodo"
+        },
+        {
+          "text": "¿Cómo le decían los mayas a alguien con panza de tambor?",
+          "technique": "Pregunta directa sobre tema cotidiano"
+        },
+        {
+          "text": "Descubre si tu amigo es un 'Wo'o' en menos de 10 segundos.",
+          "technique": "Reto visual y temporal directo"
+        }
+      ],
+      "script": [
+        {
+          "block": "gancho",
+          "start_sec": 0,
+          "end_sec": 3,
+          "voiceover": "¿Tu compa jura que no está panzón sino lleno de amor?",
+          "on_screen_text": "¿LLENO DE AMOR? 😂",
+          "visual": "Meme ultra rápido de alguien negando que está gordo mientras come."
+        },
+        {
+          "block": "desarrollo",
+          "start_sec": 3,
+          "end_sec": 8,
+          "voiceover": "En maya existe 'Wo'o' (pronunciado Wo-o), usado para comparar la panza inflada como un sapito.",
+          "on_screen_text": "WO'O (Wo-o) 🐸 = Sapito",
+          "visual": "Animación de un sapo inflándose al lado del personaje panzón."
+        },
+        {
+          "block": "remate",
+          "start_sec": 8,
+          "end_sec": 12,
+          "voiceover": "Menciónalo abajo para que sepa su nuevo apodo maya.",
+          "on_screen_text": "¿Quién es tu Wo'o? 👇",
+          "visual": "Transición rápida en loop que conecta con el inicio del video."
+        }
+      ],
+      "cta": "Menciónalo abajo para que sepa su nuevo apodo maya.",
+      "rules_applied": [
+        "[retencion] Limitar videos humorísticos o educativos breves a menos de 15 segundos para elevar la retención.",
+        "[gancho] Iniciar el primer segundo con una frase de acción en segunda persona o conflicto incómodo.",
+        "[gancho] Lanzar una pregunta directa o reto en los primeros 3 segundos sin introducciones."
+      ],
+      "caption": "Todos tenemos un amigo Wo'o en la pandilla. 🐸",
+      "hashtags": [
+        "#JustFilii",
+        "#DatosCuriosos",
+        "#Maya",
+        "#Panzon",
+        "#Virales"
+      ]
+    }
+  ]
+}
