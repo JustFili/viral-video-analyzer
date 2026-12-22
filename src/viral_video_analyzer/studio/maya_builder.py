@@ -94,11 +94,16 @@ def local_spec(style: str, topic: str | None = None, rng: random.Random | None =
                       "hook": hook, "closing": end, "items": items}, style)
 
 
+def _entrada(m: object) -> dict | None:
+    """Busca en el banco aunque la IA copie la línea entera («xix = Residuos») o use apóstrofo curvo."""
+    return ENTRADAS.get(re.split(r"\s+=\s+", str(m).strip())[0].replace("’", "'"))
+
+
 def _distintos(items: list, limit: int) -> list[str]:
     """Entradas del banco sin repetir palabra ni significado («chiich» y «chichí» son abuela)."""
     out, seen = [], set()
     for m in items:
-        e = ENTRADAS.get(str(m).strip())
+        e = _entrada(m)
         if e and e["es"] not in seen and len(out) < limit:
             seen.add(e["es"])
             out.append(e["maya"])
@@ -109,7 +114,7 @@ def normalize(spec: dict, style: str) -> dict:
     """Deja solo maya del banco y opciones que el motor sabe dibujar."""
     f, title = FORMATO[style], GUION_LOCAL[style]
     raw = spec.get("items") if isinstance(spec.get("items"), list) else []
-    items = [ENTRADAS[str(m).strip()]["maya"] for m in raw if str(m).strip() in ENTRADAS][:f["max"]] \
+    items = [e["maya"] for m in raw if (e := _entrada(m))][:f["max"]] \
         if style == "maya_chat" else _distintos(raw, f["max"])
     if len(items) < f["min"]:
         raise ValueError(f"«{f['name']}» necesita al menos {f['min']} entradas distintas del banco de maya.")

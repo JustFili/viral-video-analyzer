@@ -55,6 +55,9 @@ class ChannelsConfig(BaseModel):
     subtitle_languages: list[str] = Field(default_factory=lambda: ["es", "en"])
 
 
+GEMINI_RESPALDO = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+
+
 class Settings(BaseModel):
     root: Path
     channels: ChannelsConfig
@@ -65,6 +68,8 @@ class Settings(BaseModel):
     openai_base_url: str = "https://api.openai.com/v1"
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-3.5-flash"
+    # si el modelo principal agota su cuota o está saturado, se prueban estos en orden
+    gemini_fallback_models: list[str] = GEMINI_RESPALDO
 
     collector: Literal["ytdlp", "api"] = "ytdlp"
     youtube_api_key: str | None = None
@@ -140,6 +145,8 @@ def load_settings(root: Path | None = None) -> Settings:
         openai_base_url=_env("OPENAI_BASE_URL", "https://api.openai.com/v1"),  # type: ignore[arg-type]
         gemini_api_key=_env("GEMINI_API_KEY"),
         gemini_model=_env("GEMINI_MODEL", "gemini-3.5-flash"),  # type: ignore[arg-type]
+        gemini_fallback_models=[m.strip() for m in (_env("GEMINI_FALLBACK_MODELS") or ",".join(GEMINI_RESPALDO)).split(",")
+                                if m.strip()],
         collector=collector,  # type: ignore[arg-type]
         youtube_api_key=_env("YOUTUBE_API_KEY"),
         ytdlp_cookies_file=_env("YTDLP_COOKIES_FILE"),

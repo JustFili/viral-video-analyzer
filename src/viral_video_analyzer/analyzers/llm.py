@@ -104,26 +104,78 @@ class GeminiClient:
     provider = "gemini"
     BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
-    def __init__(self, api_key: str, model: str, timeout: float = 120):
-        self.model = model
+    # {modelo: instante hasta el que no tiene cuota}; compartido porque el Studio crea un cliente por petición
+    _sin_cuota: dict[str, float] = {}
+
+    def __init__(self, api_key: str, model: str, timeout: float = 120, respaldo: list[str] | None = None):
+        self.model = model  # tras cada respuesta, el modelo que de verdad contestó
+        self.modelos = list(dict.fromkeys([model, *(respaldo or [])]))
         self.client = httpx.Client(timeout=timeout, headers={"x-goog-api-key": api_key})
 
     def complete_json(self, prompt: str, system: str = SYSTEM_JSON) -> dict:
-        data = _post_with_retry(
-            self.client,
-            f"{self.BASE}/{self.model}:generateContent",
-            json={
-                "systemInstruction": {"parts": [{"text": system}]},
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4},
-            },
-        )
-        try:
-            parts = data["candidates"][0]["content"]["parts"]
-            text = "".join(p.get("text", "") for p in parts)
-        except (KeyError, IndexError) as exc:
-            raise LLMError(f"Respuesta inesperada de Gemini: {str(data)[:300]}") from exc
-        return parse_json_strict(text)
+        """Prueba los modelos en orden: en el plan gratuito cada uno tiene su propia cuota diaria."""
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4},
+        }
+        fallos: dict[str, str] = {}
+        for modelo in self.modelos:
+            if self._sin_cuota.get(modelo, 0) > time.time():
+                fallos[modelo] = "cuota"
+                continue
+            try:
+                data = self._pedir(modelo, body, fallos)
+                if data is not None:
+                    self.model = modelo
+                    return data
+            except httpx.TransportError as exc:
+                raise LLMError("No hay conexión con Gemini. Revisa tu internet e intenta de nuevo.") from exc
+        raise LLMError(self._explicar(fallos))
+
+    def _pedir(self, modelo: str, body: dict, fallos: dict[str, str]) -> dict | None:
+        for intento in range(2):
+            r = self.client.post(f"{self.BASE}/{modelo}:generateContent", json=body)
+            if r.status_code == 429:
+                self._sin_cuota[modelo] = time.time() + _espera(r)
+                fallos[modelo] = "cuota"
+                return None
+            if r.status_code >= 500:
+                fallos[modelo] = "saturado"
+                if intento == 0:
+                    time.sleep(2)
+                continue
+            if r.status_code == 404:  # Google retira modelos con frecuencia
+                fallos[modelo] = "no disponible"
+                return None
+            if r.status_code >= 400:
+                raise LLMError(f"HTTP {r.status_code}: {r.text[:300]}")
+            try:
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                return parse_json_strict("".join(p.get("text", "") for p in parts))
+            except (KeyError, IndexError, LLMError):
+                fallos[modelo] = "respuesta inválida"
+        return None
+
+    def _explicar(self, fallos: dict[str, str]) -> str:
+        if set(fallos.values()) == {"cuota"}:
+            seg = max(0, min(self._sin_cuota.get(m, 0) for m in fallos) - time.time())
+            espera = f"{round(seg / 3600)} h" if seg > 5400 else f"{max(1, round(seg / 60))} min"
+            return f"Se agotó la cuota gratuita de Gemini. Vuelve a estar disponible en unos {espera}."
+        if "saturado" in fallos.values():
+            return "Gemini está saturado en este momento. Espera un minuto e intenta de nuevo."
+        return "Gemini no respondió bien: " + ", ".join(f"{m} ({f})" for m, f in fallos.items())
+
+
+def _espera(r: httpx.Response) -> float:
+    """Segundos que Google pide esperar tras un 429 (minutos u horas, según qué cuota se agotó)."""
+    try:
+        for d in r.json()["error"].get("details", []):
+            if "retryDelay" in d:
+                return float(d["retryDelay"].rstrip("s"))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return 60
 
 
 def build_llm(settings: Settings) -> LLMClient | None:
@@ -135,5 +187,6 @@ def build_llm(settings: Settings) -> LLMClient | None:
     if settings.llm_provider == "gemini":
         if not settings.gemini_api_key:
             raise LLMError("LLM_PROVIDER=gemini pero falta GEMINI_API_KEY en .env")
-        return GeminiClient(settings.gemini_api_key, settings.gemini_model)
+        return GeminiClient(settings.gemini_api_key, settings.gemini_model,
+                            respaldo=settings.gemini_fallback_models)
     return None

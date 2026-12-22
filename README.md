@@ -46,6 +46,7 @@ Edita `.env`:
 |---|---|
 | `LLM_PROVIDER` | `gemini`, `openai` o `none` (solo recolecta y calcula métricas) |
 | `GEMINI_API_KEY` / `GEMINI_MODEL` | Clave y modelo de Gemini (por defecto `gemini-3.5-flash`) |
+| `GEMINI_FALLBACK_MODELS` | Modelos que se prueban en orden si el principal agota su cuota diaria o está saturado |
 | `OPENAI_API_KEY` / `OPENAI_MODEL` | Clave y modelo de OpenAI (por defecto `gpt-4.1-mini`) |
 | `OPENAI_BASE_URL` | Opcional, para endpoints compatibles con OpenAI |
 | `VVA_COLLECTOR` | `ytdlp` (por defecto) o `api` |

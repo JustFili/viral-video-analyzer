@@ -122,3 +122,9 @@ def test_big_text_goes_into_captions():
     ass = word_captions_ass([{"text": "hola", "startMs": 0, "endMs": 400}],
                             [{"a": 0, "b": 90, "marca_text": "da{to}", "marca_sub": "sub", "marca_color": "#112233"}, {"a": 90, "b": 120}])
     assert "DATO" in ass and "\\1c&H332211&" in ass and ass.count("Dialogue: 1") == 2
+
+
+def test_items_copied_with_meaning_are_accepted():
+    items = ["nojoch = Grande", "mulix = Cabello rizado", "xix = Residuos", "tuch = Ombligo", "xic = Axila"]
+    assert m.normalize({"items": items}, "maya_top")["items"] == ["nojoch", "mulix", "xix", "tuch", "xic"]
+    assert m.normalize({"items": ["Ba’ax ka wa’alik?", "Mix ba'al = Nada", "Ko'ox!"]}, "maya_chat")["items"][0] == "Ba'ax ka wa'alik?"
