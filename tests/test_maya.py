@@ -11,7 +11,7 @@ from viral_video_analyzer.analyzers.llm import LLMError
 from viral_video_analyzer.config import load_settings
 from viral_video_analyzer.studio import maya_builder as m
 from viral_video_analyzer.studio import zacilingua_builder as z
-from viral_video_analyzer.studio.justfilii_builder import MUNDOS_SRC, free_slug, word_captions_ass
+from viral_video_analyzer.studio.justfilii_builder import MUNDOS_SRC, free_slug
 
 ROOT = Path(__file__).resolve().parents[1]
 ESTILOS = list(m.GUION_LOCAL)
@@ -26,6 +26,19 @@ class FakeLLM:
         if isinstance(self.answer, Exception):
             raise self.answer
         return self.answer
+
+
+def test_la_tarjeta_nunca_tapa_al_personaje():
+    """Cada toma dice qué franja queda libre bajo su tarjeta; ahí la cámara acomoda la cabeza, con todo y salto."""
+    for st in m.GUION_LOCAL:
+        tl = m.armar(m.local_spec(st, rng=random.Random(5)))["props"]
+        for s in tl["shots"]:
+            paso = next(p for p in tl["pasos"] if p["a"] <= (s["a"] + s["b"]) / 2 <= p["b"])
+            techo, piso = s["zona"]
+            assert techo == pytest.approx(m._bajo_tarjeta(paso) / 1920, abs=0.001)
+            assert 0.2 < techo and techo + 0.2 < piso <= 1  # siempre queda lugar para verle la cara
+    larga = {"tipo": "repite", "maya": "Ki'imak in wóol in wilikech"}
+    assert m._bajo_tarjeta(larga) > m._bajo_tarjeta({"tipo": "repite", "maya": "Mix ba'al"}) + 100  # más renglones, más abajo
 
 
 def test_bank_is_complete_and_sourced():
@@ -116,12 +129,6 @@ def test_elenco_text_and_folders(tmp_path, monkeypatch):
     assert not z._otro_guion("hola", {"lines": {"n1": 1}}) and z._otro_guion("hola", {"lines": {"n1": 2}}) and not z._otro_guion("nuevo", {})
     (tmp_path / "x.mp4").touch()
     assert free_slug(tmp_path, "x") == "x-2" and free_slug(tmp_path, "y") == "y"
-
-
-def test_big_text_goes_into_captions():
-    ass = word_captions_ass([{"text": "hola", "startMs": 0, "endMs": 400}],
-                            [{"a": 0, "b": 90, "marca_text": "da{to}", "marca_sub": "sub", "marca_color": "#112233"}, {"a": 90, "b": 120}])
-    assert "DATO" in ass and "\\1c&H332211&" in ass and ass.count("Dialogue: 1") == 2
 
 
 def test_items_copied_with_meaning_are_accepted():

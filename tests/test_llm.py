@@ -1,3 +1,5 @@
+import threading
+
 import httpx
 import pytest
 
@@ -53,6 +55,43 @@ def test_clear_messages_when_everything_fails(gemini):
     L.GeminiClient._sin_cuota.clear()
     c, _ = gemini({"a": cuota(7200), "b": httpx.Response(503), "c": httpx.Response(503)})
     with pytest.raises(L.LLMError, match="saturado"):
+        c.complete_json("x")
+
+
+def test_un_modelo_lento_no_detiene_al_studio(gemini):
+    c, pedidos = gemini({"b": httpx.Response(200, json=OK)})
+    lento = threading.Event()
+
+    def handler(req):
+        modelo = req.url.path.split("/")[-1].split(":")[0]
+        pedidos.append(modelo)
+        if modelo == "a":
+            lento.wait(5)
+        return httpx.Response(200, json=OK)
+
+    c.client = httpx.Client(transport=httpx.MockTransport(handler))
+    c.prisa = 0.05
+    assert c.complete_json("x") == {"ok": 1} and c.model == "b"
+    assert pedidos == ["a", "b"]  # al tercero no hizo falta preguntarle
+    lento.set()
+
+
+def test_si_un_modelo_no_contesta_sigue_el_otro(gemini):
+    c, _ = gemini({})
+
+    def handler(req):
+        if "/a:" in req.url.path:
+            raise httpx.ReadTimeout("tarde")
+        return httpx.Response(200, json=OK)
+
+    c.client = httpx.Client(transport=httpx.MockTransport(handler))
+    assert c.complete_json("x") == {"ok": 1} and c.model == "b"
+
+    def sin_red(req):
+        raise httpx.ConnectError("sin red")
+
+    c.client = httpx.Client(transport=httpx.MockTransport(sin_red))
+    with pytest.raises(L.LLMError, match="No hay conexión"):
         c.complete_json("x")
 
 

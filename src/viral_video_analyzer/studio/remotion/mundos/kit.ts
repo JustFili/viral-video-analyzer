@@ -1,11 +1,25 @@
+export { pop } from "./tipos";
 // Personajes, criaturas y objetos. La misma pose sirve para los dos acabados: pixel (craft) y plástico de juguete (blocks).
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { Expr, Hero, azar, clamp, suave } from "./tipos";
+import { Hero, acabado, azar } from "./tipos";
+import { Cara, gesto } from "./cara";
+import { Articulado, Miembro, Pose, herramienta, pivote, postura } from "./cuerpo";
 import { lienzo, pixelar, tono } from "./voxel";
 import { SPRITES } from "./sprites";
+import { Lamina, compaTinta, crearEstampa, heroeTinta } from "./tinta";
 
-export const plastico = (color: string, rough = 0.36) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0 });
+/** tres tonos y ya: la sombra de caricatura */
+let tonos: THREE.DataTexture | null = null;
+const escalera = () => { if (!tonos) { tonos = new THREE.DataTexture(new Uint8Array([96, 96, 176, 255]), 4, 1, THREE.RedFormat); tonos.minFilter = tonos.magFilter = THREE.NearestFilter; tonos.needsUpdate = true; } return tonos; };
+export const plastico = (color: string, rough = 0.36): THREE.Material => (acabado.tinta ? new THREE.MeshToonMaterial({ color, gradientMap: escalera() }) : new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0 }));
+/** color liso con luz: mate en los juguetes, de tres tonos en tinta */
+export const solido = (p: { color?: string; emissive?: string; emissiveIntensity?: number; side?: THREE.Side; transparent?: boolean; opacity?: number }): THREE.Material => (acabado.tinta ? new THREE.MeshToonMaterial({ ...p, gradientMap: escalera() }) : new THREE.MeshLambertMaterial(p));
+/** como `solido`, pero con brillo de plástico en los juguetes */
+const brilloso = (p: THREE.MeshStandardMaterialParameters): THREE.Material => { if (!acabado.tinta) return new THREE.MeshStandardMaterial(p); const { roughness: _, ...q } = p; return new THREE.MeshToonMaterial({ ...q, gradientMap: escalera() }); };
+export { brilloso };
+/** caja de juguete, con orillas redondas; en tinta van rectas para que la línea corra limpia */
+export const bloque = (w: number, h: number, d: number, seg: number, r: number): THREE.BufferGeometry => (acabado.tinta ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, seg, r));
 const lambert = (map: THREE.Texture) => new THREE.MeshLambertMaterial({ map });
 const cacheTex = new Map<string, THREE.Texture>();
 const tex = (k: string, w: number, h: number, px: (x: number, y: number) => string) => {
@@ -17,67 +31,6 @@ const tex = (k: string, w: number, h: number, px: (x: number, y: number) => stri
 const tela = (color: string, w: number, h: number, fin?: { color: string; alto: number }) =>
   tex(`t${color}${w}x${h}${fin?.color}${fin?.alto}`, w, h, (x, y) => tono(fin && y >= h - fin.alto ? fin.color : color, 0.88 + azar(x + h, y + w) * 0.2));
 
-const BOCAS: Record<Expr, [string[], string[]]> = { // [cerrada, hablando]; m=oscuro d=dientes l=lengua
-  feliz: [["m......m", ".mmmmmm."], ["mmmmmmmm", "mddddddm", ".mllllm."]], risa: [["mmmmmmmm", "mddddddm", "mllllllm", ".mmmmmm."], ["mmmmmmmm", "mddddddm", "mmllllmm", ".mmmmmm."]],
-  sorpresa: [["..mmmm..", "..mmmm..", "..mllm.."], [".mmmmmm.", ".mmmmmm.", ".mmllmm.", "..mmmm.."]], miedo: [[".mmmmmm.", "mdmdmdmm", ".mmmmmm."], ["mmmmmmmm", "mdmdmdmm", "mmmmmmmm"]],
-  enojo: [["..mmmm..", ".m....m."], [".mmmmmm.", "mddddddm", "mmmmmmmm"]], triste: [["..mmmm..", ".m....m."], ["..mmmm..", ".mmllmm."]],
-  pensando: [["...mmmm."], ["..mmmm..", "..mmmm.."]], neutral: [["..mmmm.."], ["..mmmm..", "..mllm.."]],
-};
-const BOCA_COL: Record<string, string> = { m: "#4a1b1f", d: "#ffffff", l: "#e2606d" };
-
-const caraPixel = (h: { skin: string; hair: string }, e: Expr, habla: boolean, ojo = "#2f6fd0") =>
-  tex(`c${h.skin}${h.hair}${ojo}${e}${habla}`, 16, 16, (x, y) => {
-    if (y < 3 || (y < 5 && (x < 3 || x > 12 || azar(x, 3) > 0.45)) || (y < 8 && (x < 1 || x > 14))) return tono(h.hair, 0.85 + azar(x, y) * 0.35);
-    const lado = x < 8 ? x : 15 - x; // 0 = orilla
-    const abierto = e === "sorpresa" || e === "miedo", y0 = abierto ? 6 : 7;
-    const ceja = e === "enojo" ? (lado >= 5 ? 6 : 5) : e === "triste" || e === "miedo" ? (lado >= 5 ? 4 : 5) : e === "sorpresa" ? 4 : 5;
-    if (lado >= 3 && lado <= 6 && y === ceja) return tono(h.hair, 0.7);
-    if (e === "risa") { if ((y === 8 && (lado === 3 || lado === 6)) || (y === 7 && (lado === 4 || lado === 5))) return "#2a1a1c"; }
-    else if (lado >= 3 && lado <= 6 && y >= y0 && y <= 9) {
-      const px = e === "pensando" ? (x < 8 ? lado >= 5 : lado <= 4) : lado >= 5;
-      return px && !(abierto && y === y0) ? (y === 9 || !abierto ? ojo : "#1b2a4a") : "#ffffff";
-    }
-    const fila = BOCAS[e][habla ? 1 : 0][y - 11], q = fila?.[x - 4];
-    if (q && q !== ".") return BOCA_COL[q];
-    if ((e === "feliz" || e === "risa") && y === 10 && lado >= 1 && lado <= 2) return tono(h.skin, 0.86);
-    return tono(h.skin, 0.95 + azar(x, y) * 0.08);
-  });
-
-const cacheTinta = new Map<string, THREE.CanvasTexture>();
-/** cara de tinta plana para los muñecos de juguete */
-const caraTinta = (e: Expr, habla: boolean) => {
-  const k = `${e}${habla}`, hit = cacheTinta.get(k); if (hit) return hit;
-  const [c, g] = lienzo(512, 512); g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = "#1d1622"; g.lineWidth = 20;
-  const linea = (p: number[][]) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
-  const elipse = (x: number, y: number, a: number, b: number, f: string) => { g.fillStyle = f; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
-  for (const s of [-1, 1]) {
-    const x = 256 + s * 92;
-    if (e === "risa") linea([[x - 38, 214], [x, 176], [x + 38, 214]]);
-    else {
-      const gr = e === "sorpresa" || e === "miedo" ? 1.28 : 1;
-      elipse(x, 200, 38 * gr, 52 * gr, "#1d1622"); elipse(x + (e === "pensando" ? 14 : -12), e === "pensando" ? 172 : 180, 14, 18, "#ffffff"); elipse(x + 12, 224, 7, 9, "#ffffff");
-      if (e === "miedo") elipse(x, 200, 30, 44, "#ffffff"), elipse(x, 204, 13, 18, "#1d1622");
-    }
-    const dentro = x - s * 46, fuera = x + s * 46;
-    if (e === "enojo") linea([[fuera, 108], [dentro, 148]]); else if (e === "triste" || e === "miedo") linea([[fuera, 132], [dentro, 98]]);
-    else if (e === "sorpresa") linea([[x - 36, 92], [x + 36, 92]]); else if (e === "pensando") linea([[x - 38, s > 0 ? 96 : 124], [x + 38, s > 0 ? 88 : 124]]);
-  }
-  const boca = (w: number, h: number, arriba: boolean) => {
-    g.fillStyle = "#4a1420"; g.beginPath();
-    if (arriba) { g.moveTo(256 - w, 312); g.quadraticCurveTo(256, 312 + h * 2, 256 + w, 312); g.closePath(); } else g.ellipse(256, 350, w, h, 0, 0, 7);
-    g.fill(); g.save(); g.clip(); g.fillStyle = "#ff6f7f"; g.beginPath(); g.ellipse(256, arriba ? 312 + h * 1.05 : 350 + h * 0.8, w * 0.6, h * 0.5, 0, 0, 7); g.fill();
-    if (arriba) { g.fillStyle = "#fff"; g.fillRect(256 - w, 300, w * 2, 30); } g.restore(); g.stroke();
-  };
-  if (e === "risa") boca(104, 78, true);
-  else if (e === "sorpresa") boca(habla ? 46 : 32, habla ? 62 : 44, false);
-  else if (habla) boca(e === "feliz" ? 84 : 48, e === "feliz" ? 56 : 32, e === "feliz");
-  else if (e === "feliz") { g.beginPath(); g.moveTo(166, 318); g.quadraticCurveTo(256, 406, 346, 318); g.stroke(); }
-  else if (e === "miedo") linea([[180, 350], [212, 330], [240, 354], [270, 330], [300, 354], [332, 334]]);
-  else if (e === "enojo" || e === "triste") { g.beginPath(); g.moveTo(186, 372); g.quadraticCurveTo(256, 306, 326, 372); g.stroke(); }
-  else linea(e === "pensando" ? [[236, 348], [316, 332]] : [[206, 344], [306, 344]]);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; cacheTinta.set(k, t); return t;
-};
-
 const sombra = <T extends THREE.Object3D>(o: T) => { o.traverse((q) => { if ((q as THREE.Mesh).isMesh) { q.castShadow = true; q.receiveShadow = true; } }); return o; };
 /** caja con el acabado de cada estilo */
 export const pieza = (craft: boolean, w: number, h: number, d: number, color: string) => {
@@ -86,88 +39,87 @@ export const pieza = (craft: boolean, w: number, h: number, d: number, color: st
     : new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * 0.16), plastico(color));
   return sombra(m);
 };
-const pivote = (x: number, y: number, z: number, ...hijos: THREE.Object3D[]) => { const g = new THREE.Group(); g.position.set(x, y, z); hijos.forEach((h) => g.add(h)); return g; };
 const en = (m: THREE.Object3D, x: number, y: number, z: number) => { m.position.set(x, y, z); return m; };
 
-export type Pose = { t: number; fase: number; accion: string; expr: Expr; habla: boolean; semilla?: number };
-export interface Actor { root: THREE.Group; posar(p: Pose): void }
-type Disfraz = Hero & { ojo?: string; audifonos?: boolean; gorra?: string; lentes?: boolean; melena?: boolean; numero?: string };
+/** `dibujar`: solo los de tinta, que se trazan cuando la cámara ya está en su lugar */
+export interface Actor { root: THREE.Group; posar(p: Pose): void; cima(v: THREE.Vector3): THREE.Vector3; dibujar?(l: Lamina): void }
+export type Disfraz = Hero & { ojo?: string; audifonos?: boolean; gorra?: string; lentes?: boolean; melena?: boolean; numero?: string };
 
-export class Persona implements Actor {
-  root = new THREE.Group();
-  private cuerpo: THREE.Group; private cabeza: THREE.Group; private bI: THREE.Group; private bD: THREE.Group; private pI: THREE.Group; private pD: THREE.Group;
-  private cara!: (e: Expr, habla: boolean) => void;
+/** luz de contorno: separa al personaje del fondo */
+const contorno = <M extends THREE.Material>(m: M, fuerza = 0.26) => {
+  m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", `outgoingLight += pow(1.0 - saturate(dot(normalize(vViewPosition), normal)), 3.4) * vec3(0.72, 0.82, 1.0) * ${fuerza.toFixed(2)};\n#include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => `contorno${fuerza}`; return m;
+};
+const conContorno = <T extends THREE.Object3D>(o: T, fuerza?: number) => { o.traverse((q) => { const m = (q as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const x of Array.isArray(m) ? m : m ? [m] : []) if (!(x as THREE.MeshBasicMaterial).isMeshBasicMaterial) contorno(x, fuerza); }); return o; };
+
+export class Persona extends Articulado implements Actor {
+  private cara: Cara; private util = new Map<string, THREE.Group>();
   constructor(private craft: boolean, private h: Disfraz) {
-    const ex = (alto: number, color: string, punta: string, an: number, pr: number) => {
-      if (craft) return en(sombra(new THREE.Mesh(new THREE.BoxGeometry(an, alto, pr), lambert(tela(color, 4, 12, { color: punta, alto: 3 })))), 0, -alto / 2, 0);
-      const g = new THREE.Group(); g.add(en(pieza(false, an, alto * 0.76, pr, color), 0, -alto * 0.38, 0), en(pieza(false, an * 1.02, alto * 0.3, pr * 1.06, punta), 0, -alto * 0.85, 0)); return g;
+    super();
+    const L = (this.L = craft ? 0.68 : 0.58), T = craft ? 0.7 : 0.64, bx = craft ? 0.365 : 0.42, an = craft ? 0.24 : 0.24;
+    const miembro = (x: number, y: number, alto: number, color: string, punta: string, w: number, d: number, pie: boolean): Miembro => {
+      const m = alto * 0.5, medio = pivote(0, -m, 0), fin = pivote(0, -m * 0.8, 0);
+      if (craft) {
+        const c = (h2: number, fila: number, f?: { color: string; alto: number }) => sombra(new THREE.Mesh(new THREE.BoxGeometry(w - fila * 0.006, h2, d - fila * 0.006), lambert(tela(color, 4, 6, f))));
+        medio.add(en(c(m + 0.05, 1, { color: punta, alto: 3 }), 0, -m / 2 + 0.025, 0), fin); return { raiz: pivote(x, y, 0, en(c(m + 0.05, 0), 0, -m / 2, 0), medio), medio, punta: fin };
+      }
+      medio.add(en(pieza(false, w * 0.97, m * 0.72, d * 0.97, color), 0, -m * 0.26, 0), en(pieza(false, pie ? w * 1.1 : w * 1.12, m * 0.56, pie ? d * 1.34 : d * 1.1, punta), 0, -m * 0.76, pie ? d * 0.13 : 0), fin);
+      return { raiz: pivote(x, y, 0, en(pieza(false, w, m * 1.16, d, color), 0, -m * 0.48, 0), medio), medio, punta: fin };
     };
-    const L = craft ? 0.72 : 0.66, T = craft ? 0.72 : 0.68, bx = craft ? 0.365 : 0.44, an = craft ? 0.24 : 0.25;
-    this.pI = pivote(-0.125 * (craft ? 1 : 1.25), L, 0, ex(L, h.pants, "#e9ebf0", craft ? 0.24 : 0.3, craft ? 0.24 : 0.32));
-    this.pD = pivote(0.125 * (craft ? 1 : 1.25), L, 0, ex(L, h.pants, "#e9ebf0", craft ? 0.24 : 0.3, craft ? 0.24 : 0.32));
-    this.bI = pivote(-bx, T - 0.06, 0, ex(craft ? 0.72 : 0.66, h.shirt, h.skin, an, an + 0.02));
-    this.bD = pivote(bx, T - 0.06, 0, ex(craft ? 0.72 : 0.66, h.shirt, h.skin, an, an + 0.02));
-    const torso = en(pieza(craft, craft ? 0.49 : 0.62, T, craft ? 0.25 : 0.34, h.shirt), 0, T / 2, 0);
+    const px = craft ? 0.125 : 0.16, pw = craft ? 0.24 : 0.29;
+    this.pI = miembro(-px, L, L, h.pants, "#e9ebf0", pw, pw, true); this.pD = miembro(px, L, L, h.pants, "#e9ebf0", pw, pw, true);
+    this.bI = miembro(-bx, T - 0.07, craft ? 0.7 : 0.62, h.shirt, h.skin, an, an, false); this.bD = miembro(bx, T - 0.07, craft ? 0.7 : 0.62, h.shirt, h.skin, an, an, false);
+    const torso = en(pieza(craft, craft ? 0.49 : 0.6, T, craft ? 0.26 : 0.36, h.shirt), 0, T / 2, 0), franja = tono(h.shirt, 1.45);
     this.cabeza = pivote(0, T, 0);
-    const franja = tono(h.shirt, 1.45);
-    const bolsa = en(pieza(craft, craft ? 0.3 : 0.38, 0.17, 0.05, franja), 0, 0.2, craft ? 0.13 : 0.17);
-    const gorro = en(pieza(craft, craft ? 0.46 : 0.54, 0.12, craft ? 0.3 : 0.4, franja), 0, T - 0.03, -0.02);
-    this.cuerpo = pivote(0, L, 0, torso, ...(h.numero ? [] : [bolsa]), gorro, this.bI, this.bD, this.cabeza);
+    const bolsa = en(pieza(craft, craft ? 0.3 : 0.36, 0.16, 0.05, franja), 0, 0.18, craft ? 0.13 : 0.18), gorro = en(pieza(craft, craft ? 0.46 : 0.52, 0.12, craft ? 0.31 : 0.42, franja), 0, T - 0.03, -0.02);
+    const cordones = craft ? [] : [-1, 1].map((s) => en(pieza(false, 0.028, 0.15, 0.028, "#f4f1ff"), s * 0.09, T - 0.16, 0.185));
+    this.cuerpo = pivote(0, L, 0, torso, ...(h.numero ? [] : [bolsa, ...cordones]), gorro, this.bI.raiz, this.bD.raiz, this.cabeza);
     if (h.numero) {
       const [c, g] = lienzo(128, 128); g.fillStyle = "#fff"; g.font = "900 92px 'Arial Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(h.numero, 64, 68);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-      this.cuerpo.add(en(new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })), 0, T * 0.52, craft ? 0.128 : 0.174));
+      this.cuerpo.add(en(new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })), 0, T * 0.52, craft ? 0.134 : 0.184));
     }
-    this.root.add(this.pI, this.pD, this.cuerpo);
-    this.armarCabeza();
+    this.todo.add(this.pI.raiz, this.pD.raiz, this.cuerpo); this.root.add(this.todo);
+    this.cara = new Cara(craft, h, h.ojo); this.armarCabeza(); conContorno(this.root);
   }
   private armarCabeza() {
     const { h, craft } = this;
     if (craft) {
-      const S = 0.5, lado = (atras: boolean) => tex(`l${h.skin}${h.hair}${atras}`, 16, 16, (x, y) => tono(atras || y < 6 + azar(x, 5) * 2 ? h.hair : h.skin, 0.88 + azar(x, y) * 0.2));
-      const pelo = lambert(tela(h.hair, 16, 16)), frente = lambert(caraPixel(h, "feliz", false, h.ojo));
-      this.cabeza.add(en(sombra(new THREE.Mesh(new THREE.BoxGeometry(S, S, S), [lambert(lado(false)), lambert(lado(false)), pelo, lambert(tela(h.skin, 16, 16)), frente, lambert(lado(true))])), 0, S / 2, 0));
-      this.cabeza.add(en(pieza(true, 0.56, 0.13, 0.56, h.hair), 0, S, -0.01));
-      this.cara = (e, q) => { frente.map = caraPixel(h, e, q, h.ojo); };
+      const S = 0.56, lado = (atras: boolean) => tex(`l${h.skin}${h.hair}${atras}`, 16, 16, (x, y) => tono(atras || y < 6 + azar(x, 5) * 2 ? h.hair : h.skin, 0.88 + azar(x, y) * 0.2)), frente = lambert(this.cara.tex);
+      this.cabeza.add(en(sombra(new THREE.Mesh(new THREE.BoxGeometry(S, S, S), [lambert(lado(false)), lambert(lado(false)), lambert(tela(h.hair, 16, 16)), lambert(tela(h.skin, 16, 16)), frente, lambert(lado(true))])), 0, S / 2, 0));
+      this.cabeza.add(en(pieza(true, 0.62, 0.14, 0.62, h.hair), 0, S, -0.01));
     } else {
-      this.cabeza.add(en(pieza(false, 0.56, 0.52, 0.5, h.skin), 0, 0.27, 0));
-      const mat = new THREE.MeshBasicMaterial({ map: caraTinta("feliz", false), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
-      this.cabeza.add(en(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), mat), 0, 0.25, 0.253));
-      const p = (w: number, a: number, d: number, x: number, y: number, z: number, r = 0) => { const m = en(pieza(false, w, a, d, h.hair), x, y, z); m.rotation.z = r; this.cabeza.add(m); };
-      p(0.62, 0.17, 0.56, 0, 0.53, -0.02); p(0.6, 0.36, 0.14, 0, 0.36, -0.24); p(0.22, 0.16, 0.12, -0.17, 0.49, 0.24, 0.2); p(0.26, 0.17, 0.12, 0.07, 0.5, 0.25, -0.16); p(0.18, 0.13, 0.12, 0.23, 0.47, 0.22, -0.4);
-      this.cara = (e, q) => { mat.map = caraTinta(e, q); };
+      this.cabeza.add(en(pieza(false, 0.68, 0.6, 0.58, h.skin), 0, 0.31, 0));
+      const mat = new THREE.MeshBasicMaterial({ map: this.cara.tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+      this.cabeza.add(en(new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), mat), 0, 0.28, 0.294));
+      const p = (w: number, a: number, d: number, x: number, y: number, z: number, r = 0, rx = 0) => { const m = en(pieza(false, w, a, d, h.hair), x, y, z); m.rotation.set(rx, 0, r); this.cabeza.add(m); };
+      p(0.74, 0.2, 0.66, 0, 0.61, -0.02); p(0.72, 0.42, 0.17, 0, 0.42, -0.28); p(0.27, 0.19, 0.15, -0.2, 0.565, 0.27, 0.2); p(0.31, 0.2, 0.15, 0.08, 0.58, 0.285, -0.16); p(0.21, 0.16, 0.14, 0.275, 0.54, 0.25, -0.42); p(0.16, 0.2, 0.15, 0.02, 0.73, 0.02, -0.35, -0.2);
     }
-    const alto = craft ? 0.5 : 0.53, fr = craft ? 0.26 : 0.27;
-    if (h.gorra) { const visera = en(pieza(craft, 0.5, 0.06, 0.3, h.gorra), 0, alto - 0.03, 0.4), copa = en(pieza(craft, 0.62, 0.2, 0.6, h.gorra), 0, alto + 0.04, -0.01); visera.castShadow = copa.castShadow = false; this.cabeza.add(copa, visera); } // sin sombra: oscurecía la cara
-    if (h.lentes) { for (const s of [-1, 1]) for (const [w, a, x, y] of [[0.2, 0.022, 0, 0.09], [0.2, 0.022, 0, -0.09], [0.022, 0.2, -0.1, 0], [0.022, 0.2, 0.1, 0]]) this.cabeza.add(en(pieza(craft, w, a, 0.03, craft ? "#e9e4d8" : "#1c1a22"), s * 0.115 + x, (craft ? 0.235 : 0.29) + y, fr + 0.015)); }
-    if (h.melena) this.cabeza.add(en(pieza(craft, 0.58, 0.62, 0.14, h.hair), 0, 0.14, -0.27), ...[-1, 1].map((s) => en(pieza(craft, 0.1, 0.5, 0.3, h.hair), s * 0.3, 0.18, -0.12)));
+    const alto = craft ? 0.56 : 0.62, fr = craft ? 0.29 : 0.31;
+    if (h.gorra) { const visera = en(pieza(craft, craft ? 0.56 : 0.6, 0.06, 0.32, h.gorra), 0, alto - 0.02, 0.45), copa = en(pieza(craft, craft ? 0.68 : 0.78, 0.22, craft ? 0.66 : 0.7, h.gorra), 0, alto + 0.05, -0.01); visera.castShadow = copa.castShadow = false; this.cabeza.add(copa, visera); } // sin sombra: oscurecía la cara
+    if (h.lentes) { const e = craft ? 1.12 : 1.2; for (const s of [-1, 1]) for (const [w, a, x, y] of [[0.2, 0.022, 0, 0.09], [0.2, 0.022, 0, -0.09], [0.022, 0.2, -0.1, 0], [0.022, 0.2, 0.1, 0]]) this.cabeza.add(en(pieza(craft, w * e, a, 0.03, craft ? "#e9e4d8" : "#1c1a22"), (s * 0.115 + x) * e, (craft ? 0.265 : 0.34) + y * e, fr + 0.015)); }
+    if (h.melena) this.cabeza.add(en(pieza(craft, 0.7, 0.72, 0.16, h.hair), 0, 0.16, -0.31), ...[-1, 1].map((s) => en(pieza(craft, 0.12, 0.58, 0.34, h.hair), s * 0.35, 0.2, -0.14)));
     if (h.audifonos) {
-      const y = craft ? 0.24 : 0.27, x = craft ? 0.3 : 0.32;
-      for (const s of [-1, 1]) this.cabeza.add(en(pieza(craft, 0.1, 0.24, 0.24, "#22242e"), s * x, y, 0), en(pieza(craft, 0.04, 0.14, 0.14, "#27e1f5"), s * (x + 0.06), y, 0), en(pieza(craft, 0.07, 0.36, 0.08, "#22242e"), s * x, y + 0.2, 0));
-      this.cabeza.add(en(pieza(craft, x * 2 + 0.07, 0.07, 0.09, "#22242e"), 0, y + 0.4, 0));
+      const y = craft ? 0.27 : 0.32, x = craft ? 0.335 : 0.385;
+      for (const s of [-1, 1]) this.cabeza.add(en(pieza(craft, 0.11, 0.27, 0.27, "#22242e"), s * x, y, 0), en(pieza(craft, 0.05, 0.16, 0.16, "#27e1f5"), s * (x + 0.065), y, 0), en(pieza(craft, 0.07, 0.4, 0.08, "#22242e"), s * x, y + 0.23, 0));
+      this.cabeza.add(en(pieza(craft, x * 2 + 0.07, 0.07, 0.1, "#22242e"), 0, y + 0.45, 0));
     }
   }
-  posar({ t, fase, accion, expr, habla, semilla = 0 }: Pose) {
-    const s = t + semilla * 1.7, { cuerpo: c, cabeza: k, bI, bD, pI, pD } = this;
-    for (const o of [c, k, bI, bD, pI, pD]) o.rotation.set(0, 0, 0);
-    const L = this.craft ? 0.72 : 0.66; c.position.set(0, L, 0); this.root.scale.setScalar(1); let y = 0;
-    bI.rotation.z = -0.07 - Math.sin(s * 2) * 0.03; bD.rotation.z = 0.07 + Math.sin(s * 2) * 0.03;
-    k.rotation.y = Math.sin(s * 1.3) * 0.12; k.rotation.x = Math.sin(s * 2.1) * 0.04;
-    const paso = (v: number, a: number) => { const q = Math.sin(s * v) * a; pI.rotation.x = q; pD.rotation.x = -q; bI.rotation.x = -q; bD.rotation.x = q; y = Math.abs(Math.cos(s * v)) * 0.07 * a; };
-    if (accion === "caminar") paso(8, 0.75);
-    else if (accion === "correr") { paso(14, 1.15); c.rotation.x = 0.2; k.rotation.x = -0.14; }
-    else if (accion === "saltar") { const q = Math.abs(Math.sin(s * 5)); y = q * 0.75; bI.rotation.z = -0.4 - q * 2; bD.rotation.z = 0.4 + q * 2; pI.rotation.x = q * 0.5; pD.rotation.x = -q * 0.35; }
-    else if (accion === "hablar") { bD.rotation.x = -0.95 + Math.sin(s * 6) * 0.35; bD.rotation.z = 0.25; bI.rotation.x = -0.35 + Math.sin(s * 4.3 + 1) * 0.25; k.rotation.z = Math.sin(s * 3) * 0.07; }
-    else if (accion === "senalar") { bD.rotation.set(-1.45 + Math.sin(s * 9) * 0.06, 0, 0.75); k.rotation.y = 0.3; }
-    else if (accion === "picar") { bD.rotation.x = -1.6 + Math.sin(s * 13) * 0.75; c.rotation.y = -0.2 + Math.sin(s * 13) * 0.12; }
-    else if (accion === "celebrar") { const q = Math.abs(Math.sin(s * 6.5)); y = q * 0.3; bI.rotation.z = -2.6 + Math.sin(s * 13) * 0.25; bD.rotation.z = 2.6 - Math.sin(s * 13) * 0.25; }
-    else if (accion === "asustado") { const q = Math.sin(s * 42) * 0.03; c.position.x = q; bI.rotation.set(-2.75, 0, -0.22); bD.rotation.set(-2.75, 0, 0.22); c.rotation.x = -0.1; pI.rotation.z = q * 2; }
-    else if (accion === "pensar") { bD.rotation.set(-2.25, 0, 0.02); bI.rotation.set(-0.7, 0, 0.5); k.rotation.set(-0.12, 0.2, 0.12); }
-    else if (accion === "bailar") { const q = Math.sin(s * 7.5); c.rotation.z = q * 0.14; c.rotation.y = q * 0.35; bI.rotation.z = -1.4 - q * 0.9; bD.rotation.z = 1.4 - q * 0.9; pI.rotation.z = -Math.max(0, q) * 0.4; pD.rotation.z = Math.max(0, -q) * 0.4; y = Math.abs(q) * 0.12; }
-    else if (accion === "caer") { bI.rotation.z = -2.2 + Math.sin(s * 17) * 0.5; bD.rotation.z = 2.2 + Math.cos(s * 17) * 0.5; pI.rotation.x = Math.sin(s * 15) * 0.6; pD.rotation.x = -pI.rotation.x; c.rotation.x = 0.25; y = 0.9 + (1 - suave(fase)) * 2.6; }
-    else if (accion === "volar") { y = 0.75 + Math.sin(s * 3) * 0.16; bD.rotation.x = -3; bI.rotation.z = -0.5; pI.rotation.x = 0.35; pD.rotation.x = 0.15; c.rotation.x = 0.28; k.rotation.x = -0.2; }
-    this.root.children.forEach((o) => { if (o !== c) o.position.y = L + y; }); c.position.y += y;
-    this.cara(expr, habla && Math.sin(s * 19) + Math.sin(s * 11.3) > -0.2);
+  /** centro de la cabeza en el mundo: ahí van los globos de emoción */
+  cima(v: THREE.Vector3) { return this.cabeza.localToWorld(v.set(0, this.craft ? 0.3 : 0.32, 0)); }
+  private llevar(accion: string, mostrar: string) {
+    const quiere = mostrar || herramienta(accion);
+    if (quiere && !this.util.has(quiere)) {
+      const o = conContorno(crearObjeto(this.craft, quiere), 0.25), g = new THREE.Group(); g.add(o);
+      if (quiere === "control") { o.scale.setScalar(0.5); o.rotation.x = -0.6; g.position.set(0, 0.3, 0.5); this.cuerpo.add(g); } // entre las dos manos
+      else { const e = quiere === "espada"; o.scale.set(e ? 1 : 0.85, e ? 1 : 0.85, 0.4); o.position.set(0, 0, e ? 0.42 : 0.3); o.rotation.set(0, -Math.PI / 2, e ? -Math.PI / 4 : -Math.PI * 0.06, "YXZ"); this.bD.punta.add(g); }
+      this.util.set(quiere, g);
+    }
+    for (const [k, g] of this.util) g.visible = k === quiere;
+  }
+  posar(p: Pose) {
+    const { r, ras } = postura(p); this.llevar(p.accion, ""); this.articular(r, p.mira, p.pirueta);
+    this.cara.pintar(gesto(ras, p.voz, p.golpe ?? 0, p.t, p.semilla ?? 0, [(p.mira?.[0] ?? 0) * 0.5, 0]));
   }
 }
 
@@ -192,6 +144,7 @@ class Bicho implements Actor {
     this.cola.position.set(0, 0.66, -0.42); this.cuerpo.add(this.cola); P(0.1, 0.1, 0.5, c1, 0, 0.05, -0.22, this.cola);
     if (tipo === "dragon") for (const s of [-1, 1]) { const g = pivote(s * 0.2, 0.74, 0); P(0.8, 0.06, 0.46, c2, s * 0.42, 0, -0.05, g); g.name = "ala"; g.userData.s = s; this.cuerpo.add(g); }
   }
+  cima(v: THREE.Vector3) { return this.tipo === "gelatina" ? this.cuerpo.localToWorld(v.set(0, 0.7, 0)) : this.cab.localToWorld(v.set(0, 0.2, 0)); }
   posar({ t, accion, semilla = 0 }: Pose) {
     const s = t + semilla, mueve = accion === "correr" || accion === "caminar", v = accion === "correr" ? 15 : 9;
     if (this.tipo === "gelatina") { const q = Math.sin(s * 6); this.cuerpo.scale.set(1 - q * 0.1, 1 + q * 0.16, 1 - q * 0.1); this.cuerpo.position.y = Math.max(0, q) * 0.35; return; }
@@ -210,8 +163,9 @@ export const ELENCO: Record<string, Disfraz> = {
   fili: { shirt: "#f3f1ea", pants: "#3c3f4c", hair: "#241c1b", skin: "#a8704a", ojo: "#3b2418", gorra: "#1f9d62" },
   josue: { shirt: "#2f76c9", pants: "#3a2f2a", hair: "#1f1a1c", skin: "#a56f49", ojo: "#2f1d14", lentes: true },
 };
-export const crearHeroe = (craft: boolean, h: Hero, elenco?: string) => new Persona(craft, (elenco && ELENCO[elenco]) || { ...h, audifonos: true });
+export const crearHeroe = (craft: boolean, h: Hero, elenco?: string): Actor => acabado.tinta ? heroeTinta(h) : new Persona(craft, (elenco && ELENCO[elenco]) || { ...h, audifonos: true });
 export const crearCompa = (craft: boolean, tipo: string): Actor | null => {
+  if (acabado.tinta) return compaTinta(tipo);
   const D: Record<string, Disfraz> = {
     amigo: { shirt: "#f2a516", pants: "#3b4a6b", hair: "#7a3f1d", skin: "#c98a5e", ojo: "#3f8f4a" },
     amiga: { shirt: "#ff6fa8", pants: "#4a5aa8", hair: "#f3c64a", skin: "#ffd2ae", ojo: "#2c9c8a" },
@@ -225,17 +179,12 @@ export const crearCompa = (craft: boolean, tipo: string): Actor | null => {
 };
 
 export const crearObjeto = (craft: boolean, nombre: string) => {
+  if (acabado.tinta) return crearEstampa(nombre);
   const sp = SPRITES[nombre] ?? SPRITES.estrella, w = sp.r[0].length, h = sp.r.length, u = 1 / Math.max(w, h);
   const celdas: [number, number, string][] = []; sp.r.forEach((f, y) => [...f].forEach((q, x) => { if (q !== ".") celdas.push([x, y, sp.p[q]]); }));
-  const geo = craft ? new THREE.BoxGeometry(u, u, u * 1.5) : new RoundedBoxGeometry(u * 0.99, u * 0.99, u * 2, 2, u * 0.16);
-  const m = new THREE.InstancedMesh(geo, craft ? new THREE.MeshLambertMaterial() : plastico("#ffffff", 0.3), celdas.length);
+  const geo = craft ? new THREE.BoxGeometry(u, u, u * 1.5) : new RoundedBoxGeometry(u * 1.01, u * 1.01, u * 2, 2, u * 0.13);
+  const m = new THREE.InstancedMesh(geo, craft ? new THREE.MeshLambertMaterial() : plastico("#ffffff", 0.24), celdas.length);
   const mx = new THREE.Matrix4(), c = new THREE.Color();
   celdas.forEach(([x, y, col], i) => { mx.setPosition((x - (w - 1) / 2) * u, ((h - 1) / 2 - y) * u, 0); m.setMatrixAt(i, mx); m.setColorAt(i, c.set(col)); });
-  m.castShadow = true; const g = new THREE.Group(); g.add(m);
-  if (!craft) { // botones de bloque en el frente
-    const b = new THREE.InstancedMesh(new THREE.CylinderGeometry(u * 0.29, u * 0.29, u * 0.4, 14).rotateX(Math.PI / 2), plastico("#ffffff", 0.3), celdas.length);
-    celdas.forEach(([x, y, col], i) => { mx.setPosition((x - (w - 1) / 2) * u, ((h - 1) / 2 - y) * u, u * 1.12); b.setMatrixAt(i, mx); b.setColorAt(i, c.set(col)); }); g.add(b);
-  }
-  return g;
+  m.castShadow = true; const g = new THREE.Group(); g.add(m); return g;
 };
-export const pop = (t: number) => { const x = clamp(t); return x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };

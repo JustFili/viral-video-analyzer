@@ -114,24 +114,45 @@ redactada un poco distinto) se fusiona con la existente. El mismo video nunca su
 vva studio            # o doble clic en INICIAR_STUDIO.bat
 ```
 
-Abre `http://127.0.0.1:8765` con tres secciones:
+Se abre en su propia ventana (`http://127.0.0.1:8765`) y, al cerrarla, se apaga todo, incluida la voz. Tiene tres secciones:
 
-- **Crear**: canal → estilo y tema → guion editable toma por toma → video MP4 con voz, música y subtítulos.
-- **Biblioteca**: todos los videos generados, con reproductor y descarga.
+- **Crear**: idea → guion → video. El corto se ve en vivo, con su música y efectos, mientras editas cada toma; al tocar
+  una palabra puedes cortar ahí o mover dónde empieza una toma. Con «Oírlo con mi voz» se escucha antes de crear el archivo.
+- **Biblioteca**: todos los videos generados, con reproductor, descarga y textos para publicar.
 - **Tendencias**: hashtags con más vistas por día y reglas del playbook.
+
+Los estilos de JustFilii y los formatos 3D de Zacilingua se dibujan a 60 cuadros por segundo. Cada corte y cada palabra fuerte lleva su golpe de cámara y su sonido, y la
+música se compone para la duración y los cortes de ese guion (`studio/audio/`): no usa pistas ni efectos de terceros.
+El motor 3D queda empaquetado en `ShortsStudio/.mundos` y se rehace solo cuando cambia su código.
 
 ### Estilos de JustFilii
 
 | Estilo | Qué es |
 |---|---|
-| Caricatura 3D | Personaje de tinta en un mundo 3D |
 | Mundo de cubos | Historia en un mundo de bloques pixelado (tipo Minecraft): 11 escenarios |
-| Bloques de juguete | Muñecos de plástico en sets de colores (tipo Roblox): 9 escenarios |
+| Bloques de juguete | Muñecos de plástico en sets de colores (tipo Roblox): 11 escenarios |
 | Parkour de cubos | El personaje salta sin parar mientras se narra la historia |
 | Obby de colores | Carrera de obstáculos sobre lava mientras se narra |
+| Caricatura 3D | Personaje dibujado a mano, cuadro por cuadro, en los mismos escenarios con línea de plumón |
 
-Los cuatro estilos de bloques son modelos y texturas propios generados por código
-(`studio/remotion/mundos/`); no usan archivos de Minecraft ni de Roblox y no están afiliados a ellos.
+Todos los modelos, dibujos y texturas son propios y se generan por código (`studio/remotion/mundos/`): no usan archivos de
+Minecraft ni de Roblox y no están afiliados a ellos.
+
+### Voz de JustFilii
+
+Los shorts se narran con la voz propia del canal, clonada en [VoiceStudio](https://github.com/debpalash/VoiceStudio)
+en el mismo equipo. **No hace falta abrir la app**: el Studio enciende su motor sin ventana y lo apaga al cerrarse; si la
+app ya está abierta, usa ese. Si no está instalado en `C:\VoiceStudio`, indica su carpeta con `VVA_VOICESTUDIO_DIR`.
+
+- El perfil se elige con `VVA_VOZ_PROPIA`; en el guion se puede cambiar a una voz de Gemini.
+- Cada toma se transcribe para comprobar que diga el guion completo (si no, se repite hasta tres veces) y se quitan los
+  suspiros de las pausas.
+- La primera vez con una muestra de más de 20 s, el motor tarda unos minutos en elegir el mejor fragmento. El Studio
+  guarda esa elección en `data/voz/`, así que solo pasa una vez por muestra.
+- Mientras se dibuja un video, la voz deja libre la tarjeta gráfica y vuelve sola al terminar.
+
+El modelo por defecto de VoiceStudio (OmniVoice) es de uso no comercial (CC-BY-NC): revisa su licencia antes de usarlo en
+un canal monetizado.
 
 ### Estilos de Zacilingua
 
@@ -156,7 +177,7 @@ los que solo usa un canal. Si la IA no responde, el kit se arma solo con los dat
 
 ### Requisitos del Studio
 
-Además de este repo necesita `ffmpeg`, Node.js, `GEMINI_API_KEY` y los proyectos locales de video, que no
+Además de este repo necesita Windows con Edge o Chrome, `ffmpeg`, Node.js, `GEMINI_API_KEY` y los proyectos locales de video, que no
 están incluidos: ShortsStudio (Remotion + Whisper) para JustFilii y ZACILINGUA (Hyperframes) para Zacilingua.
 Sus rutas se configuran con `VVA_SHORTS_STUDIO_DIR` y `VVA_ZACILINGUA_DIR`.
 
@@ -192,7 +213,7 @@ guardado atómico), el parseo de JSON y subtítulos, y la persistencia en SQLite
 ├── prompts/
 │   ├── analyze_video.md          # análisis comparativo -> JSON estricto
 │   ├── apply_learnings.md        # reglas top -> ganchos y guiones
-│   ├── justfilii_*.md            # guiones de JustFilii (caricatura y bloques)
+│   ├── justfilii_short.md        # guiones de JustFilii (todos los estilos)
 │   ├── zacilingua_*.md           # guiones de Zacilingua (elenco y formatos)
 │   └── publish_kit.md            # título, descripción y hashtags
 ├── src/viral_video_analyzer/
@@ -200,7 +221,7 @@ guardado atómico), el parseo de JSON y subtítulos, y la persistencia en SQLite
 │   ├── analyzers/                # métricas, cliente LLM, análisis comparativo
 │   ├── memory/                   # SQLite y playbook.json
 │   ├── generators/               # próximos guiones y reporte Markdown
-│   ├── studio/                   # interfaz web, estilos y motor 3D
+│   ├── studio/                   # interfaz web (ui/), motor 3D (remotion/) y sonido (audio/)
 │   ├── pipeline.py               # collect / analyze / run_auto
 │   └── main.py                   # CLI (vva)
 ├── tests/

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Studio</title>
+<meta name="theme-color" content="#1d1430">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23ffd23f'/><path d='M11 8l13 8-13 8z' fill='%231a1026'/></svg>">
+<script>
+// La ventana propia recuerda su tamaño y su lugar, que Edge no guarda. La primera vez se acomoda para que quepa todo.
+if (matchMedia('(display-mode: standalone)').matches) {
+  const W = screen.availWidth, A = screen.availHeight, X = screen.availLeft || 0, Y = screen.availTop || 0;
+  let v; try { v = JSON.parse(localStorage.ventana); } catch {}
+  if (!v?.w) { const w = Math.min(1480, W - 60), a = Math.min(960, A - 40); v = {w, a, x:X + (W - w) / 2, y:Y + (A - a) / 2}; }
+  resizeTo(Math.min(v.w, W + 16), Math.min(v.a, A + 16)); moveTo(Math.max(X - 8, Math.min(v.x, X + W - 200)), Math.max(Y - 8, Math.min(v.y, Y + A - 200)));
+  const recuerda = () => { if (outerWidth > 400 && outerHeight > 300) localStorage.ventana = JSON.stringify({w:outerWidth, a:outerHeight, x:screenX, y:screenY}); };
+  addEventListener('resize', recuerda); addEventListener('pagehide', recuerda);
+}
+</script>
+<link rel="stylesheet" href="/ui/estilo.css">
+</head>
+<body>
+<header class="barra">
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M11 8l13 8-13 8z"/></svg>Shorts Studio</div>
+  <div class="canales" role="group" aria-label="Canal">
+    <button data-act="canal" data-v="justfilii"><img src="/assets/blocks.jpg" alt="">JustFilii</button>
+    <button data-act="canal" data-v="zacilingua"><img src="/assets/maya_reto.jpg" alt="">Zacilingua</button>
+  </div>
+  <nav aria-label="Secciones" id="nav"></nav>
+  <div class="lado">
+    <button id="tarea" data-act="verJob" hidden></button>
+    <button id="voz" data-act="voz"></button>
+    <button class="ic" id="mudo" data-act="mudo"></button>
+    <button class="ic" data-act="cerrar" title="Cerrar el Studio" aria-label="Cerrar el Studio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 7a8 8 0 1 0 11.4 0"/></svg></button>
+  </div>
+</header>
+<div class="cuerpo">
+  <main id="main"><div class="vacio"><span class="gira"></span>Encendiendo el estudio…</div></main>
+  <section class="fono" id="fono" aria-label="Vista previa">
+    <div class="tel" id="tel">
+      <div id="lienzo"></div>
+      <video id="peli" playsinline hidden></video>
+      <button class="grande" id="toca" data-act="toca" aria-label="Reproducir" hidden></button>
+    </div>
+    <div class="mandos" id="mandos" hidden>
+      <button class="ic" data-act="toca" id="play" aria-label="Reproducir"></button>
+      <div class="tramos" id="tramos" role="slider" tabindex="0" aria-label="Posición del video" aria-valuemin="0"></div>
+      <span id="reloj">0:00</span>
+    </div>
+    <p id="nota"></p>
+  </section>
+</div>
+<canvas id="fiesta" aria-hidden="true"></canvas>
+<div id="toast" popover="manual" role="status"></div>
+<div id="fin" hidden></div>
+<script src="/ui/sonidos.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>

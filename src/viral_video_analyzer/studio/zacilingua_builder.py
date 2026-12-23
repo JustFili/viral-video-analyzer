@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import html
 import json
-import os
 import re
 import shutil
-import subprocess
 import unicodedata
 from pathlib import Path
 from typing import Callable
@@ -17,13 +15,11 @@ from ..config import Settings
 from ..generators.next_video import format_rules
 from ..memory.playbook import top_rules
 from .paths import SHORTS_STUDIO_ROOT, ZACILINGUA_ROOT
+from .procesos import correr
 
 TEMPLATE_DIR = ZACILINGUA_ROOT / "video-cenote-amigos"
 WHISPER_EXE = SHORTS_STUDIO_ROOT / "whisper" / "main.exe"
 WHISPER_MODEL = SHORTS_STUDIO_ROOT / "whisper" / "ggml-small.bin"
-
-# sin esto, un acento raro de Whisper tumba el proceso en Windows (consola cp1252)
-UTF8_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
 
 BG_MAP = {
     "plaza": ("PLAZA", "plaza"),
@@ -524,24 +520,7 @@ def build_zacilingua_video(
     _write_scenes(proj, spec)
 
     def run_step(cmd: list[str], desc: str) -> None:
-        log(f"[Zacilingua] {desc}...")
-        proc = subprocess.Popen(
-            cmd,
-            cwd=str(proj),
-            env=UTF8_ENV, stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        assert proc.stdout is not None
-        for line in proc.stdout:
-            s = line.rstrip()
-            if s:
-                log(s)
-        code = proc.wait()
-        if code != 0:
-            raise RuntimeError(f"Falló '{desc}' (exit {code})")
+        correr("Zacilingua", log, cmd, desc, proj)
 
     run_step([str(py_exe), "tools/gen_bgm.py"], "Sintetizando música de fondo")
     run_step([str(py_exe), "tools/gen_voces_live.py"], "Generando voces con Gemini Live")

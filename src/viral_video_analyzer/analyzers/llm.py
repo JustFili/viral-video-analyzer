@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import queue
 import re
+import threading
 import time
 from pathlib import Path
 from typing import Protocol
@@ -75,6 +77,7 @@ def _post_with_retry(client: httpx.Client, url: str, retries: int = 3, **kwargs)
 
 class OpenAIClient:
     provider = "openai"
+    temperatura = 0.4
 
     def __init__(self, api_key: str, model: str, base_url: str, timeout: float = 120):
         self.model = model
@@ -90,7 +93,7 @@ class OpenAIClient:
                 "messages": [{"role": "system", "content": system},
                              {"role": "user", "content": prompt}],
                 "response_format": {"type": "json_object"},
-                "temperature": 0.4,
+                "temperature": self.temperatura,
             },
         )
         try:
@@ -107,35 +110,64 @@ class GeminiClient:
     # {modelo: instante hasta el que no tiene cuota}; compartido porque el Studio crea un cliente por petición
     _sin_cuota: dict[str, float] = {}
 
+    # Los cambia el Studio, donde alguien está esperando la respuesta:
+    temperatura = 0.4
+    prisa: float | None = None  # segundos de paciencia antes de preguntarle también al siguiente modelo
+    pensar: str | None = None  # cuánto razona antes de contestar («low» en textos cortos)
+
     def __init__(self, api_key: str, model: str, timeout: float = 120, respaldo: list[str] | None = None):
         self.model = model  # tras cada respuesta, el modelo que de verdad contestó
         self.modelos = list(dict.fromkeys([model, *(respaldo or [])]))
         self.client = httpx.Client(timeout=timeout, headers={"x-goog-api-key": api_key})
 
     def complete_json(self, prompt: str, system: str = SYSTEM_JSON) -> dict:
-        """Prueba los modelos en orden: en el plan gratuito cada uno tiene su propia cuota diaria."""
+        """Prueba los modelos en orden: en el plan gratuito cada uno tiene su propia cuota diaria.
+
+        Con `prisa`, si uno tarda se le pregunta también al siguiente y gana el primero que conteste bien.
+        """
         body = {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4},
+            "generationConfig": {"responseMimeType": "application/json", "temperature": self.temperatura},
         }
         fallos: dict[str, str] = {}
-        for modelo in self.modelos:
-            if self._sin_cuota.get(modelo, 0) > time.time():
-                fallos[modelo] = "cuota"
-                continue
+        fila = [m for m in self.modelos if self._sin_cuota.get(m, 0) <= time.time()]
+        fallos.update({m: "cuota" for m in self.modelos if m not in fila})
+        llegan: queue.Queue = queue.Queue()
+        en_curso = 0
+        while fila or en_curso:
+            if fila:
+                threading.Thread(target=self._intentar, args=(fila.pop(0), body, fallos, llegan), daemon=True).start()
+                en_curso += 1
             try:
-                data = self._pedir(modelo, body, fallos)
-                if data is not None:
-                    self.model = modelo
-                    return data
-            except httpx.TransportError as exc:
-                raise LLMError("No hay conexión con Gemini. Revisa tu internet e intenta de nuevo.") from exc
+                modelo, data = llegan.get(timeout=self.prisa if fila else None)
+            except queue.Empty:
+                continue
+            en_curso -= 1
+            if isinstance(data, LLMError):
+                raise data
+            if data is not None:
+                self.model = modelo
+                return data
         raise LLMError(self._explicar(fallos))
 
+    def _intentar(self, modelo: str, body: dict, fallos: dict[str, str], llegan: queue.Queue) -> None:
+        data: dict | LLMError | None = None
+        try:
+            data = self._pedir(modelo, body, fallos)
+        except LLMError as exc:
+            data = exc
+        except httpx.ConnectError:
+            data = LLMError("No hay conexión con Gemini. Revisa tu internet e intenta de nuevo.")
+        except httpx.HTTPError:  # no contestó a tiempo o cortó a la mitad
+            fallos[modelo] = "saturado"
+        llegan.put((modelo, data))
+
     def _pedir(self, modelo: str, body: dict, fallos: dict[str, str]) -> dict | None:
+        cfg = body["generationConfig"]
+        extra = {"thinkingConfig": {"thinkingLevel": self.pensar}} if self.pensar and modelo.startswith("gemini-3") else {}
         for intento in range(2):
-            r = self.client.post(f"{self.BASE}/{modelo}:generateContent", json=body)
+            r = self.client.post(f"{self.BASE}/{modelo}:generateContent", json={**body, "generationConfig": {**cfg, **extra}})
             if r.status_code == 429:
                 self._sin_cuota[modelo] = time.time() + _espera(r)
                 fallos[modelo] = "cuota"
@@ -148,6 +180,9 @@ class GeminiClient:
             if r.status_code == 404:  # Google retira modelos con frecuencia
                 fallos[modelo] = "no disponible"
                 return None
+            if r.status_code == 400 and extra and "thinking" in r.text.lower():  # este modelo no deja elegir cuánto razona
+                extra = {}
+                continue
             if r.status_code >= 400:
                 raise LLMError(f"HTTP {r.status_code}: {r.text[:300]}")
             try:

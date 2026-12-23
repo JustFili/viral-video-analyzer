@@ -1,9 +1,6 @@
 // Formatos de Zacilingua: tarjetas, retos y chat sobre el mundo 3D. Los tiempos llegan ya calculados por maya_builder.py.
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
-import { FPS, Spec, clamp } from "./tipos";
-import { pop } from "./kit";
-import { MundoShort } from "./Mundo";
+import { FPS, Spec, clamp, pop } from "./tipos";
 
 type Base = { a: number; b: number };
 type Voz = { a: number; b: number };
@@ -141,21 +138,20 @@ const Chat: React.FC<{ p: Extract<Paso, { tipo: "chat" }>; f: number }> = ({ p, 
 
 const Cierre: React.FC<{ p: Extract<Paso, { tipo: "cierre" }>; f: number; logo: string }> = ({ p, f, logo }) => (
   <div style={{ ...tarjeta, position: "absolute", top: 220, left: 70, right: 70, padding: "44px 40px 50px", textAlign: "center", background: "#16203f", color: T.crema, transform: `scale(${entra(f, p.a)})` }}>
-    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 24, font: `900 76px ${LETRA}` }}>{logo && <Img src={staticFile(logo)} style={{ width: 110, height: 110, borderRadius: 30, background: T.crema, padding: 8, objectFit: "contain" }} />}<span>zacilingua<i style={{ fontStyle: "normal", color: T.menta }}>.</i></span></div>
+    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 24, font: `900 76px ${LETRA}` }}>{logo && <img src={logo} style={{ width: 110, height: 110, borderRadius: 30, background: T.crema, padding: 8, objectFit: "contain" }} />}<span>zacilingua<i style={{ fontStyle: "normal", color: T.menta }}>.</i></span></div>
     <div style={{ font: `800 54px/1.2 ${TEXTO}`, margin: "26px 0 32px" }}>{p.texto}</div>
     <span style={{ display: "inline-block", background: T.sol, color: T.tinta, border: `7px solid ${T.tinta}`, borderRadius: 36, padding: "14px 46px 20px", font: `900 58px ${LETRA}`, transform: `scale(${1 + 0.035 * Math.sin(f * 0.3)})` }}>zacilingua.com</span>
   </div>
 );
 
-export const MayaShort: React.FC<SpecMaya> = ({ pasos, subs, logo, ...spec }) => {
-  const f = useCurrentFrame(), p = pasos.find((q) => f >= q.a && f < q.b), s = subs.find((q) => f >= q.a && f < q.b);
+/** tarjetas y retos de un instante; sirve igual en el video y en la vista previa */
+export const CapasMaya: React.FC<{ pasos: Paso[]; subs: SpecMaya["subs"]; logo: string; f: number }> = ({ pasos, subs, logo, f }) => {
+  const p = pasos.find((q) => f >= q.a && f < q.b), s = subs.find((q) => f >= q.a && f < q.b);
   return (
-    <MundoShort {...spec} limpio>
-      <AbsoluteFill>
+      <>
         {p?.tipo === "titulo" && <Titulo p={p} f={f} />}{p?.tipo === "reto" && <Reto p={p} f={f} />}{p?.tipo === "palabra" && <Palabra p={p} f={f} />}
         {p?.tipo === "repite" && <Repite p={p} f={f} />}{p?.tipo === "chat" && <Chat p={p} f={f} />}{p?.tipo === "cierre" && <Cierre p={p} f={f} logo={logo} />}
         {s && <div style={{ position: "absolute", left: 70, right: 70, bottom: 400, ...trazo(74), transform: `scale(${0.88 + 0.12 * entra(f, s.a, 4)})` }}>{s.t}</div>}
-      </AbsoluteFill>
-    </MundoShort>
+      </>
   );
 };

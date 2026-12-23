@@ -1,6 +1,8 @@
 """Pruebas del módulo studio (builders y servidor local)."""
 
 import json
+import socket
+import sys
 import threading
 import time
 import urllib.error
@@ -11,8 +13,9 @@ from pathlib import Path
 import pytest
 
 from viral_video_analyzer.config import load_settings
-from viral_video_analyzer.studio import server
-from viral_video_analyzer.studio.justfilii_builder import _find_word_frame, shot_starts, word_captions_ass
+from viral_video_analyzer.studio import procesos, server
+from viral_video_analyzer.studio.director import find_word_frame, shot_starts
+from viral_video_analyzer.studio.justfilii_builder import word_captions_ass
 from viral_video_analyzer.studio.paths import SHORTS_STUDIO_ROOT, ZACILINGUA_ROOT
 from viral_video_analyzer.studio.server import (
     BusyError,
@@ -30,8 +33,8 @@ def test_slugify_and_word_frame():
     assert slugify("¿Qué pasa si no lavas?") == "que-pasa-si-no-lavas"
     assert slugify("!!!") == "video-maya"
     caps = [{"text": "Hola", "startMs": 0}, {"text": "bacterias", "startMs": 2000}]
-    assert _find_word_frame(caps, "bacterias", 0, 99) == 60
-    assert _find_word_frame(caps, "inexistente", 0, 99) == 99
+    assert find_word_frame(caps, "bacterias", 0, 99) == 60
+    assert find_word_frame(caps, "inexistente", 0, 99) == 99
 
 
 def test_shot_starts_follow_words_and_stay_ordered():
@@ -51,7 +54,8 @@ def test_word_captions_highlight_one_word_without_overlap():
     lines = [x for x in word_captions_ass(caps).splitlines() if x.startswith("Dialogue")]
     assert len(lines) == 4
     assert all(x.count("&H2ED1FF&") == 1 for x in lines)
-    assert "{MUNDO}" not in lines[1] and "MUNDO" in lines[1]
+    assert "{mundo}" not in lines[1] and "mundo" in lines[1]
+    assert "cruel" in lines[2] and "cruel." not in lines[2]  # el canal no pone punto final
     ends = [x.split(",")[2] for x in lines]
     starts = [x.split(",")[1] for x in lines]
     assert all(e <= s for e, s in zip(ends, starts[1:]))
@@ -75,14 +79,28 @@ def test_parse_range(header, expected):
 
 def test_job_progress_from_logs():
     j = Job(job_id="x", kind="render-justfilii")
-    for m in ("[JustFilii] Generando voz Gemini Live (Puck)...", "[JustFilii] Renderizando escena 3D con Remotion...",
-              "Rendered 50/100, time remaining: 3s"):
+    for m in ("[JustFilii] Grabando la voz...", "[JustFilii] Sincronizando cada palabra...", "[JustFilii] Componiendo música y efectos...",
+              "[JustFilii] Dibujando tu short en 3D..."):
         j.add_log(m)
-    v = j.view()
-    assert v["step"] == "Renderizando escena 3D con Remotion"
-    assert v["progress"] == pytest.approx(1.5 / 9)
+    antes, dibujo, total = sum(server.PASOS["render-justfilii"][:3]), server.PASOS["render-justfilii"][3], sum(server.PASOS["render-justfilii"])
+    j.step_started -= 300  # tarda en dar el primer cuadro: la barra espera, no se adelanta para luego retroceder
+    vistos = [j.view()["progress"]]
+    for n in (1, 50, 100):
+        j.add_log(f"Rendered {n}/100, time remaining: 3s")
+        vistos.append(j.view()["progress"])
+    assert vistos == sorted(vistos)
+    assert vistos[2] == pytest.approx((antes + dibujo * 0.55) / total)
+    assert j.view()["step"] == "Dibujando tu short en 3D"
+    assert not any("Rendered" in x for x in j.logs)
     j.status = "done"
     assert j.view()["progress"] == 1.0
+
+
+def test_el_registro_no_trae_avisos_del_navegador(tmp_path):
+    lineas = ["Bundling 40%", "\x1b[40m Tab 3, three.core.js:2022 \x1b[49m THREE.Clock", "(209,41): warning X4122: sum", "\x1b[33mlisto\x1b[39m"]
+    visto = []
+    procesos.correr("JustFilii", visto.append, [sys.executable, "-c", f"print({chr(10).join(lineas)!r})"], cwd=tmp_path)
+    assert visto == ["listo"]
 
 
 @pytest.fixture
@@ -106,9 +124,39 @@ def _status(req) -> int:
         return exc.code
 
 
+def test_se_apaga_al_cerrar_la_ultima_ventana(studio, monkeypatch):
+    state, url = studio
+    monkeypatch.setattr(server, "GRACIA", 0.1)
+    state.cerrar_solo = True
+
+    def abrir():
+        antes = len(state.paginas)
+        s = socket.create_connection(("127.0.0.1", int(url.rsplit(":", 1)[1])), timeout=5)
+        s.sendall(f"GET /api/ventana HTTP/1.1\r\nHost: {url[7:]}\r\n\r\n".encode())
+        while len(state.paginas) == antes:
+            time.sleep(0.01)
+        return s
+
+    una, otra = abrir(), abrir()
+    una.close()  # sin despedirse, como cuando el navegador se cae
+    assert not state.fin.wait(0.6) and len(state.paginas) == 1
+    otra.close()
+    assert state.fin.wait(3) and not state.paginas
+
+
+def test_abrirlo_dos_veces_muestra_la_ventana_que_ya_esta(monkeypatch):
+    nuevas = []
+    monkeypatch.setattr(server, "_ya_abierto", lambda _url: True)
+    monkeypatch.setattr(server, "abrir_ventana", nuevas.append)
+    for sigue_abierta, esperadas in ((True, 0), (False, 1)):
+        monkeypatch.setattr(server, "_al_frente", lambda: sigue_abierta)
+        server.run_studio_server(None)
+        assert len(nuevas) == esperadas
+
+
 def test_studio_http_endpoints(studio):
     _, url = studio
-    assert "Shorts Studio Local" in urllib.request.urlopen(url + "/").read().decode("utf-8")
+    assert "<title>Shorts Studio</title>" in urllib.request.urlopen(url + "/").read().decode("utf-8")
     st = json.loads(urllib.request.urlopen(url + "/api/state").read().decode("utf-8"))
     assert {"top_rules", "videos", "hashtags", "catalog", "job"} <= set(st)
     for s in st["catalog"]["styles"]:

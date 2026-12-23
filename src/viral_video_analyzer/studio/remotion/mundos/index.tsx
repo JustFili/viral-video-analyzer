@@ -1,8 +1,7 @@
 // Entrada independiente de Remotion para los estilos de bloques. El Studio copia esta carpeta a ShortsStudio/src/mundos.
 import React from "react";
 import { Composition, registerRoot } from "remotion";
-import { MayaShort } from "./Maya";
-import { MundoShort } from "./Mundo";
+import { MayaShort, MundoShort } from "./Mundo";
 import { Spec } from "./tipos";
 
 const DEMO: Spec = {
@@ -12,7 +11,7 @@ const DEMO: Spec = {
 const dur = { fps: 30, width: 1080, height: 1920, durationInFrames: 150 };
 registerRoot(() => (
   <>
-    <Composition id="Mundos" component={MundoShort} {...dur} defaultProps={DEMO} calculateMetadata={({ props }) => ({ durationInFrames: Math.max(30, props.totalFrames) })} />
-    <Composition id="Maya" component={MayaShort} {...dur} defaultProps={{ ...DEMO, pasos: [], subs: [], logo: "" }} calculateMetadata={({ props }) => ({ durationInFrames: Math.max(30, props.totalFrames) })} />
+    <Composition id="Mundos" component={MundoShort} {...dur} defaultProps={DEMO} calculateMetadata={({ props }) => ({ fps: props.fps ?? 30, durationInFrames: Math.round((Math.max(30, props.totalFrames) * (props.fps ?? 30)) / 30) })} />
+    <Composition id="Maya" component={MayaShort} {...dur} defaultProps={{ ...DEMO, pasos: [], subs: [], logo: "" }} calculateMetadata={({ props }) => ({ fps: props.fps ?? 30, durationInFrames: Math.round((Math.max(30, props.totalFrames) * (props.fps ?? 30)) / 30) })} />
   </>
 ));
